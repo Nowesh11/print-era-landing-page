@@ -104,3 +104,5 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 - **Data:** `site`, `navLinks`. Logo files are pending (`public/images/brand/`).
 
 Also from the draft site: a floating "Chat on WhatsApp" pill (`glass-tint-brand`, bottom-right, dismissible) built in `layout/`.
+
+- **Built (Nov 2026):** `TornPosterFooter` (`src/components/torn-poster-footer.tsx`, adapted from Pushpin Tear Footer; wrapper `layout/footer.tsx`, copy in `content/footer.ts`). Brand-gradient sheet torn away from a brand-green pushpin, with "print era." printed in gradient on the pearl paper. Top row: back to top, Instagram/TikTok/WhatsApp, the logo, copy-WhatsApp-number. A quick-message box opens WhatsApp with the visitor's text (no newsletter: there is no mailing list). Status line, MYT clock, two link columns ("our work." / "talk."), side links FAQs and Penang. Click the pin to re-rip. Colours are tokens only.

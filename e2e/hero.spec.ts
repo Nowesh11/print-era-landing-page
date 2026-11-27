@@ -15,7 +15,11 @@ test.describe("hero + nav", () => {
     await expect(
       page.getByRole("link", { name: /Explore designs/ }),
     ).toHaveAttribute("href", "#projects");
-    await expect(page.getByRole("img", { name: /^Print Era/ })).toBeVisible();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("img", { name: /^Print Era/ }),
+    ).toBeVisible();
   });
 
   test("carousel: next button changes project, pause stops autoplay", async ({

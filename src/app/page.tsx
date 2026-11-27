@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { About } from "@/components/sections/about";
 import { Faq } from "@/components/sections/faq";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <HowItWorks />
         <Faq />
       </main>
+      <Footer />
     </>
   );
 }
