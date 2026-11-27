@@ -92,6 +92,7 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 - **Purpose:** Answer objections before contact.
 - **Copy:** Eyebrow "A few things to know" · "Good questions. Clear answers." · 8 Q&As verbatim from the draft site (wallpaper or sticker, customise, price, site visit, 3D effect, preparation, own image/logo, service area).
 - **Layout:** Title left (sticky ≥ lg), shadcn `accordion` right, inside a `.glass` panel. First item open. Add FAQPage JSON-LD.
+- **Built (Nov 2026):** `FaqChat` (`src/components/faq-chat.tsx`, adapted from FAQ Chat Accordion) inside a glass chat window: questions are chat bubbles, opening one shows Print Era typing and the answer arrives as a brand-gradient reply. Radix Accordion (single, collapsible, first open; closed answers unmounted). WhatsApp prompts in the left column and the chat footer. FAQPage JSON-LD from the same content. Last answer still says "across Malaysia" until OPEN-ITEMS #10 is settled.
 - **Data:** `faqs`, `faqSection`.
 
 ## 10. Footer

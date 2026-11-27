@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { About } from "@/components/sections/about";
+import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Projects } from "@/components/sections/projects";
@@ -13,6 +14,7 @@ export default function HomePage() {
         <About />
         <Projects />
         <HowItWorks />
+        <Faq />
       </main>
     </>
   );
