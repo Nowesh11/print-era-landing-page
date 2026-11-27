@@ -74,8 +74,8 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
   1. **Consultation & online site assessment**: "Send your wall size (width × height), a wall photo, your location and your design idea. We assess your space online and advise you."
   2. **Mockup approval & booking**: "Review the design for your space. Once the mockup and quotation are approved, confirm your booking with a deposit."
   3. **Setup & printing**: "Our team arrives, sets up the equipment and prints the approved artwork directly onto your prepared surface."
-- **Layout:** Heading + CTA left, numbered steps right (≥ lg), steps in an ordered list with `.stat` numbers in small glass pills and divider lines.
-- **Data:** `howItWorks`.
+- **Built (Nov 2026):** heading + CTA on top, then one `GlassFolder` per step (`src/components/glass-folder.tsx`, client wrapper `process-folders.tsx`). Each folder holds real "how we work" photos and paper notes with the step's checklist; hover leans the glass, click opens and fans the files, a photo opens full size in a Dialog. Back-panel art is generated from the brand colour tokens. The step number, title and text sit under each folder as a plain ordered list, so nothing lives only inside the folder.
+- **Data:** `howItWorks` (with `folder` per step) in `content/steps.ts`; photos in `public/images/process`.
 
 ## 8. Book a consultation: `#contact`
 
