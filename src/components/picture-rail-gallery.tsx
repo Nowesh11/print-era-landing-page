@@ -1538,6 +1538,7 @@ function FrameArt({
             alt=""
             fill
             sizes={sizes}
+            loading="eager"
             draggable={false}
             className="pointer-events-none object-cover select-none"
           />

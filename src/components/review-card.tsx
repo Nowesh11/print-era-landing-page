@@ -59,6 +59,7 @@ export function ReviewCard({
             alt=""
             width={44}
             height={44}
+            loading="eager"
             className="size-11 rounded-full object-cover shadow-soft ring-2 ring-white"
           />
         ) : (

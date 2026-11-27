@@ -1,12 +1,11 @@
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
-import Image from "next/image";
 
 import { EnquiryForm } from "@/components/enquiry-form";
+import { PhotoSlideshow } from "@/components/photo-slideshow";
 import { contactImages, contactSection } from "@/content/contact";
 import { site, whatsappLink } from "@/lib/site";
 
 export function Contact() {
-  const [tall, a, b] = contactImages;
   return (
     <section
       id="contact"
@@ -68,38 +67,12 @@ export function Contact() {
             </p>
           </div>
 
-          {/* Finished jobs collage */}
-          <div className="mt-12 grid max-w-xl grid-cols-[1.15fr_1fr] gap-4">
-            {tall && (
-              <figure className="relative row-span-2 overflow-hidden rounded-card-lg shadow-lifted ring-1 ring-white/25">
-                <Image
-                  src={tall.src}
-                  alt={tall.alt}
-                  width={tall.width}
-                  height={tall.height}
-                  sizes="(min-width: 1024px) 300px, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </figure>
-            )}
-            {[a, b].map((img) =>
-              img ? (
-                <figure
-                  key={img.src}
-                  className="relative overflow-hidden rounded-card-lg shadow-lifted ring-1 ring-white/25"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    width={img.width}
-                    height={img.height}
-                    sizes="(min-width: 1024px) 260px, 45vw"
-                    className="aspect-square h-full w-full object-cover"
-                  />
-                </figure>
-              ) : null,
-            )}
-          </div>
+          {/* Finished jobs, sliding on their own */}
+          <PhotoSlideshow
+            slides={contactImages}
+            label="Finished Print Era walls"
+            className="mt-12 max-w-md"
+          />
         </div>
 
         <div className="relative">

@@ -634,6 +634,7 @@ export function ProjectOrbitCarousel({
                       alt=""
                       fill
                       sizes="48px"
+                      loading="eager"
                       className="object-cover"
                     />
                   </span>

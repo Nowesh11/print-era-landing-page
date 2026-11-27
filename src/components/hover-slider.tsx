@@ -11,6 +11,7 @@
  * titles; next/image; the wipe is instant under reduced motion.
  */
 
+import { Pause, Play } from "lucide-react";
 import {
   AnimatePresence,
   MotionConfig,
@@ -76,18 +77,58 @@ function StaggerTitle({ text, active }: { text: string; active: boolean }) {
 
 export function HoverSlider({
   slides,
+  interval = 4500,
   className,
 }: {
   slides: readonly HoverSlide[];
+  /** Autoplay interval, ms. */
+  interval?: number;
   className?: string;
 }) {
   const [active, setActive] = React.useState(0);
+  const [userPaused, setUserPaused] = React.useState(false);
+  const [hold, setHold] = React.useState(false);
+  const [inView, setInView] = React.useState(false);
+  const rootRef = React.useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const playing = !userPaused && !reduced;
+  const running = playing && !hold && inView && slides.length > 1;
   const current = slides[active];
+
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) =>
+        e &&
+        setInView(e.isIntersecting && document.visibilityState === "visible"),
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Autoplay: next title every few seconds; hovering or focusing holds it.
+  React.useEffect(() => {
+    if (!running) return;
+    const t = window.setTimeout(
+      () => setActive((a) => (a + 1) % slides.length),
+      interval,
+    );
+    return () => window.clearTimeout(t);
+  }, [running, active, interval, slides.length]);
 
   return (
     <MotionConfig reducedMotion="user">
       <div
+        ref={rootRef}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHold(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setHold(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+            setHold(false);
+        }}
         className={cn(
           "grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16",
           className,
@@ -124,7 +165,7 @@ export function HoverSlider({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  aria-live="polite"
+                  aria-live={running ? "off" : "polite"}
                 >
                   {current.stat && (
                     <p className="stat text-3xl font-semibold text-ink">
@@ -168,10 +209,53 @@ export function HoverSlider({
                   alt={i === active ? s.image.alt : ""}
                   fill
                   sizes="(min-width: 1024px) 640px, 100vw"
+                  loading="eager"
                   className="object-cover"
                 />
               </motion.div>
             ))}
+          </div>
+          <div className="mt-4 flex items-center gap-3">
+            <div className="flex flex-1 gap-2" aria-hidden="true">
+              {slides.map((sl, i) => (
+                <span
+                  key={sl.id}
+                  className="relative h-1 flex-1 overflow-hidden rounded-full bg-slate-200"
+                >
+                  {i < active && (
+                    <span className="absolute inset-0 bg-brand-indigo/40" />
+                  )}
+                  {i === active && (
+                    <motion.span
+                      key={`${active}-${running}`}
+                      className="absolute inset-y-0 left-0 bg-gradient-cta"
+                      initial={{ width: running ? "0%" : "100%" }}
+                      animate={{ width: "100%" }}
+                      transition={{
+                        duration: running ? interval / 1000 : 0,
+                        ease: "linear",
+                      }}
+                    />
+                  )}
+                </span>
+              ))}
+            </div>
+            {!reduced && slides.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-label={
+                  playing ? "Pause the highlights" : "Play the highlights"
+                }
+                className="glass-pill grid size-11 shrink-0 place-items-center text-ink"
+              >
+                {playing ? (
+                  <Pause className="size-4" aria-hidden="true" />
+                ) : (
+                  <Play className="size-4" aria-hidden="true" />
+                )}
+              </button>
+            )}
           </div>
         </div>
       </div>
