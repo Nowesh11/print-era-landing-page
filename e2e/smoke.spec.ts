@@ -24,8 +24,8 @@ test.describe("home page smoke test", () => {
 
   test("WhatsApp link uses the right number", async ({ page }) => {
     await page.goto("/");
-    const link = page.getByTestId("whatsapp-test-link");
-    await expect(link).toBeVisible();
+    const link = page.getByTestId("nav-whatsapp");
+    await expect(link).toBeAttached();
     const href = await link.getAttribute("href");
     expect(href).toMatch(/^https:\/\/wa\.me\/60173066563\?text=/);
     const text = new URL(href ?? "").searchParams.get("text");

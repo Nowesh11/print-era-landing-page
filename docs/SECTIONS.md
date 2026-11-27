@@ -8,15 +8,12 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 
 ## 1. Home / hero: `#home`
 
-- **File:** `sections/hero.tsx` · **Content:** `content/hero.ts` · **Reference:** `docs/reference/page-01.png`
-- **Purpose:** First impression. Show the product in motion and push to the consultation.
-- **Copy (PDF p.1):**
-  - Headline: "A New Way to Experience Your Walls"
-  - Paragraph: "From homes and offices to gyms, hotels and retail spaces, Print Era creates artwork around the scale and character of your interior. We print directly onto your walls in high resolution, with clear varnish available for the finishing touch. The ink sets as we print, so smaller murals can be completed in hours."
-  - CTAs: "Create my wall" (→ `#contact`) and "Explore designs" (→ `#projects`)
-  - Side line: "Goodbye Boring Walls, / Hello Bold / Designs"
-- **Layout:** Full-screen (`min-h-svh`) background video like wallzen.ae: `<video autoPlay muted loop playsInline preload="metadata" poster>` with MP4 + WebM sources, `object-cover`, dark overlay (`bg-slate-950/40–55`) so white text passes AA. Wrap in `.on-media`. Glass nav (`glass-pill` / `glass-strong`) floating at the top over the video, sticky on scroll. Headline centred, paragraph max ~60ch, CTAs: `default` (gradient) + `glass`. "Goodbye Boring Walls…" bottom-right on desktop, under CTAs on mobile. Under reduced motion: pause the video and show the poster. On slow/save-data connections show the poster only.
-- **Data:** `hero` (copy, CTAs, video paths), `navLinks`, `site`. Video files are a PLACEHOLDER (`public/videos/README.md`).
+- **File:** `sections/hero.tsx` · **Content:** `content/hero.ts` + `showcaseProjects` in `content/projects.ts` · **Reference:** `docs/reference/page-01.png`
+- **Purpose:** First impression. Show finished walls and push to the consultation.
+- **Copy (PDF p.1):** headline "A New Way to Experience Your Walls", the paragraph, CTAs "Create my wall" (→ `#contact`) and "Explore designs" (→ `#projects`), side line "Goodbye Boring Walls, / Hello Bold / Designs".
+- **Layout (built, Nov 2026):** full-height `.on-media` section on `bg-gradient-hero` (the logo's background swatch: deep blue → indigo → violet with cyan/lavender glows). Copy on the left; on the right the `ProjectOrbitCarousel` (`src/components/project-orbit-carousel.tsx`, GSAP): real project photos orbit in a gradient ring, two-weight title wipe, glass detail card with a WhatsApp enquiry link, thumbnail strip. Autoplays every 6 s with a pause button; pauses on hover, keyboard focus, off screen and in a hidden tab; starts paused under reduced motion. Stacks below the copy under 1280 px.
+- **Replaces** the earlier full-screen video plan at the client's request. `hero.video` stays in content (placeholder) in case footage arrives later.
+- **Nav:** `layout/site-header.tsx`, fixed dark glass pill with the white-wordmark logo, section links (lg+), WhatsApp + "Get a quote", Sheet menu below lg.
 
 ## 2. Highlights (no nav anchor)
 
