@@ -26,6 +26,7 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
   - **Fast and Simple**: "Durable prints with direct wall application: no waiting for the finished mural to air dry. No drilling and no dust."
   - **Endless Options**: "Prints up to 23 ft high and any width, compatible with nearly all surfaces and techniques." ⚠️ height needs confirmation.
 - **Layout:** Centred title + intro, then 3 `.glass` cards (1 col mobile, 3 col ≥ md), each with a lucide icon in a small gradient-tinted circle and the stat in `.stat`.
+- **Built (Nov 2026):** "Why Print Era" + intro, then `HoverSlider` (`src/components/hover-slider.tsx`, adapted from Animated Slideshow): the three titles roll their letters into the brand gradient when chosen (hover, focus or tap) and a real photo wipes in (detail close-up, printer mid-print, full-width restaurant mural). The PDF title "Malaysia's 1st large-scale wall printing provider" is NOT shown until OPEN-ITEMS #11 is confirmed.
 - **Data:** `highlights`.
 
 ## 3. About: `#about`
@@ -66,6 +67,7 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 - **Purpose:** Show the range of printable surfaces.
 - **Copy (PDF p.6):** "Printable surfaces" · "Experience our vast range of printing capabilities across numerous surfaces." · Wood, Brick, Tile, Fabric, Plaster, Metal, Canvas, Uneven surfaces, Glass, Leather, Concrete, Wallpaper.
 - **Layout:** Grid of 12 square tiles (3 cols mobile, 4 md, 6 lg), each a texture image with the label on a `glass-pill`. Needs licensed/own texture photos; until then use token-based gradient tiles + lucide icons (no stock photos without a licence).
+- **Built (Nov 2026):** `CircularGallery` (`src/components/circular-gallery.tsx`, adapted from Carousel Circular Image Gallery, GSAP MotionPath): the 12 surfaces as swatches that circle in from their dots, with a surface-button list, arrows and autoplay with pause. Swatches are textures generated for this site (`public/images/materials`) with Print Era artwork printed across part of each, labelled "Illustration".
 - **Data:** `materials`, `materialsSection`.
 
 ## 7. How it works: `#how-it-works`
@@ -85,6 +87,7 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 - **Purpose:** Main conversion: the WhatsApp enquiry.
 - **Copy:** Eyebrow "Let's make it yours" · "Big idea? Start with your wall." · "Tell us a little about your space. We'll help you explore the possibilities and prepare a personalised quotation." · "+60 17-306 6563 ↗" · "Penang, Malaysia · Service across Malaysia" · button "Continue on WhatsApp" · helper text.
 - **Layout:** Left: copy + phone link. Right: form in `.glass-strong`, 2-column fields ≥ sm (name/location, width/height, unit/space), full-width idea textarea and submit. shadcn `input`, `select`, `textarea`, `label`. Errors announced with `aria-describedby` / `aria-invalid`.
+- **Built (Nov 2026):** brand-gradient section; left: copy, WhatsApp number, location line and a collage of three finished jobs not used elsewhere; right: white form card (`src/components/enquiry-form.tsx`, react-hook-form + zod, shadcn fields). Submit opens WhatsApp with `buildEnquiryMessage()` and shows a "ready" state with a fallback link. Floating WhatsApp button (`layout/whatsapp-fab.tsx`) shows after the hero and hides over Contact and the footer.
 - **Data:** `contactSection`, `enquiryFields`, `measurementUnits`, `spaceTypes`; `buildEnquiryMessage()` + `whatsappLink()` from `site.ts`. Validate with zod + react-hook-form. See the flow in `DESIGN_REFERENCES.md` §4.
 
 ## 9. FAQs: `#faq`

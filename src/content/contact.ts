@@ -13,6 +13,28 @@ export const contactSection = {
     "Opens WhatsApp with your enquiry ready to review and send. Please attach a photo of your wall in the chat.",
 } as const;
 
+/** Photo collage beside the form (finished jobs, not used elsewhere on the site). */
+export const contactImages = [
+  {
+    src: "/images/contact/peacock-wall.webp",
+    alt: "Wall print of a smiling child beside a peacock",
+    width: 1000,
+    height: 1250,
+  },
+  {
+    src: "/images/contact/pets-mural.webp",
+    alt: "Mural of a family's dogs and other pets, each with their name",
+    width: 900,
+    height: 900,
+  },
+  {
+    src: "/images/contact/detail.webp",
+    alt: "Close-up of printed detail: golden feet on a pedestal surrounded by flowers",
+    width: 900,
+    height: 900,
+  },
+] as const;
+
 export const enquiryFields = {
   name: {
     label: "Your name",
