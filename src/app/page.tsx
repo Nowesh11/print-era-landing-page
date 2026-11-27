@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/layout/site-header";
+import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Projects } from "@/components/sections/projects";
@@ -9,6 +10,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" className="flex-1">
         <Hero />
+        <About />
         <Projects />
         <HowItWorks />
       </main>

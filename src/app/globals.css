@@ -90,6 +90,16 @@
   --animate-ambient-drift: ambient-drift 24s var(--ease-glass) infinite
     alternate;
 
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
   @keyframes ambient-drift {
     from {
       transform: translate3d(0, 0, 0) scale(1);

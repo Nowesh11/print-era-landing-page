@@ -38,7 +38,8 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
   - "We design each piece around the space and the people who share it, so the finished wall tells a story that belongs there."
   - Service cards (from the draft site, shown in the PDF): Home & feature walls · Devotional artwork · Business & branding · 3D-effect & acrylic.
 - **Layout:** Two columns ≥ lg: text left, printer machine image right (cut-out on a soft ambient glow, not a box). Below: 2×2 grid of small `.glass` service cards. Stacked on mobile.
-- **Data:** `about`. Machine image is a PLACEHOLDER until the client sends a clean file.
+- **Built (Nov 2026):** text left, the printer cut-out (from the client's "Print Era Wall Printing Machine.svg") on a glow with two floating glass tags ("UV direct-to-wall", "Up to 2,400 DPI"). Below, "What we print": the four service cards as an `AnimatedShowcase` (`src/components/animated-showcase.tsx`, adapted from Animated Testimonials): a stack of real job photos that hops the active one forward, words blur in, progress segments, arrows, autoplay with pause. Used for real service copy, not invented testimonials.
+- **Data:** `about` (services now carry `image`; photos in `public/images/about`).
 
 ## 4. Testimonials and stats: `#reviews`
 
