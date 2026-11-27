@@ -4,6 +4,7 @@ import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Projects } from "@/components/sections/projects";
+import { Reviews } from "@/components/sections/reviews";
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
       <main id="main" className="flex-1">
         <Hero />
         <About />
+        <Reviews />
         <Projects />
         <HowItWorks />
         <Faq />

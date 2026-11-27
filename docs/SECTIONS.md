@@ -50,7 +50,8 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
   - Strip title: "Malaysia's trusted direct-to-wall UV printing specialists"
   - Stats: "Printing across Malaysia and Singapore" · "5.0 ★ Average client rating" · "7 meter Max print height, any width"
 - **Layout:** Heading left / carousel right ≥ lg (stacked on mobile). Embla carousel of `.glass` cards (stars, quote, name/role pill), autoplay that stops on hover/focus and is off under reduced motion; prev/next buttons and dots with labels. Stats strip under it: 3 columns, numbers in `.stat`.
-- **Data:** `publishableTestimonials` only. ⚠️ All current testimonials are PLACEHOLDERS ("Olivia Wilson, CEO Borcelle" is a template). If the list is empty, hide the carousel and show only the stats strip. The 5.0 rating and 7 m height need confirmation.
+- **Built (Nov 2026):** heading + rating summary + Instagram link left, `ReviewsWall` right (adapted from Testimonials 6: columns of glass review cards scrolling upward at different speeds via `InfiniteSlider`, slower on hover, pause button, static under reduced motion; the wall is aria-hidden and the same reviews render as a plain list for screen readers). Stats strip below: coverage, average of the published reviews, 2,400 DPI (the conflicting 7 m / 23 ft height is left out until OPEN-ITEMS #1 is settled).
+- **Data:** `publishableTestimonials`: 5 real reviews, verbatim, from the client's "CLIENT REVIEW" posts; avatars in `public/images/reviews` (photo ones only).
 
 ## 5. Projects: `#projects` (alias `#services`)
 

@@ -26,6 +26,9 @@
   /* Brand green — brand page background (PDF page 10). Accents only. */
   --color-brand-green: #7ed957;
 
+  /* Review stars (gold, as on the client's own review posts) */
+  --color-rating: #f5b301;
+
   /* Neutrals: slate scale for text and surfaces */
   --color-slate-50: #f8fafc;
   --color-slate-100: #f1f5f9;
