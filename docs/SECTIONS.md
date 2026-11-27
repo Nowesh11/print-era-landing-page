@@ -53,11 +53,10 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 
 ## 5. Projects: `#projects` (alias `#services`)
 
-- **File:** `sections/projects.tsx` · **Content:** `content/projects.ts` · **Reference:** `page-05.png`
+- **File:** `sections/projects.tsx` · **Content:** `galleryProjects` in `content/projects.ts` · **Reference:** `page-05.png`
 - **Purpose:** Show finished work by category.
-- **Copy (PDF p.5):** Title "The projects we have done". Filter tabs: 1. Premium Wall Panel Series, 2. Home & Nature, 3. Devotional, 4. Commercial (plus "All").
-- **Layout:** Glass-pill filter tabs (`role="tablist"` or toggle buttons with `aria-pressed`). Grid of rounded image cards. **Premium Wall Panel Series is a bigger block** (spans 2 cols / 2 rows on desktop) with a **"Hot selling"** badge. Click opens a lightbox (`sheet` or dialog). Add an empty `<span id="services" />` at the top so old `#services` links land here.
-- **Data:** `projectCategories`, `projects`, `projectsSection`. ⚠️ No real project photos yet: all items are PLACEHOLDERS. Do not present design concepts as completed projects.
+- **Built (Nov 2026):** `PictureRailGallery` (`src/components/picture-rail-gallery.tsx`): eight real jobs hang on a gallery rail. Hover/swipe lights a print, prints slide and swing, opening one lifts it into a dialog that flips between the artwork and a Print Era job card, with the "on the client's wall" photo and a WhatsApp enquiry link. Premium Wall Panel Series pieces carry a "Hot selling" tag (client request). Autoplay with pause button; off under reduced motion; carousel with dots below ~700 px.
+- Photos are `needs-confirmation` until the client confirms permission (OPEN-ITEMS #4).
 
 ## 6. Materials: `#materials`
 
