@@ -3,7 +3,9 @@ import Image from "next/image";
 
 import { FaqChat } from "@/components/faq-chat";
 import { Button } from "@/components/ui/button";
-import { faqSection, faqs } from "@/content/faqs";
+import { faqSection as f, faqs } from "@/content/faqs";
+import { type Locale, t } from "@/i18n/locales";
+import { ui as dict } from "@/i18n/ui";
 import { site, whatsappLink } from "@/lib/site";
 
 const stickers: Record<
@@ -14,28 +16,26 @@ const stickers: Record<
   4: { icon: <Layers />, side: "left" },
 };
 
-const items = faqs.map((f, i) => ({
-  id: `faq-${i + 1}`,
-  question: f.q,
-  answer: f.a,
-  sticker: stickers[i],
-}));
-
-/** FAQPage structured data, built from the same content as the page. */
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-}).replace(/</g, "\\u003c");
-
-export function Faq() {
-  const ask = whatsappLink(
-    "Hi Print Era! I have a question about wall printing.",
-  );
+export function Faq({ locale }: { locale: Locale }) {
+  const ui = dict[locale];
+  const items = faqs.map((q, i) => ({
+    id: `faq-${i + 1}`,
+    question: t(q.q, locale),
+    answer: t(q.a, locale),
+    sticker: stickers[i],
+  }));
+  /** FAQPage structured data, built from the same content as the page. */
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: items.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  }).replace(/</g, "\\u003c");
+  const ask = whatsappLink(t(f.askMessage, locale));
   return (
     <section
       id="faq"
@@ -57,22 +57,21 @@ export function Faq() {
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-12">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="mb-4 text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
-            {faqSection.eyebrow}
+            {t(f.eyebrow, locale)}
           </p>
           <h2 id="faq-title" className="text-title font-semibold">
-            {faqSection.title[0]}
+            {t(f.title[0], locale)}
             <br />
-            <span className="text-gradient-brand">{faqSection.title[1]}</span>
+            <span className="text-gradient-brand">{t(f.title[1], locale)}</span>
           </h2>
           <p className="mt-4 max-w-md text-base sm:text-lg">
-            Tap a question and we&rsquo;ll answer it here. Anything else, ask us
-            directly on WhatsApp.
+            {t(f.intro, locale)}
           </p>
           <Button asChild size="lg" className="mt-8">
             <a href={ask} target="_blank" rel="noopener noreferrer">
               <MessageCircle data-icon="inline-start" />
-              Ask on WhatsApp
-              <span className="sr-only">(opens WhatsApp)</span>
+              {t(f.ask, locale)}
+              <span className="sr-only">{ui.opensWhatsapp}</span>
             </a>
           </Button>
         </div>
@@ -96,7 +95,7 @@ export function Faq() {
                 {site.name}
               </p>
               <p className="text-xs text-ink-muted">
-                Answers to the questions we hear most
+                {t(f.chatSubtitle, locale)}
               </p>
             </div>
           </div>
@@ -106,9 +105,7 @@ export function Faq() {
           </div>
 
           <div className="flex flex-col items-start gap-3 border-t border-line/70 bg-white/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="text-sm text-ink-body">
-              Didn&rsquo;t find your question?
-            </p>
+            <p className="text-sm text-ink-body">{t(f.notFound, locale)}</p>
             <a
               href={ask}
               target="_blank"
@@ -116,8 +113,8 @@ export function Faq() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-indigo underline-offset-4 hover:underline"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Message us on WhatsApp
-              <span className="sr-only">(opens WhatsApp)</span>
+              {t(f.message, locale)}
+              <span className="sr-only">{ui.opensWhatsapp}</span>
             </a>
           </div>
         </div>

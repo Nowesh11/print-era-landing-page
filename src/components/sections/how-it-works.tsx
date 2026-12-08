@@ -1,10 +1,31 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { ProcessFolders } from "@/components/process-folders";
+import { type ProcessStep, ProcessFolders } from "@/components/process-folders";
 import { Button } from "@/components/ui/button";
 import { howItWorks } from "@/content/steps";
+import { type Locale, t } from "@/i18n/locales";
 
-export function HowItWorks() {
+export function HowItWorks({ locale }: { locale: Locale }) {
+  const steps: ProcessStep[] = howItWorks.steps.map((s) => ({
+    n: s.n,
+    title: t(s.title, locale),
+    body: t(s.body, locale),
+    folder: {
+      label: t(s.folder.label, locale),
+      art: s.folder.art,
+      seed: s.folder.seed,
+      files: s.folder.files.map((f) => ({
+        name: t(f.name, locale),
+        meta: t(f.meta, locale),
+        image: "image" in f ? f.image : undefined,
+        full: "full" in f ? f.full : undefined,
+        alt: "alt" in f ? t(f.alt, locale) : undefined,
+        lines: "lines" in f ? f.lines.map((l) => t(l, locale)) : undefined,
+        href: "href" in f ? f.href : undefined,
+      })),
+    },
+  }));
+
   return (
     <section
       id="how-it-works"
@@ -31,23 +52,28 @@ export function HowItWorks() {
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="mb-4 text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
-              {howItWorks.eyebrow}
+              {t(howItWorks.eyebrow, locale)}
             </p>
             <h2 id="how-it-works-title" className="text-title font-semibold">
-              {howItWorks.title[0]}
+              {t(howItWorks.title[0], locale)}
               <br />
-              <span className="text-gradient-brand">{howItWorks.title[1]}</span>
+              <span className="text-gradient-brand">
+                {t(howItWorks.title[1], locale)}
+              </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg">{howItWorks.intro}</p>
+            <p className="mt-4 text-base sm:text-lg">
+              {t(howItWorks.intro, locale)}
+            </p>
           </div>
           <Button asChild size="lg" className="self-start lg:self-auto">
             <a href={howItWorks.cta.href}>
-              {howItWorks.cta.label} <ArrowUpRight data-icon="inline-end" />
+              {t(howItWorks.cta.label, locale)}{" "}
+              <ArrowUpRight data-icon="inline-end" />
             </a>
           </Button>
         </div>
 
-        <ProcessFolders steps={howItWorks.steps} />
+        <ProcessFolders steps={steps} />
       </div>
     </section>
   );

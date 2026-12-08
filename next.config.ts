@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    // One root layout per language (app/(en), app/(ms)), so the 404 page
+    // is app/global-not-found.tsx.
+    globalNotFound: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

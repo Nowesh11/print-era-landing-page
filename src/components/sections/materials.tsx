@@ -1,13 +1,15 @@
 import { CircularGallery } from "@/components/circular-gallery";
 import { materialSwatches, materialsSection } from "@/content/materials";
+import { type Locale, t } from "@/i18n/locales";
 
-const items = materialSwatches.map((m) => ({
-  title: m.name,
-  note: m.note,
-  src: `/images/materials/${m.slug}.webp`,
-}));
+export function Materials({ locale }: { locale: Locale }) {
+  const items = materialSwatches.map((m) => ({
+    title: t(m.name, locale),
+    note: t(m.note, locale),
+    src: `/images/surfaces/${m.slug}.webp`,
+  }));
+  const s = materialsSection;
 
-export function Materials() {
   return (
     <section
       id="materials"
@@ -28,35 +30,40 @@ export function Materials() {
               aria-hidden="true"
               className="size-2 rounded-full bg-brand-green"
             />
-            Materials we print on
+            {t(s.eyebrow, locale)}
           </p>
           <h2 id="materials-title" className="text-title font-semibold">
-            Printable <span className="text-gradient-brand">surfaces</span>
+            {t(s.title.lead, locale)}{" "}
+            <span className="text-gradient-brand">
+              {t(s.title.emphasis, locale)}
+            </span>
           </h2>
-          <p className="mt-4 max-w-md text-base sm:text-lg">
-            {materialsSection.intro}
+          <p className="mt-4 max-w-md text-base leading-relaxed sm:text-lg">
+            {t(s.intro, locale)}
           </p>
           <dl className="mt-8 grid max-w-md grid-cols-2 gap-4">
             <div className="glass p-5">
-              <dt className="text-xs text-ink-muted">Surfaces</dt>
+              <dt className="text-xs text-ink-muted">
+                {t(s.stats.surfaces, locale)}
+              </dt>
               <dd className="mt-1 stat text-3xl font-semibold text-ink">
                 {materialSwatches.length}
               </dd>
             </div>
             <div className="glass p-5">
-              <dt className="text-xs text-ink-muted">Ink</dt>
-              <dd className="mt-1 font-heading text-lg font-semibold text-ink">
-                UV, cured as it prints
+              <dt className="text-xs text-ink-muted">
+                {t(s.stats.ink, locale)}
+              </dt>
+              <dd className="mt-1 font-heading text-lg leading-snug font-semibold text-ink">
+                {t(s.stats.inkValue, locale)}
               </dd>
             </div>
           </dl>
           <p className="mt-6 max-w-md text-xs text-ink-muted">
-            Swatches are illustrations made for this site, showing Print Era
-            artwork across each surface. Not sure about your wall? Send us a
-            photo and we&rsquo;ll advise.
+            {t(s.note, locale)}
           </p>
         </div>
-        <CircularGallery items={items} label="Choose a surface" />
+        <CircularGallery items={items} label={t(s.galleryLabel, locale)} />
       </div>
     </section>
   );

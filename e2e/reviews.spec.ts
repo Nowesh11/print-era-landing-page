@@ -12,9 +12,10 @@ test.describe("reviews", () => {
     await expect(section.locator("ul.sr-only > li")).toHaveCount(5);
     await expect(section.locator("ul.sr-only")).toContainText("Mr. Vinoth");
     await expect(section.getByText("From 5 client reviews")).toBeVisible();
-    await expect(
-      section.getByText("Average across 5 client reviews"),
-    ).toBeVisible();
+    await expect(section.getByText("5 star average client rating")).toHaveCount(
+      2,
+    );
+    await expect(section.getByText("7 m", { exact: true })).toBeVisible();
   });
 
   test("scrolling wall can be paused", async ({ page }) => {

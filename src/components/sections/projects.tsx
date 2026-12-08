@@ -7,34 +7,60 @@ import {
   projectCategories,
   projectsSection,
 } from "@/content/projects";
+import { type Locale, t } from "@/i18n/locales";
+import { ui as dict } from "@/i18n/ui";
 import { whatsappLink } from "@/lib/site";
 
-const labelFor = (id: string) =>
-  projectCategories.find((c) => c.id === id)?.label ?? "";
-
-const items = galleryProjects.map((p) => ({
-  id: p.id,
-  title: p.title,
-  subtitle: `${labelFor(p.category)} · ${p.space}`,
-  description: p.description,
-  image: p.image.src,
-  alt: p.image.alt,
-  aspect: p.aspect,
-  drop: p.drop,
-  tag: p.tag,
-  details: p.details,
-  wallImage: p.wallImage.src,
-  wallAlt: p.wallImage.alt,
-  link: {
-    href: whatsappLink(
-      `Hi Print Era! I saw the "${p.title}" wall on your website and would like something similar.`,
-    ),
-    label: "Ask about this design",
-    external: true,
+const copy = {
+  eyebrow: { en: "Our work", ms: "Hasil kerja kami" },
+  railLabel: {
+    en: "Finished Print Era walls",
+    ms: "Dinding Print Era yang telah siap",
   },
-}));
+  caption: {
+    en: "Hover or swipe along the rail to light a print, then tap it to open.",
+    ms: "Halakan tetikus atau leret di sepanjang rel untuk menyerlahkan cetakan, kemudian ketik untuk membukanya.",
+  },
+  ask: { en: "Ask about this design", ms: "Tanya tentang reka bentuk ini" },
+  start: { en: "Start my wall", ms: "Mulakan dinding saya" },
+  more: { en: "See more on WhatsApp", ms: "Lihat lagi di WhatsApp" },
+  moreMessage: {
+    en: "Hi Print Era! I would like to see more of your past projects.",
+    ms: "Hai Print Era! Saya ingin melihat lebih banyak projek anda sebelum ini.",
+  },
+} as const;
 
-export function Projects() {
+export function Projects({ locale }: { locale: Locale }) {
+  const ui = dict[locale];
+  const labelFor = (id: string) => {
+    const c = projectCategories.find((c) => c.id === id);
+    return c ? t(c.label, locale) : "";
+  };
+  const items = galleryProjects.map((p) => {
+    const title = t(p.title, locale);
+    return {
+      id: p.id,
+      title,
+      subtitle: [labelFor(p.category), t(p.space, locale), p.location]
+        .filter(Boolean)
+        .join(" · "),
+      description: t(p.description, locale),
+      image: p.image.src,
+      alt: t(p.image.alt, locale),
+      aspect: p.aspect,
+      drop: p.drop,
+      tag: p.tag ? t(p.tag, locale) : undefined,
+      details: p.details.map((d) => t(d, locale)),
+      wallImage: p.wallImage.src,
+      wallAlt: t(p.wallImage.alt, locale),
+      link: {
+        href: whatsappLink(ui.hero.enquiry(title)),
+        label: t(copy.ask, locale),
+        external: true,
+      },
+    };
+  });
+
   return (
     <section
       id="projects"
@@ -55,13 +81,13 @@ export function Projects() {
             aria-hidden="true"
             className="size-2 rounded-full bg-brand-green"
           />
-          Our work
+          {t(copy.eyebrow, locale)}
         </p>
         <h2 id="projects-title" className="text-title font-semibold">
-          {projectsSection.title}
+          {t(projectsSection.title, locale)}
         </h2>
         <p className="mx-auto mt-4 max-w-[60ch] text-base leading-relaxed sm:text-lg">
-          {projectsSection.intro}
+          {t(projectsSection.intro, locale)}
         </p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2">
           {projectCategories.map((c) => (
@@ -69,10 +95,10 @@ export function Projects() {
               key={c.id}
               className="glass-pill px-3.5 py-1.5 text-xs font-semibold text-ink"
             >
-              {c.label}
+              {t(c.label, locale)}
               {c.badge && (
                 <span className="ml-1.5 rounded-full bg-brand-green/25 px-1.5 py-0.5 text-[10px] text-slate-900">
-                  {c.badge}
+                  {t(c.badge, locale)}
                 </span>
               )}
             </li>
@@ -82,28 +108,27 @@ export function Projects() {
 
       <PictureRailGallery
         items={items}
-        railLabel="Finished Print Era walls"
-        caption="Hover or swipe along the rail to light a print, then tap it to open."
+        railLabel={t(copy.railLabel, locale)}
+        caption={t(copy.caption, locale)}
+        labels={ui.projects.rail}
         autoplay
         className="mx-auto mt-12 max-w-[96rem] px-2 sm:px-6"
         action={
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
               <a href="#contact">
-                Start my wall <ArrowUpRight data-icon="inline-end" />
+                {t(copy.start, locale)} <ArrowUpRight data-icon="inline-end" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
               <a
-                href={whatsappLink(
-                  "Hi Print Era! I would like to see more of your past projects.",
-                )}
+                href={whatsappLink(t(copy.moreMessage, locale))}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <MessageCircle data-icon="inline-start" />
-                See more on WhatsApp
-                <span className="sr-only">(opens WhatsApp)</span>
+                {t(copy.more, locale)}
+                <span className="sr-only">{ui.opensWhatsapp}</span>
               </a>
             </Button>
           </div>
@@ -111,7 +136,7 @@ export function Projects() {
       />
 
       <p className="mx-auto mt-8 max-w-2xl px-4 text-center text-xs text-ink-muted">
-        {projectsSection.disclaimer}
+        {t(projectsSection.disclaimer, locale)}
       </p>
     </section>
   );

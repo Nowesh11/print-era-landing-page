@@ -4,7 +4,8 @@ import Image from "next/image";
 import * as React from "react";
 
 import { type ArtPreset, GlassFolder } from "@/components/glass-folder";
-import { XIcon } from "lucide-react";
+import { useUi } from "@/components/locale-provider";
+import { ChevronRight, NotebookText, XIcon } from "lucide-react";
 
 import {
   Dialog,
@@ -37,6 +38,7 @@ function FittedFolder({
   index: number;
   onFile: (file: ProcessFile) => void;
 }) {
+  const ui = useUi();
   const ref = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(0);
 
@@ -55,7 +57,7 @@ function FittedFolder({
       {width > 0 ? (
         <GlassFolder
           label={step.folder.label}
-          meta={`Step ${step.n} · ${step.folder.files.length} items`}
+          meta={ui.process.stepItems(step.n, step.folder.files.length)}
           art={step.folder.art}
           seed={step.folder.seed}
           files={step.folder.files}
@@ -74,7 +76,13 @@ function FittedFolder({
   );
 }
 
+/**
+ * The three steps as glass folders. Under each folder its contents are also
+ * listed as plain buttons, so every photo and note is one tap away without
+ * opening the folder first (the client found the folders hard to get into).
+ */
 export function ProcessFolders({ steps }: { steps: readonly ProcessStep[] }) {
+  const ui = useUi();
   const [viewing, setViewing] = React.useState<{
     file: ProcessFile;
     step: ProcessStep;
@@ -101,9 +109,51 @@ export function ProcessFolders({ steps }: { steps: readonly ProcessStep[] }) {
                 <h3 className="text-lg font-semibold">{step.title}</h3>
               </div>
               <p className="mt-2 text-sm leading-relaxed">{step.body}</p>
-              <p className="mt-2 text-xs font-medium text-ink-muted">
-                Tap or click the folder to open it.
+              <p className="mt-4 mb-2 text-xs font-semibold tracking-[0.14em] text-brand-indigo uppercase">
+                {ui.process.insideFolder}
               </p>
+              <ul className="grid gap-2">
+                {step.folder.files.map((file) => (
+                  <li key={file.name}>
+                    <button
+                      type="button"
+                      onClick={() => setViewing({ file, step })}
+                      className="group flex w-full items-center gap-3 rounded-card-sm border border-line bg-white/70 p-2 pr-3 text-left shadow-soft transition-colors hover:border-brand-indigo/40 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-indigo"
+                    >
+                      <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-surface-muted text-brand-indigo">
+                        {file.image ? (
+                          <Image
+                            src={file.image}
+                            alt=""
+                            fill
+                            sizes="44px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <NotebookText className="size-5" aria-hidden="true" />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-ink">
+                          {file.name}
+                        </span>
+                        {file.meta ? (
+                          <span className="block text-xs text-ink-muted">
+                            {file.meta}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand-indigo">
+                        {ui.process.open}
+                        <ChevronRight
+                          className="size-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           </li>
         ))}
@@ -118,7 +168,7 @@ export function ProcessFolders({ steps }: { steps: readonly ProcessStep[] }) {
           className="glass-strong gap-0 overflow-hidden rounded-card-lg p-0 sm:max-w-3xl"
         >
           <DialogClose className="glass-pill absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-ink">
-            Close
+            {ui.process.close}
             <XIcon className="size-4" aria-hidden="true" />
           </DialogClose>
           {viewing?.file.full ? (
@@ -134,7 +184,7 @@ export function ProcessFolders({ steps }: { steps: readonly ProcessStep[] }) {
           ) : null}
           <div className="space-y-2 p-6">
             <p className="text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
-              Step {viewing?.step.n} · {viewing?.step.folder.label}
+              {ui.process.step} {viewing?.step.n} · {viewing?.step.folder.label}
             </p>
             <DialogTitle className="font-heading text-xl font-semibold text-ink">
               {viewing?.file.name}

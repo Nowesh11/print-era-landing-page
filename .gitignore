@@ -50,3 +50,6 @@ next-env.d.ts
 # Raw client asset dumps (multi-GB, kept local only; optimised copies live in public/images)
 *.zip
 /Print Era Wall Printing Machine.svg
+
+# Raw client source files (processed copies live in public/images)
+/images/

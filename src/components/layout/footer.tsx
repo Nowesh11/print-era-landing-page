@@ -1,10 +1,12 @@
 import { TornPosterFooter } from "@/components/torn-poster-footer";
 import { footer } from "@/content/footer";
+import { type Locale, t } from "@/i18n/locales";
 import { site, whatsappLink } from "@/lib/site";
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const greeting = t(footer.quickMessage.greeting, locale);
   const chatHref = whatsappLink(
-    `${footer.quickMessage.greeting} I have a question.`,
+    `${greeting} ${t(footer.quickMessage.question, locale)}`,
   );
   return (
     <TornPosterFooter
@@ -15,7 +17,7 @@ export function Footer() {
         src: "/images/brand/print-era-logo.png",
         width: 1200,
         height: 514,
-        alt: `${site.name}, back to top`,
+        alt: site.name,
       }}
       socials={[
         { icon: "ig", label: "Instagram", href: site.social.instagram },
@@ -23,18 +25,32 @@ export function Footer() {
         { icon: "whatsapp", label: "WhatsApp", href: whatsappLink() },
       ]}
       phone={{ display: site.whatsapp.display, copy: site.whatsapp.display }}
-      quickMessage={footer.quickMessage}
-      statusLine={footer.statusLine}
+      quickMessage={{
+        label: t(footer.quickMessage.label, locale),
+        placeholder: t(footer.quickMessage.placeholder, locale),
+        greeting,
+      }}
+      statusLine={t(footer.statusLine, locale)}
       statusHref="#contact"
-      clock={footer.clock}
       columns={footer.columns.map((c) => ({
-        ...c,
-        cta: c.cta.href ? c.cta : { label: c.cta.label, href: chatHref },
+        title: t(c.title, locale),
+        links: c.links.map((l) => ({
+          label: t(l.label, locale),
+          href: l.href,
+        })),
+        cta: {
+          label: t(c.cta.label, locale),
+          href: c.cta.href || chatHref,
+        },
       }))}
-      chat={{ label: "chat with us", href: chatHref }}
-      sideLinks={footer.sideLinks}
-      copyright={footer.copyright}
-      credit={footer.credit}
+      chat={{ label: t(footer.chat, locale), href: chatHref }}
+      sideLinks={footer.sideLinks.map((l) => ({
+        icon: l.icon,
+        label: t(l.label, locale),
+        href: l.href,
+      }))}
+      copyright={t(footer.copyright, locale)}
+      credit={t(footer.credit, locale)}
       handle={{ label: site.social.handle, href: site.social.instagram }}
     />
   );

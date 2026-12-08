@@ -3,6 +3,7 @@
 import { MessageCircle } from "lucide-react";
 import * as React from "react";
 
+import { useLocale, useUi } from "@/components/locale-provider";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +11,20 @@ import { cn } from "@/lib/utils";
  * Floating WhatsApp button. Appears once the hero has scrolled away and hides
  * while the contact section or the footer is on screen (they have their own).
  */
+const copy = {
+  en: {
+    label: "Chat on WhatsApp",
+    message: "Hi Print Era! I would like to ask about wall printing.",
+  },
+  ms: {
+    label: "Berbual di WhatsApp",
+    message: "Hai Print Era! Saya ingin bertanya tentang cetakan dinding.",
+  },
+};
+
 export function WhatsappFab() {
+  const ui = useUi();
+  const text = copy[useLocale()];
   const [pastHero, setPastHero] = React.useState(false);
   const [covered, setCovered] = React.useState(false);
 
@@ -48,9 +62,7 @@ export function WhatsappFab() {
   const shown = pastHero && !covered;
   return (
     <a
-      href={whatsappLink(
-        "Hi Print Era! I would like to ask about wall printing.",
-      )}
+      href={whatsappLink(text.message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-hidden={!shown}
@@ -70,8 +82,8 @@ export function WhatsappFab() {
           className="absolute top-0.5 right-0.5 size-2.5 rounded-full bg-brand-green ring-2 ring-brand-indigo"
         />
       </span>
-      Chat on WhatsApp
-      <span className="sr-only">(opens WhatsApp)</span>
+      {text.label}
+      <span className="sr-only">{ui.opensWhatsapp}</span>
     </a>
   );
 }

@@ -12,6 +12,7 @@ import { MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type Slide = { src: string; alt: string; caption?: string };
@@ -47,6 +48,7 @@ export function PhotoSlideshow({
   sizes?: string;
   className?: string;
 }) {
+  const ui = useUi();
   const n = slides.length;
   const [active, setActive] = React.useState(0);
   const [userPaused, setUserPaused] = React.useState(false);
@@ -139,7 +141,7 @@ export function PhotoSlideshow({
                 key={s.src}
                 type="button"
                 onClick={() => setActive(i)}
-                aria-label={`Show photo ${i + 1}${s.caption ? `: ${s.caption}` : ""}`}
+                aria-label={ui.photos.show(i + 1, s.caption)}
                 aria-current={i === active ? "true" : undefined}
                 className="group relative h-6 flex-1"
               >
@@ -167,7 +169,7 @@ export function PhotoSlideshow({
             <button
               type="button"
               onClick={() => setUserPaused((p) => !p)}
-              aria-label={playing ? "Pause the photos" : "Play the photos"}
+              aria-label={playing ? ui.photos.pause : ui.photos.play}
               className="glass-pill grid size-11 shrink-0 place-items-center"
             >
               {playing ? (

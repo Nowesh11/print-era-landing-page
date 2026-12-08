@@ -1,44 +1,70 @@
 import type { ContentStatus } from "./types";
 
-/** Section 2: Highlights. Copy from PDF page 2. */
+/** Section 2: Highlights. Copy from PDF page 2, amended Dec 2026. */
 export const highlights = {
   status: "confirmed" satisfies ContentStatus,
-  title: "Malaysia's 1st large-scale wall printing provider",
-  intro:
-    "From a family portrait in your living room to a mural across your restaurant wall, Print Era designs artwork to fit your space and prints it directly onto the surface.",
+  eyebrow: { en: "Why Print Era", ms: "Mengapa Print Era" },
+  title: {
+    lead: { en: "Designed for your space,", ms: "Direka untuk ruang anda," },
+    emphasis: { en: "printed onto it", ms: "dicetak terus padanya" },
+  },
+  intro: {
+    en: "From a family portrait in your living room to a mural across your restaurant wall, Print Era designs artwork to fit your space and prints it directly onto the surface.",
+    ms: "Daripada potret keluarga di ruang tamu hingga mural merentasi dinding restoran anda, Print Era mereka karya seni yang sesuai dengan ruang anda dan mencetaknya terus pada permukaan.",
+  },
   cards: [
     {
       id: "quality",
-      title: "Quality Assured",
-      eyebrow: "Print resolution",
+      title: { en: "Quality Assured", ms: "Kualiti Terjamin" },
+      eyebrow: { en: "print resolution", ms: "resolusi cetakan" },
       stat: "2,400 DPI",
-      body: "Up to 2,400 DPI captures vibrant colour, facial details, fine lettering and intricate patterns.",
+      body: {
+        en: "Up to 2,400 DPI captures vibrant colour, facial details, fine lettering and intricate patterns.",
+        ms: "Sehingga 2,400 DPI merakam warna yang terang, perincian wajah, tulisan halus dan corak yang rumit.",
+      },
       image: {
         src: "/images/highlights/quality.webp",
-        alt: "Close-up of a printed artwork: a smiling child's face, sharp down to the eyelashes",
+        alt: {
+          en: "Close-up of a printed artwork: a smiling child's face, sharp down to the eyelashes",
+          ms: "Gambar dekat karya seni bercetak: wajah kanak-kanak tersenyum, tajam hingga ke bulu mata",
+        },
       },
       status: "confirmed" satisfies ContentStatus,
     },
     {
       id: "fast",
-      title: "Fast and Simple",
-      body: "Durable prints with direct wall application: no waiting for the finished mural to air dry, no drilling and no dust.",
+      /** "change fast and Easy" (website2.pdf page 5) */
+      title: { en: "Fast and Easy", ms: "Pantas dan Mudah" },
+      body: {
+        en: "Durable prints with direct wall application: no waiting for the finished mural to air dry, no drilling and no dust.",
+        ms: "Cetakan tahan lama yang terus pada dinding: tidak perlu menunggu mural kering, tiada gerudi dan tiada habuk.",
+      },
       image: {
-        src: "/images/highlights/fast.webp",
-        alt: "The Print Era printer on its rail, printing a flute and peacock feather design onto a balcony wall",
+        src: "/images/highlights/fast-easy.webp",
+        alt: {
+          en: "Three mountain lake prints on a grey living room wall above a corner sofa",
+          ms: "Tiga cetakan tasik pergunungan pada dinding ruang tamu kelabu di atas sofa sudut",
+        },
       },
       status: "confirmed" satisfies ContentStatus,
     },
     {
       id: "options",
-      title: "Endless Options",
-      /** NEEDS CONFIRMATION: PDF says "23 ft" here and "7 meter" on page 4; draft site said "2.7 m standard". */
-      body: "Prints up to 23 ft high and any width, compatible with nearly all surfaces and techniques.",
+      title: { en: "Endless Options", ms: "Pilihan Tanpa Had" },
+      eyebrow: { en: "high, any width", ms: "tinggi, sebarang lebar" },
+      stat: "23 ft",
+      body: {
+        en: "Prints up to 23 ft high and any width, compatible with nearly all surfaces and techniques.",
+        ms: "Mencetak sehingga 23 kaki tinggi dan sebarang lebar, serasi dengan hampir semua permukaan dan teknik.",
+      },
       image: {
         src: "/images/highlights/options.webp",
-        alt: "A restaurant wall printed edge to edge with one long, wide mural",
+        alt: {
+          en: "A restaurant wall printed edge to edge with one long, wide mural",
+          ms: "Dinding restoran dicetak dari hujung ke hujung dengan satu mural yang panjang dan lebar",
+        },
       },
-      status: "needs-confirmation" satisfies ContentStatus,
+      status: "confirmed" satisfies ContentStatus,
     },
   ],
 } as const;

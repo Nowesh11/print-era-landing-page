@@ -23,6 +23,7 @@
 import Image from "next/image";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type ArtRecipe = {
@@ -513,6 +514,7 @@ export function GlassFolder({
   appearDelay = 0,
   className,
 }: GlassFolderProps) {
+  const ui = useUi();
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const rootRef = React.useRef<HTMLDivElement>(null);
   const hitRef = React.useRef<HTMLButtonElement>(null);
@@ -608,8 +610,7 @@ export function GlassFolder({
   const start = Math.max(0, files.length - MAX_VISIBLE);
   const visible = files.slice(start);
   const count = files.length;
-  const items = count === 1 ? "item" : "items";
-  const metaLine = meta ?? `${count} ${items}`;
+  const metaLine = meta ?? ui.process.itemCount(count);
 
   return (
     <div
@@ -695,7 +696,7 @@ export function GlassFolder({
               type="button"
               className="gf-hit"
               aria-expanded={open}
-              aria-label={`${open ? "Close" : "Open"} ${label}, ${count} ${items}`}
+              aria-label={ui.process.folderAria(open, label, count)}
               onClick={() => setOpen(!open)}
             />
             <div className="gf-label">
@@ -708,7 +709,7 @@ export function GlassFolder({
           <div
             className="gf-files"
             role="list"
-            aria-label={`${label} contents`}
+            aria-label={ui.process.contents(label)}
             inert={!open}
           >
             {visible.map((file, v) => {

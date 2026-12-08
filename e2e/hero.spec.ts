@@ -36,17 +36,19 @@ test.describe("hero + nav", () => {
       carousel.getByRole("button", { name: "Play autoplay" }),
     ).toBeVisible();
 
-    const pager = carousel.getByRole("button", { name: "Show Seven Horses" });
+    const pager = carousel.getByRole("button", {
+      name: "Show The Arches of Madinah",
+    });
     await expect(pager).toHaveAttribute("aria-current", "true");
     await carousel.getByRole("button", { name: "Next project" }).click();
     await expect(
-      carousel.getByRole("button", { name: "Show Radha Krishna" }),
+      carousel.getByRole("button", { name: "Show Nanas Thai 3D Illusion" }),
     ).toHaveAttribute("aria-current", "true");
 
     // Paused: stays on the same project past the autoplay interval.
-    await page.waitForTimeout(7000);
+    await page.waitForTimeout(11_000);
     await expect(
-      carousel.getByRole("button", { name: "Show Radha Krishna" }),
+      carousel.getByRole("button", { name: "Show Nanas Thai 3D Illusion" }),
     ).toHaveAttribute("aria-current", "true");
   });
 
@@ -58,8 +60,8 @@ test.describe("hero + nav", () => {
     await carousel.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
     await expect(
-      carousel.getByRole("button", { name: "Show Radha Krishna" }),
-    ).toHaveAttribute("aria-current", "true", { timeout: 10_000 });
+      carousel.getByRole("button", { name: "Show Nanas Thai 3D Illusion" }),
+    ).toHaveAttribute("aria-current", "true", { timeout: 15_000 });
   });
 
   test("enquiry link goes to WhatsApp with the project name", async ({
@@ -71,17 +73,30 @@ test.describe("hero + nav", () => {
       .getAttribute("href");
     expect(href).toMatch(/^https:\/\/wa\.me\/60173066563\?text=/);
     expect(new URL(href ?? "").searchParams.get("text")).toContain(
-      "Seven Horses",
+      "The Arches of Madinah",
     );
   });
 
   test("mobile menu opens and lists the sections", async ({ page }) => {
     const width = page.viewportSize()?.width ?? 0;
-    test.skip(width >= 1024, "menu button is mobile/tablet only");
+    test.skip(width >= 1280, "menu button is mobile/tablet only");
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog", { name: "Menu" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Projects" })).toBeVisible();
+  });
+
+  test("square project frame shows the location", async ({ page }) => {
+    await page.goto("/");
+    const carousel = page.getByRole("region", {
+      name: "Walls we have printed",
+    });
+    await expect(
+      carousel.getByText("Serene Heights, Semenyih, Selangor").first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText("UV wall printing specialist", { exact: false }).first(),
+    ).toBeVisible();
   });
 });

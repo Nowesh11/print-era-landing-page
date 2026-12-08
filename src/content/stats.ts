@@ -1,28 +1,40 @@
 import type { ContentStatus } from "./types";
 
-/** Section 4 stats strip. Copy from PDF page 4. */
+/** Section 4 stats strip. Copy from PDF page 4, amended Dec 2026 (website2.pdf page 7). */
 export const trust = {
-  title: "Malaysia's trusted direct-to-wall UV printing specialists",
+  title: {
+    en: "Malaysia's trusted direct-to-wall UV printing specialists",
+    ms: "Pakar cetakan UV terus ke dinding yang dipercayai di Malaysia",
+  },
   stats: [
     {
-      id: "coverage",
-      value: "Malaysia & Singapore",
-      label: "Printing across Malaysia and Singapore",
+      id: "height",
+      /** Replaces "Malaysia & Singapore" ("7 m, print height, at any width"). */
+      value: { en: "7 m", ms: "7 m" },
+      label: {
+        en: "Print height, at any width",
+        ms: "Ketinggian cetakan, sebarang lebar",
+      },
       status: "confirmed" satisfies ContentStatus,
     },
     {
       id: "rating",
-      value: "5.0",
-      label: "Average client rating",
-      /** NEEDS CONFIRMATION: source of the rating (Google reviews?) and permission to show it. */
-      status: "needs-confirmation" satisfies ContentStatus,
+      value: { en: "5.0", ms: "5.0" },
+      label: {
+        en: "5 star average client rating",
+        ms: "Purata penilaian pelanggan 5 bintang",
+      },
+      star: true,
+      status: "confirmed" satisfies ContentStatus,
     },
     {
-      id: "height",
-      value: "7 m",
-      label: "Max print height, any width",
-      /** NEEDS CONFIRMATION: PDF also says "23 ft" (≈7 m) and the draft site "2.7 m standard". */
-      status: "needs-confirmation" satisfies ContentStatus,
+      id: "resolution",
+      value: { en: "2,400 DPI", ms: "2,400 DPI" },
+      label: {
+        en: "Print resolution, for fine detail",
+        ms: "Resolusi cetakan, untuk perincian halus",
+      },
+      status: "confirmed" satisfies ContentStatus,
     },
   ],
 } as const;

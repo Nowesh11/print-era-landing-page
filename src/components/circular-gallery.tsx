@@ -20,6 +20,7 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(MotionPathPlugin);
@@ -168,6 +169,7 @@ export function CircularGallery({
   interval?: number;
   className?: string;
 }) {
+  const ui = useUi();
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const n = items.length;
   const [opened, setOpened] = React.useState(0);
@@ -239,7 +241,9 @@ export function CircularGallery({
         />
         <div
           role="img"
-          aria-label={current ? `${current.title}: illustration` : label}
+          aria-label={
+            current ? `${current.title}: ${ui.materials.illustration}` : label
+          }
           className="relative size-full overflow-hidden rounded-card-lg bg-slate-200 shadow-lifted ring-1 ring-white/70"
         >
           {near &&
@@ -301,7 +305,7 @@ export function CircularGallery({
           type="button"
           onClick={() => !busy && select(opened - 1)}
           aria-disabled={busy}
-          aria-label="Previous surface"
+          aria-label={ui.materials.previous}
           className="glass-strong absolute top-1/2 -left-3 z-[102] grid size-12 -translate-y-1/2 place-items-center rounded-full text-ink transition hover:scale-105 aria-disabled:opacity-60 sm:-left-6"
         >
           <ChevronLeft className="size-5" aria-hidden="true" />
@@ -310,7 +314,7 @@ export function CircularGallery({
           type="button"
           onClick={() => !busy && select(opened + 1)}
           aria-disabled={busy}
-          aria-label="Next surface"
+          aria-label={ui.materials.next}
           className="glass-strong absolute top-1/2 -right-3 z-[102] grid size-12 -translate-y-1/2 place-items-center rounded-full text-ink transition hover:scale-105 aria-disabled:opacity-60 sm:-right-6"
         >
           <ChevronRight className="size-5" aria-hidden="true" />
@@ -341,7 +345,7 @@ export function CircularGallery({
           <button
             type="button"
             onClick={() => setUserPaused((p) => !p)}
-            aria-label={playing ? "Pause the surfaces" : "Play the surfaces"}
+            aria-label={playing ? ui.materials.pause : ui.materials.play}
             className="glass-pill grid size-11 shrink-0 place-items-center text-ink"
           >
             {playing ? (

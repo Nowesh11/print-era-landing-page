@@ -1,18 +1,48 @@
+import {
+  Crosshair,
+  Droplets,
+  Focus,
+  House,
+  Layers,
+  type LucideIcon,
+  Sun,
+} from "lucide-react";
 import Image from "next/image";
 
 import { AnimatedShowcase } from "@/components/animated-showcase";
 import { about } from "@/content/about";
+import { type Locale, t } from "@/i18n/locales";
+import { cn } from "@/lib/utils";
 
-const services = about.services.map((s, i) => ({
-  id: `service-${i + 1}`,
-  eyebrow: s.tag,
-  title: s.title,
-  body: s.body,
-  image: s.image,
-}));
+const featureIcons: Record<string, LucideIcon> = {
+  seamless: Layers,
+  resolution: Focus,
+  uv: Sun,
+  waterproof: Droplets,
+  laser: Crosshair,
+  "indoor-outdoor": House,
+};
 
-export function About() {
+/** Where each feature tag floats around the printer (as in website2.pdf page 5). */
+const tagPositions: Record<string, string> = {
+  seamless: "top-[4%] left-[46%]",
+  resolution: "top-[30%] -left-1 sm:left-0",
+  uv: "top-[30%] right-0",
+  waterproof: "top-[48%] -right-1 sm:right-0",
+  laser: "top-[62%] left-[6%]",
+  "indoor-outdoor": "bottom-[4%] left-1/2 -translate-x-1/2",
+};
+
+export function About({ locale }: { locale: Locale }) {
   const machine = about.machineImage;
+  const services = about.services.map((s, i) => ({
+    id: `service-${i + 1}`,
+    eyebrow: t(s.tag, locale),
+    title: t(s.title, locale),
+    body: t(s.body, locale),
+    image: { src: s.image.src, alt: t(s.image.alt, locale) },
+  }));
+
   return (
     <section
       id="about"
@@ -36,20 +66,46 @@ export function About() {
                 aria-hidden="true"
                 className="size-2 rounded-full bg-brand-green"
               />
-              About Print Era
+              {t(about.eyebrow, locale)}
             </p>
             <h2 id="about-title" className="text-title font-semibold">
-              Innovative prints that{" "}
-              <span className="text-gradient-brand">bring walls to life</span>
+              {t(about.title.lead, locale)}{" "}
+              <span className="text-gradient-brand">
+                {t(about.title.emphasis, locale)}
+              </span>
             </h2>
             {about.paragraphs.map((p) => (
               <p
-                key={p}
+                key={p.en}
                 className="mt-5 max-w-[62ch] text-base leading-relaxed sm:text-lg"
               >
-                {p}
+                {t(p, locale)}
               </p>
             ))}
+
+            <h3 className="mt-10 text-lg font-semibold">
+              {t(about.featuresTitle, locale)}
+            </h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {about.features.map((f) => {
+                const Icon = featureIcons[f.id] ?? Layers;
+                return (
+                  <li key={f.id} className="glass flex gap-3 p-4">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-cta text-white">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-ink">
+                        {t(f.title, locale)}
+                      </span>
+                      <span className="mt-0.5 block text-sm leading-snug">
+                        {t(f.body, locale)}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div className="relative order-1 mx-auto w-full max-w-md lg:order-2">
@@ -59,7 +115,7 @@ export function About() {
             />
             <Image
               src={machine.src}
-              alt={machine.alt}
+              alt={t(machine.alt, locale)}
               width={machine.width}
               height={machine.height}
               sizes="(min-width: 1024px) 448px, 90vw"
@@ -69,21 +125,24 @@ export function About() {
               aria-hidden="true"
               className="mx-auto -mt-6 h-6 w-3/4 rounded-[50%] bg-slate-900/20 blur-xl"
             />
-            <ul>
-              {about.machineTags.map((tag, i) => (
+            {/* Feature tags around the printer; the list beside it carries the same text */}
+            <ul aria-hidden="true" className="hidden sm:block">
+              {about.features.map((f, i) => (
                 <li
-                  key={tag}
-                  className={
-                    i === 0
-                      ? "glass-pill absolute top-[18%] -left-2 animate-[float_6s_ease-in-out_infinite] px-4 py-2 text-sm font-semibold text-ink sm:left-0"
-                      : "glass-pill absolute top-[46%] -right-2 animate-[float_6s_ease-in-out_-3s_infinite] px-4 py-2 text-sm font-semibold text-ink sm:right-0"
-                  }
+                  key={f.id}
+                  className={cn(
+                    "glass-pill absolute max-w-[13rem] px-3 py-1.5 text-[0.6875rem] leading-tight font-semibold tracking-wide text-ink uppercase sm:px-3.5 sm:text-xs",
+                    i % 2
+                      ? "animate-[float_6s_ease-in-out_-3s_infinite]"
+                      : "animate-[float_6s_ease-in-out_infinite]",
+                    tagPositions[f.id],
+                  )}
                 >
                   <span
                     aria-hidden="true"
-                    className="mr-2 inline-block size-2 rounded-full bg-gradient-cta align-middle"
+                    className="mr-1.5 inline-block size-1.5 rounded-full bg-gradient-cta align-middle"
                   />
-                  {tag}
+                  {t(f.title, locale)}
                 </li>
               ))}
             </ul>
@@ -94,13 +153,16 @@ export function About() {
         <div className="mt-24 sm:mt-32">
           <div className="mb-12 max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
-              What we print
+              {t(about.servicesEyebrow, locale)}
             </p>
             <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">
-              Four kinds of wall we print
+              {t(about.servicesTitle, locale)}
             </h3>
           </div>
-          <AnimatedShowcase items={services} label="What we print" />
+          <AnimatedShowcase
+            items={services}
+            label={t(about.servicesEyebrow, locale)}
+          />
         </div>
       </div>
     </section>

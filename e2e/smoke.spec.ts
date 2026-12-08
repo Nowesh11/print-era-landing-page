@@ -6,7 +6,7 @@ test.describe("home page smoke test", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(
-      "Print Era | Direct-to-wall UV printing in Malaysia & Singapore",
+      "Print Era | UV wall printing specialist in Malaysia & Singapore",
     );
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });

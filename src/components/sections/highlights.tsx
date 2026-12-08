@@ -1,25 +1,17 @@
 import { HoverSlider } from "@/components/hover-slider";
 import { highlights } from "@/content/highlights";
+import { type Locale, t } from "@/i18n/locales";
 
-const eyebrows: Record<string, string> = {
-  quality: "print resolution",
-  options: "high, any width",
-};
-const stats: Record<string, string | undefined> = {
-  quality: "2,400 DPI",
-  options: "23 ft",
-};
+export function Highlights({ locale }: { locale: Locale }) {
+  const slides = highlights.cards.map((c) => ({
+    id: c.id,
+    title: t(c.title, locale),
+    stat: "stat" in c ? c.stat : undefined,
+    eyebrow: "eyebrow" in c ? t(c.eyebrow, locale) : undefined,
+    body: t(c.body, locale),
+    image: { src: c.image.src, alt: t(c.image.alt, locale) },
+  }));
 
-const slides = highlights.cards.map((c) => ({
-  id: c.id,
-  title: c.title,
-  stat: stats[c.id],
-  eyebrow: eyebrows[c.id],
-  body: c.body,
-  image: c.image,
-}));
-
-export function Highlights() {
   return (
     <section
       aria-labelledby="highlights-title"
@@ -34,13 +26,17 @@ export function Highlights() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
         <div className="mb-12 max-w-2xl">
           <p className="mb-4 text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
-            Why Print Era
+            {t(highlights.eyebrow, locale)}
           </p>
           <h2 id="highlights-title" className="text-title font-semibold">
-            Designed for your space,{" "}
-            <span className="text-gradient-brand">printed onto it</span>
+            {t(highlights.title.lead, locale)}{" "}
+            <span className="text-gradient-brand">
+              {t(highlights.title.emphasis, locale)}
+            </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg">{highlights.intro}</p>
+          <p className="mt-4 text-base sm:text-lg">
+            {t(highlights.intro, locale)}
+          </p>
         </div>
         <HoverSlider slides={slides} />
       </div>

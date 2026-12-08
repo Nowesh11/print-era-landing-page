@@ -67,7 +67,7 @@ Status markers in content files: `confirmed`, `needs-confirmation` (check `docs/
 - **Purpose:** Show the range of printable surfaces.
 - **Copy (PDF p.6):** "Printable surfaces" · "Experience our vast range of printing capabilities across numerous surfaces." · Wood, Brick, Tile, Fabric, Plaster, Metal, Canvas, Uneven surfaces, Glass, Leather, Concrete, Wallpaper.
 - **Layout:** Grid of 12 square tiles (3 cols mobile, 4 md, 6 lg), each a texture image with the label on a `glass-pill`. Needs licensed/own texture photos; until then use token-based gradient tiles + lucide icons (no stock photos without a licence).
-- **Built (Nov 2026):** `CircularGallery` (`src/components/circular-gallery.tsx`, adapted from Carousel Circular Image Gallery, GSAP MotionPath): the 12 surfaces as swatches that circle in from their dots, with a surface-button list, arrows and autoplay with pause. Swatches are textures generated for this site (`public/images/materials`) with Print Era artwork printed across part of each, labelled "Illustration".
+- **Built (Nov 2026):** `CircularGallery` (`src/components/circular-gallery.tsx`, adapted from Carousel Circular Image Gallery, GSAP MotionPath): the 12 surfaces as swatches that circle in from their dots, with a surface-button list, arrows and autoplay with pause. Swatches (Dec 2026) are stock surface photos with stock artwork blended across part of each (`public/images/surfaces`, credits in `CREDITS.md`), labelled "Illustration". The client asked for stock images here, not their project photos.
 - **Data:** `materials`, `materialsSection`.
 
 ## 7. How it works: `#how-it-works`

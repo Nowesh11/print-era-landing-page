@@ -35,7 +35,10 @@ test.describe("how it works glass folders", () => {
     });
     await expect(close).toHaveAttribute("aria-expanded", "true");
 
-    await section.getByRole("button", { name: "Printing on the wall" }).click();
+    await section
+      .getByRole("list", { name: "Setup & printing contents" })
+      .getByRole("button", { name: "Printing on the wall" })
+      .click();
     const dialog = page.getByRole("dialog", { name: "Printing on the wall" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("img")).toBeVisible();
@@ -55,5 +58,24 @@ test.describe("how it works glass folders", () => {
       .locator("#how-it-works")
       .getByRole("link", { name: /What to send us/ });
     await expect(link).toHaveAttribute("href", "#contact");
+  });
+
+  test("every item is listed under its folder and opens directly", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator("#how-it-works");
+    const list = section
+      .getByRole("listitem")
+      .filter({ hasText: "Mockup approval & booking" })
+      .getByRole("list")
+      .last();
+    await list.scrollIntoViewIfNeeded();
+    await expect(list.getByRole("button")).toHaveCount(3);
+    await list.getByRole("button", { name: /Designing your mockup/ }).click();
+    const dialog = page.getByRole("dialog", { name: "Designing your mockup" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
   });
 });

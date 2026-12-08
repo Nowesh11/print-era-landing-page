@@ -5,7 +5,7 @@ test.describe("highlights, materials, contact, floating button", () => {
     await page.goto("/");
     const section = page.locator("section[aria-labelledby=highlights-title]");
     await section.scrollIntoViewIfNeeded();
-    const fast = section.getByRole("button", { name: "Fast and Simple" });
+    const fast = section.getByRole("button", { name: "Fast and Easy" });
     await fast.click();
     await expect(fast).toHaveAttribute("aria-pressed", "true");
     await expect(section.getByText(/no drilling and no dust/)).toBeVisible();

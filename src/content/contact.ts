@@ -1,70 +1,154 @@
+import type { Localized } from "@/i18n/locales";
 import type { MeasurementUnit } from "@/lib/site";
 
 /** Section 8: Book a consultation. Copy + fields from the draft site. */
 export const contactSection = {
-  eyebrow: "Let's make it yours",
-  title: ["Big idea?", "Start with your wall."],
-  intro:
-    "Tell us a little about your space. We'll help you explore the possibilities and prepare a personalised quotation.",
-  /** NEEDS CONFIRMATION: draft says Malaysia only; PDF says Malaysia and Singapore. */
-  locationLine: "Penang, Malaysia · Service across Malaysia",
-  submitLabel: "Continue on WhatsApp",
-  helper:
-    "Opens WhatsApp with your enquiry ready to review and send. Please attach a photo of your wall in the chat.",
+  eyebrow: { en: "Let's make it yours", ms: "Jadikan ia milik anda" },
+  title: [
+    { en: "Big idea?", ms: "Ada idea besar?" },
+    { en: "Start with your wall.", ms: "Mulakan dengan dinding anda." },
+  ],
+  intro: {
+    en: "Tell us a little about your space. We'll help you explore the possibilities and prepare a personalised quotation.",
+    ms: "Ceritakan sedikit tentang ruang anda. Kami akan membantu anda meneroka pelbagai kemungkinan dan menyediakan sebut harga yang diperibadikan.",
+  },
+  locationLine: {
+    en: "Penang, Malaysia · Service across Malaysia & Singapore",
+    ms: "Pulau Pinang, Malaysia · Servis di seluruh Malaysia & Singapura",
+  },
+  whatsappGreeting: {
+    en: "Hi Print Era! I would like to enquire about printing.",
+    ms: "Hai Print Era! Saya ingin bertanya tentang cetakan.",
+  },
+  slideshowLabel: {
+    en: "Finished Print Era walls",
+    ms: "Dinding Print Era yang telah siap",
+  },
+  formTitle: { en: "Book a consultation", ms: "Tempah konsultasi" },
+  formIntro: {
+    en: "A few details now save a lot of back-and-forth later.",
+    ms: "Sedikit butiran sekarang menjimatkan banyak masa kemudian.",
+  },
+  submitLabel: { en: "Continue on WhatsApp", ms: "Teruskan di WhatsApp" },
+  helper: {
+    en: "Opens WhatsApp with your enquiry ready to review and send. Please attach a photo of your wall in the chat.",
+    ms: "Membuka WhatsApp dengan pertanyaan anda sedia untuk disemak dan dihantar. Sila lampirkan foto dinding anda dalam perbualan.",
+  },
+  sent: {
+    title: { en: "Your enquiry is ready", ms: "Pertanyaan anda sudah sedia" },
+    body: {
+      en: "WhatsApp has opened with your details. Press send, then attach a photo of your wall in the chat.",
+      ms: "WhatsApp telah dibuka dengan butiran anda. Tekan hantar, kemudian lampirkan foto dinding anda dalam perbualan.",
+    },
+    retry: {
+      en: "Didn’t open? Open WhatsApp",
+      ms: "Tidak terbuka? Buka WhatsApp",
+    },
+    edit: { en: "Edit my details", ms: "Ubah butiran saya" },
+  },
 } as const;
 
 /** Auto-sliding photos beside the form (finished jobs, not used elsewhere). All 4:5, 1120 × 1400. */
 export const contactImages = [
   {
     src: "/images/contact/peacock-wall.webp",
-    alt: "Wall print of a smiling child beside a peacock",
-    caption: "Devotional wall · Home",
+    alt: {
+      en: "Wall print of a smiling child beside a peacock",
+      ms: "Cetakan dinding seorang kanak-kanak tersenyum di sebelah merak",
+    },
+    caption: {
+      en: "Devotional wall · Home",
+      ms: "Dinding keagamaan · Kediaman",
+    },
   },
   {
     src: "/images/contact/pets-mural.webp",
-    alt: "Mural of a family's dogs and other pets, each with their name",
-    caption: "Family pets mural · Home",
+    alt: {
+      en: "Mural of a family's dogs and other pets, each with their name",
+      ms: "Mural anjing dan haiwan peliharaan sebuah keluarga, masing-masing dengan namanya",
+    },
+    caption: {
+      en: "Family pets mural · Home",
+      ms: "Mural haiwan peliharaan · Kediaman",
+    },
   },
   {
     src: "/images/contact/detail.webp",
-    alt: "Close-up of printed detail: golden feet on a pedestal surrounded by flowers",
-    caption: "Printed up close · Fine detail",
+    alt: {
+      en: "Close-up of printed detail: golden feet on a pedestal surrounded by flowers",
+      ms: "Gambar dekat perincian cetakan: kaki keemasan di atas alas dikelilingi bunga",
+    },
+    caption: {
+      en: "Printed up close · Fine detail",
+      ms: "Cetakan dari dekat · Perincian halus",
+    },
   },
 ] as const;
 
 export const enquiryFields = {
   name: {
-    label: "Your name",
-    placeholder: "What should we call you?",
+    label: { en: "Your name", ms: "Nama anda" },
+    placeholder: {
+      en: "What should we call you?",
+      ms: "Apakah nama panggilan anda?",
+    },
     maxLength: 100,
   },
   location: {
-    label: "Project location",
-    placeholder: "City / state",
+    label: { en: "Project location", ms: "Lokasi projek" },
+    placeholder: { en: "City / state", ms: "Bandar / negeri" },
     maxLength: 120,
   },
-  width: { label: "Wall width", placeholder: "e.g. 7" },
-  height: { label: "Wall height", placeholder: "e.g. 5" },
-  unit: { label: "Measurement unit" },
-  space: { label: "What's your space?" },
+  width: {
+    label: { en: "Wall width", ms: "Lebar dinding" },
+    placeholder: { en: "e.g. 7", ms: "cth. 7" },
+  },
+  height: {
+    label: { en: "Wall height", ms: "Tinggi dinding" },
+    placeholder: { en: "e.g. 5", ms: "cth. 5" },
+  },
+  unit: { label: { en: "Measurement unit", ms: "Unit ukuran" } },
+  space: { label: { en: "What's your space?", ms: "Apakah ruang anda?" } },
   idea: {
-    label: "Your design idea",
-    placeholder: "Tell us what you would love on your wall…",
+    label: { en: "Your design idea", ms: "Idea reka bentuk anda" },
+    placeholder: {
+      en: "Tell us what you would love on your wall…",
+      ms: "Ceritakan apa yang anda mahukan pada dinding anda…",
+    },
     maxLength: 1500,
   },
 } as const;
 
-export const measurementUnits: readonly MeasurementUnit[] = [
-  "Feet",
-  "Inches",
-  "Centimetres",
-  "Metres",
+export const measurementUnits: readonly {
+  value: MeasurementUnit;
+  label: Localized;
+}[] = [
+  { value: "Feet", label: { en: "Feet", ms: "Kaki" } },
+  { value: "Inches", label: { en: "Inches", ms: "Inci" } },
+  { value: "Centimetres", label: { en: "Centimetres", ms: "Sentimeter" } },
+  { value: "Metres", label: { en: "Metres", ms: "Meter" } },
 ];
 
-export const spaceTypes = [
-  "Home / feature wall",
-  "Prayer space",
-  "Business / commercial",
-  "Acrylic printing",
-  "Other",
-] as const;
+export const spaceTypes: readonly { value: string; label: Localized }[] = [
+  {
+    value: "Home / feature wall",
+    label: { en: "Home / feature wall", ms: "Kediaman / dinding ciri" },
+  },
+  {
+    value: "Prayer space",
+    label: { en: "Prayer space", ms: "Ruang sembahyang" },
+  },
+  {
+    value: "Business / commercial",
+    label: { en: "Business / commercial", ms: "Perniagaan / komersial" },
+  },
+  {
+    value: "UV wall panel series",
+    label: { en: "UV wall panel series", ms: "Siri panel dinding UV" },
+  },
+  {
+    value: "Acrylic printing",
+    label: { en: "Acrylic printing", ms: "Cetakan akrilik" },
+  },
+  { value: "Other", label: { en: "Other", ms: "Lain-lain" } },
+];

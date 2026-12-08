@@ -19,6 +19,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type ShowcaseItem = {
@@ -62,6 +63,7 @@ export function AnimatedShowcase({
   interval?: number;
   className?: string;
 }) {
+  const ui = useUi();
   const n = items.length;
   const [active, setActive] = React.useState(0);
   const [userPaused, setUserPaused] = React.useState<boolean | null>(null);
@@ -227,14 +229,14 @@ export function AnimatedShowcase({
               <div
                 className="flex gap-2"
                 role="group"
-                aria-label="Choose a service"
+                aria-label={ui.showcase.choose}
               >
                 {items.map((it, i) => (
                   <button
                     key={it.id}
                     type="button"
                     onClick={() => go(i)}
-                    aria-label={`Show ${it.title}`}
+                    aria-label={`${ui.showcase.show} ${it.title}`}
                     aria-current={i === active ? "true" : undefined}
                     className="group relative h-6 flex-1"
                   >
@@ -263,7 +265,7 @@ export function AnimatedShowcase({
                 <button
                   type="button"
                   onClick={() => go(active - 1)}
-                  aria-label="Previous service"
+                  aria-label={ui.showcase.previous}
                   className="glass-pill group grid size-11 place-items-center text-ink"
                 >
                   <ArrowLeft
@@ -274,7 +276,7 @@ export function AnimatedShowcase({
                 <button
                   type="button"
                   onClick={() => go(active + 1)}
-                  aria-label="Next service"
+                  aria-label={ui.showcase.next}
                   className="glass-pill group grid size-11 place-items-center text-ink"
                 >
                   <ArrowRight
@@ -291,7 +293,7 @@ export function AnimatedShowcase({
                   <button
                     type="button"
                     onClick={() => setUserPaused(playing)}
-                    aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+                    aria-label={playing ? ui.pauseAutoplay : ui.playAutoplay}
                     className="ml-auto grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-slate-900/5 hover:text-ink"
                   >
                     {playing ? (
@@ -307,7 +309,7 @@ export function AnimatedShowcase({
         </div>
 
         <p className="sr-only" aria-live={running ? "off" : "polite"}>
-          {`Service ${active + 1} of ${n}: ${item.title}`}
+          {ui.showcase.itemOf(active + 1, n, item.title)}
         </p>
       </div>
     </MotionConfig>

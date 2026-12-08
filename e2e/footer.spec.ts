@@ -5,7 +5,9 @@ test.describe("torn poster footer", () => {
     await page.goto("/");
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByRole("img", { name: /Print Era/ })).toBeAttached();
+    await expect(
+      footer.getByRole("link", { name: /Print Era/ }).first(),
+    ).toBeAttached();
     await expect(
       footer.getByRole("navigation", { name: "explore" }),
     ).toBeVisible();

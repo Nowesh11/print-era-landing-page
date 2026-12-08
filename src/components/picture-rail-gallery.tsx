@@ -20,6 +20,7 @@ import Image from "next/image";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface PictureRailItem {
@@ -351,6 +352,7 @@ export function PictureRailGallery({
   className,
   ...rest
 }: PictureRailGalleryProps) {
+  const ui = useUi();
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const count = items.length;
   const sectionRef = React.useRef<HTMLElement | null>(null);
@@ -1318,13 +1320,13 @@ export function PictureRailGallery({
         <div
           className="relative z-10 mt-1 flex justify-center"
           role="group"
-          aria-label={`${railLabel}: choose a print`}
+          aria-label={`${railLabel}: ${ui.projects.choosePrint}`}
         >
           {items.map((item, i) => (
             <button
               key={item.id}
               type="button"
-              aria-label={`Show ${item.title}`}
+              aria-label={`${ui.projects.show} ${item.title}`}
               aria-current={carouselIndex === i ? "true" : undefined}
               onClick={() => {
                 stop();
@@ -1370,7 +1372,7 @@ export function PictureRailGallery({
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+              aria-label={playing ? ui.pauseAutoplay : ui.playAutoplay}
               className="glass-pill grid size-10 shrink-0 place-items-center text-ink"
             >
               {playing ? (
@@ -1613,6 +1615,7 @@ function FrameArt({
 
 /** The back of the print in the detail view: a Print Era job card. */
 function JobCard({ item, unit }: { item: PictureRailItem; unit: number }) {
+  const ui = useUi();
   const font = clamp(unit * 0.036, 10, 14);
   return (
     <div
@@ -1630,7 +1633,7 @@ function JobCard({ item, unit }: { item: PictureRailItem; unit: number }) {
             className="h-[2.6em] w-auto"
           />
           <p className="mt-[1.2em] text-[0.72em] font-semibold tracking-[0.2em] text-ink-muted uppercase">
-            Job card
+            {ui.projects.rail.back}
           </p>
           <p
             className="font-heading font-semibold"
@@ -1655,9 +1658,7 @@ function JobCard({ item, unit }: { item: PictureRailItem; unit: number }) {
             ))}
           </ul>
         )}
-        <p className="text-[0.78em] text-ink-muted">
-          Printed directly on the wall by Print Era
-        </p>
+        <p className="text-[0.78em] text-ink-muted">{ui.projects.printedBy}</p>
       </div>
     </div>
   );
@@ -1698,6 +1699,7 @@ function Detail({
   onLift: (lifted: boolean) => void;
   onClose: () => void;
 }) {
+  const ui = useUi();
   const dialogRef = React.useRef<HTMLDivElement | null>(null);
   const figureRef = React.useRef<HTMLDivElement | null>(null);
   const spinRef = React.useRef<HTMLDivElement | null>(null);
@@ -2072,9 +2074,9 @@ function Detail({
               </span>
               <figcaption className="text-xs leading-snug text-ink-muted">
                 <span className="block text-sm font-semibold text-ink">
-                  On the client&rsquo;s wall
+                  {ui.projects.onWall}
                 </span>
-                The finished job, photographed on site.
+                {ui.projects.onWallNote}
               </figcaption>
             </figure>
           )}
@@ -2089,7 +2091,7 @@ function Detail({
               {item.link.label}
               <ArrowUpRight className="size-4" aria-hidden="true" />
               {item.link.external && (
-                <span className="sr-only">(opens WhatsApp)</span>
+                <span className="sr-only">{ui.opensWhatsapp}</span>
               )}
             </a>
           )}

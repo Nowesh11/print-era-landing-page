@@ -21,6 +21,7 @@ import {
 import Image from "next/image";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type HoverSlide = {
@@ -85,6 +86,7 @@ export function HoverSlider({
   interval?: number;
   className?: string;
 }) {
+  const ui = useUi();
   const [active, setActive] = React.useState(0);
   const [userPaused, setUserPaused] = React.useState(false);
   const [hold, setHold] = React.useState(false);
@@ -244,9 +246,7 @@ export function HoverSlider({
               <button
                 type="button"
                 onClick={() => setUserPaused((p) => !p)}
-                aria-label={
-                  playing ? "Pause the highlights" : "Play the highlights"
-                }
+                aria-label={playing ? ui.highlights.pause : ui.highlights.play}
                 className="glass-pill grid size-11 shrink-0 place-items-center text-ink"
               >
                 {playing ? (

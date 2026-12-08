@@ -2,28 +2,27 @@ import { ArrowUpRight, AtSign, Star } from "lucide-react";
 
 import { ReviewsWall } from "@/components/reviews-wall";
 import { Button } from "@/components/ui/button";
-import { highlights } from "@/content/highlights";
 import { trust } from "@/content/stats";
-import { publishableTestimonials as reviews } from "@/content/testimonials";
+import {
+  publishableTestimonials as reviews,
+  reviewsSection as copy,
+} from "@/content/testimonials";
+import { type Locale, t } from "@/i18n/locales";
+import { ui as dict } from "@/i18n/ui";
 import { site } from "@/lib/site";
 
 const average = reviews.length
   ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
   : 0;
-const coverage = trust.stats.find((s) => s.id === "coverage");
-const dpi = highlights.cards.find((c) => c.id === "quality");
 
-export function Reviews() {
+export function Reviews({ locale }: { locale: Locale }) {
   if (!reviews.length) return null;
-  const stats = [
-    { value: coverage?.value ?? "", label: coverage?.label ?? "" },
-    {
-      value: average.toFixed(1),
-      star: true,
-      label: `Average across ${reviews.length} client reviews`,
-    },
-    { value: dpi?.stat ?? "", label: "Print resolution, for fine detail" },
-  ];
+  const ui = dict[locale];
+  const stats = trust.stats.map((s) => ({
+    value: s.id === "rating" ? average.toFixed(1) : t(s.value, locale),
+    star: "star" in s && s.star,
+    label: t(s.label, locale),
+  }));
 
   return (
     <section
@@ -47,14 +46,22 @@ export function Reviews() {
                 aria-hidden="true"
                 className="size-2 rounded-full bg-brand-green"
               />
-              Client reviews
+              {t(copy.eyebrow, locale)}
             </p>
             <h2 id="reviews-title" className="text-title font-semibold">
-              What our <span className="text-gradient-brand">clients say</span>
+              {t(copy.title.lead, locale)}{" "}
+              <span className="text-gradient-brand">
+                {t(copy.title.emphasis, locale)}
+              </span>
             </h2>
             <p className="mt-4 max-w-md text-base sm:text-lg">
-              Homes, prayer rooms and businesses, in their own words.
+              {t(copy.intro, locale)}
             </p>
+            {t(copy.quoteNote, locale) ? (
+              <p className="mt-2 text-xs text-ink-muted">
+                {t(copy.quoteNote, locale)}
+              </p>
+            ) : null}
             <div className="glass mt-8 inline-flex items-center gap-4 px-5 py-4">
               <span className="stat text-4xl font-semibold text-ink">
                 {average.toFixed(1)}
@@ -65,8 +72,11 @@ export function Reviews() {
                     <Star key={i} className="size-4 fill-rating text-rating" />
                   ))}
                 </div>
-                <p className="mt-1 text-xs text-ink-muted">
-                  From {reviews.length} client reviews
+                <p className="mt-1 text-xs font-semibold text-ink">
+                  {t(copy.ratingLabel, locale)}
+                </p>
+                <p className="text-xs text-ink-muted">
+                  {t(copy.fromReviews(reviews.length), locale)}
                 </p>
               </div>
             </div>
@@ -78,9 +88,9 @@ export function Reviews() {
                   rel="noopener noreferrer"
                 >
                   <AtSign data-icon="inline-start" />
-                  More on {site.social.handle}
+                  {t(copy.more, locale)} {site.social.handle}
                   <ArrowUpRight data-icon="inline-end" />
-                  <span className="sr-only">(opens Instagram)</span>
+                  <span className="sr-only">{ui.opensInstagram}</span>
                 </a>
               </Button>
             </div>
@@ -93,11 +103,11 @@ export function Reviews() {
               {reviews.map((r) => (
                 <li key={r.id}>
                   <figure>
-                    <blockquote>{r.quote}</blockquote>
+                    <blockquote lang="en">{r.quote}</blockquote>
                     <figcaption>
-                      {r.name}, {r.role}
-                      {r.context ? `, ${r.context}` : ""}. Rated {r.rating} out
-                      of 5.
+                      {r.name}, {t(r.role, locale)}
+                      {r.context ? `, ${t(r.context, locale)}` : ""}.{" "}
+                      {ui.reviews.ratedSentence(r.rating)}
                     </figcaption>
                   </figure>
                 </li>
@@ -109,7 +119,7 @@ export function Reviews() {
         {/* Stats strip */}
         <div className="glass-strong mt-16 overflow-hidden">
           <p className="border-b border-line/70 px-6 pt-5 pb-4 text-center font-heading text-sm font-semibold text-ink">
-            {trust.title}
+            {t(trust.title, locale)}
           </p>
           <dl className="grid grid-cols-1 divide-y divide-line/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stats.map((s) => (

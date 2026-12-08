@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("projects picture rail", () => {
-  test("shows the heading and eight prints", async ({ page }) => {
+  test("shows the heading and all fourteen prints", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("#projects");
     await section.scrollIntoViewIfNeeded();
@@ -11,7 +11,7 @@ test.describe("projects picture rail", () => {
         name: "The projects we have done",
       }),
     ).toBeVisible();
-    await expect(section.locator("[data-frame]")).toHaveCount(8);
+    await expect(section.locator("[data-frame]")).toHaveCount(14);
   });
 
   test("keyboard: open a print, flip it, close it", async ({ page }) => {

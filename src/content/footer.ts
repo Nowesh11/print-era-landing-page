@@ -1,44 +1,69 @@
+import type { Localized } from "@/i18n/locales";
+
 import type { ContentStatus } from "./types";
 
-/** Section 10: Footer (torn-poster footer). */
+/** Section 10: Footer (torn-poster footer). Tidied Dec 2026 ("this page too messy"). */
 export const footer = {
   status: "confirmed" satisfies ContentStatus,
   /** Printed huge on the paper under the tear. */
   wordmark: "print era.",
   /** WhatsApp quick-message box on the sheet. */
   quickMessage: {
-    label: "Tell us about your wall, we reply on WhatsApp",
-    placeholder: "e.g. 3 m feature wall in Penang",
-    greeting: "Hi Print Era!",
+    label: {
+      en: "Tell us about your wall, we reply on WhatsApp",
+      ms: "Ceritakan tentang dinding anda, kami balas di WhatsApp",
+    },
+    placeholder: {
+      en: "e.g. 3 m feature wall in Penang",
+      ms: "cth. dinding ciri 3 m di Pulau Pinang",
+    },
+    greeting: { en: "Hi Print Era!", ms: "Hai Print Era!" },
+    question: { en: "I have a question.", ms: "Saya ada soalan." },
   },
   /** Line under the box: facts from src/lib/site.ts. */
-  statusLine: "Based in Penang · Printing across Malaysia & Singapore",
-  clock: { timeZone: "Asia/Kuala_Lumpur", label: "MYT" },
+  statusLine: {
+    en: "Based in Penang · Printing across Malaysia & Singapore",
+    ms: "Berpangkalan di Pulau Pinang · Mencetak di seluruh Malaysia & Singapura",
+  },
   columns: [
     {
-      title: "explore",
+      title: { en: "explore", ms: "terokai" },
       links: [
-        { label: "About", href: "#about" },
-        { label: "Projects", href: "#projects" },
-        { label: "How it works", href: "#how-it-works" },
+        { label: { en: "About", ms: "Tentang" }, href: "#about" },
+        { label: { en: "Projects", ms: "Projek" }, href: "#projects" },
+        {
+          label: { en: "How it works", ms: "Cara kerja" },
+          href: "#how-it-works",
+        },
       ],
-      cta: { label: "our work.", href: "#projects" },
+      cta: {
+        label: { en: "our work.", ms: "hasil kerja." },
+        href: "#projects",
+      },
     },
     {
-      title: "say hello",
+      title: { en: "say hello", ms: "hubungi kami" },
       links: [
-        { label: "Reviews", href: "#reviews" },
-        { label: "FAQs", href: "#faq" },
-        { label: "Get a quote", href: "#contact" },
+        { label: { en: "Reviews", ms: "Ulasan" }, href: "#reviews" },
+        { label: { en: "FAQs", ms: "Soalan lazim" }, href: "#faq" },
+        { label: { en: "Get a quote", ms: "Sebut harga" }, href: "#contact" },
       ],
       /** href filled with the WhatsApp link in the footer component */
-      cta: { label: "talk.", href: "" },
+      cta: { label: { en: "talk.", ms: "bual." }, href: "" },
     },
   ],
+  chat: { en: "chat with us", ms: "berbual dengan kami" },
   sideLinks: [
-    { icon: "doc", label: "faqs", href: "#faq" },
-    { icon: "globe", label: "penang, my", href: "#contact" },
+    { icon: "doc", label: { en: "faqs", ms: "soalan lazim" }, href: "#faq" },
+    {
+      icon: "globe",
+      label: { en: "penang, my", ms: "pulau pinang, my" },
+      href: "#contact",
+    },
   ],
-  copyright: "© 2026 Print Era",
-  credit: "printed straight onto the wall",
-} as const;
+  copyright: { en: "© 2026 Print Era", ms: "© 2026 Print Era" },
+  credit: {
+    en: "printed straight onto the wall",
+    ms: "dicetak terus pada dinding",
+  },
+} as const satisfies { [k: string]: unknown; chat: Localized };

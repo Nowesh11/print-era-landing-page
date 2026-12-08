@@ -3,9 +3,10 @@
 /*
  * Torn Poster Footer: adapted from the "Pushpin Tear Footer" pattern.
  * A brand-gradient sheet carries the footer's chrome (back to top, socials,
- * the logo, copy-number, a WhatsApp quick message, the status line, a live
- * Malaysia clock and two link columns). Its bottom has been ripped away from
- * a glossy pushpin, and the brand is printed on the pearl paper underneath.
+ * the logo, copy-number, a WhatsApp quick message, the status line and two
+ * link columns, laid out as one grid so nothing overlaps). Its bottom has
+ * been ripped away from a glossy pushpin, and the brand is printed on the
+ * pearl paper underneath.
  *
  * When it scrolls in, the chrome assembles, the pin drops and stabs, and the
  * sheet rips from the pin outwards: a jagged ridge with a white fibre rim and
@@ -22,6 +23,7 @@
 import Image from "next/image";
 import * as React from "react";
 
+import { useUi } from "@/components/locale-provider";
 import { whatsappLink } from "@/lib/site";
 
 // #region tear geometry
@@ -70,9 +72,9 @@ const XS: number[] = (() => {
 /** The lowest the ridge may climb at x, so it never crosses the sheet's content. */
 function ridgeFloor(x: number) {
   const d = Math.abs(x - 0.5);
-  if (d < 0.13) return 0.39;
-  if (d < 0.25) return 0.43;
-  return 0.5;
+  if (d < 0.13) return 0.46;
+  if (d < 0.25) return 0.48;
+  return 0.52;
 }
 
 function makeTear(seed: number, n = RIDGE_N): Tear {
@@ -298,42 +300,6 @@ function Icon({ name }: { name: IconName }) {
   }
 }
 
-/** Live Malaysia time with a blinking colon; "--:--" until mounted, so SSR never mismatches. */
-function Clock({ zone, label }: { zone: string; label: string }) {
-  const [t, setT] = React.useState(["--", "--"]);
-  React.useEffect(() => {
-    let f: Intl.DateTimeFormat;
-    try {
-      f = new Intl.DateTimeFormat("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-        timeZone: zone,
-      });
-    } catch {
-      f = new Intl.DateTimeFormat("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      });
-    }
-    const tick = () => setT(f.format(new Date()).split(":"));
-    const first = window.setTimeout(tick, 0);
-    const id = window.setInterval(tick, 10000);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(id);
-    };
-  }, [zone]);
-  return (
-    <span className="tpf-clock">
-      {label} {t[0]}
-      <i aria-hidden="true">:</i>
-      {t[1]}
-    </span>
-  );
-}
-
 /** The pushpin: glossy domed cap, waisted neck, flange, steel needle. Shaded from `--tpf-pin`. */
 function Pin({ id }: { id: string }) {
   const hi = "color-mix(in srgb, var(--tpf-pin) 38%, var(--color-white))";
@@ -455,7 +421,8 @@ const CSS =
   ".tpf-p{transition:opacity .8s var(--ease),translate .9s var(--ease),filter .8s var(--ease);transition-delay:calc(480ms + var(--i,0)*70ms)}" +
   ".tpf:not(.s3) .tpf-p{opacity:0;translate:0 18px;filter:blur(8px);transition-delay:0s}" +
   // top bar
-  ".tpf-top{left:0;right:0;top:max(10.8%,112px);transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;padding:0 11%;font-size:max(15px,2.6cqmin)}" +
+  ".tpf-chrome{left:0;right:0;top:0;padding:max(92px,8.5%) 11% 0;display:grid;gap:max(18px,2.4cqmin);font-size:var(--fs)}" +
+  ".tpf-top{position:relative;display:flex;align-items:center;justify-content:space-between;font-size:max(15px,2.4cqmin)}" +
   ".tpf-row{display:flex;align-items:center;gap:.55em}" +
   ".tpf-ib{display:grid;place-items:center;width:2.2em;height:2.2em;margin:-.3em;border-radius:50%;transition:transform .35s var(--ease),background-color .25s}" +
   ".tpf-ib:hover{transform:translateY(-2px);background:color-mix(in srgb,currentColor 14%,transparent)}" +
@@ -472,7 +439,9 @@ const CSS =
   ".tpf-toast{position:absolute;top:calc(100% + .5em);right:0;font-size:max(11px,1.6cqmin);letter-spacing:.04em;white-space:nowrap;padding:.35em .8em;border-radius:99px;background:var(--tpf-on-sheet);color:var(--color-brand-indigo);opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}" +
   ".tpf-toast.on{opacity:1;transform:none}" +
   // WhatsApp quick message: a white pill whose submit is the gradient knob
-  ".tpf-news{left:50%;top:max(15%,150px);width:max-content;transform:translateX(-50%);display:grid;justify-items:center;gap:max(10px,1.6cqmin);font-size:var(--fs)}" +
+  ".tpf-mid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:2em}" +
+  ".tpf-center{display:grid;justify-items:center;gap:max(10px,1.4cqmin);text-align:center}" +
+  ".tpf-news{display:grid;justify-items:center;gap:max(8px,1.2cqmin)}" +
   ".tpf-pill{position:relative;display:flex;align-items:center;width:max(280px,42cqmin);height:max(44px,5.8cqmin);padding:0 .35em 0 1.2em;border-radius:99px;background:var(--tpf-on-sheet);color:var(--color-ink);box-shadow:0 10px 30px -12px " +
   SHADE(45) +
   ";transition:box-shadow .3s var(--ease)}" +
@@ -487,14 +456,12 @@ const CSS =
   ".tpf-pill[data-sent=true] input{opacity:0}" +
   ".tpf-sent{position:absolute;left:1.2em;right:3em;top:0;bottom:0;display:flex;align-items:center;gap:.4em;font-size:max(13px,2cqmin);color:var(--color-brand-indigo);pointer-events:none;opacity:0;transition:opacity .4s}" +
   ".tpf-pill[data-sent=true] .tpf-sent{opacity:1}" +
-  ".tpf-flank{top:max(22.4%,216px);transform:translate(-50%,-50%);font-size:var(--fs);letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;opacity:.85}" +
-  ".tpf-clock{font-variant-numeric:tabular-nums}.tpf-clock i{font-style:normal;animation:tpf-blink 2s steps(1) infinite}" +
-  ".tpf-status{left:50%;top:30.6%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6em;font-size:max(14px,2.1cqmin);white-space:nowrap;letter-spacing:.01em}" +
+  ".tpf-status{display:inline-flex;align-items:center;gap:.6em;font-size:max(13px,1.9cqmin);letter-spacing:.01em;opacity:.92}" +
   ".tpf-live{position:relative;width:.5em;height:.5em;border-radius:50%;background:var(--color-brand-green)}" +
   ".tpf-live::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--color-brand-green);animation:tpf-ping 2.2s var(--ease) infinite}" +
   // link columns
-  ".tpf-col{top:27.5%;display:grid;gap:max(5px,.9cqmin);font-size:var(--fs)}" +
-  ".tpf-col.l{left:14%;justify-items:start}.tpf-col.r{right:14%;justify-items:end;text-align:right}" +
+  ".tpf-col{display:grid;gap:max(5px,.9cqmin);font-size:var(--fs)}" +
+  ".tpf-col.l{justify-items:start}.tpf-col.r{justify-items:end;text-align:right}" +
   ".tpf-col h2{all:unset;display:flex;align-items:center;gap:1em;margin-bottom:max(4px,.6cqmin);opacity:.8;font-family:var(--font-heading);letter-spacing:.04em}" +
   ".tpf-col.r h2{flex-direction:row-reverse}" +
   ".tpf-col h2 .tpf-ico{width:1.1em;height:1.1em}" +
@@ -556,10 +523,11 @@ const CSS =
   ".tpf-handle:hover{text-decoration:underline;text-underline-offset:.2em}" +
   // phone column
   "@container (max-width: 620px){" +
-  ".tpf-top{padding:0 7%}.tpf-flank,.tpf-mail span{display:none}" +
-  ".tpf-news{top:max(16%,150px)}.tpf-pill{width:min(84cqw,340px)}" +
-  ".tpf-status{top:max(29%,262px);white-space:normal;text-align:center;width:86cqw;justify-content:center}" +
-  ".tpf-col{top:max(36.5%,312px)}.tpf-col.l{left:7%}.tpf-col.r{right:7%}.tpf-col li:nth-child(n+3){display:none}" +
+  ".tpf-chrome{padding:76px 6% 0;gap:14px}.tpf-mail span,.tpf-logo{display:none}" +
+  ".tpf-mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 1em}" +
+  ".tpf-center{grid-column:1/-1;grid-row:1}.tpf-pill{width:min(88cqw,340px)}" +
+  ".tpf-status{justify-content:center}" +
+  ".tpf-col ul{display:none}" +
   ".tpf-side{top:86%}.tpf-side.l{left:16%!important}.tpf-side.r{left:84%!important}" +
   ".tpf-foot{padding:0 7%;bottom:3.5%}.tpf-credit{display:none}" +
   "}" +
@@ -568,7 +536,6 @@ const CSS =
   "@keyframes tpf-shade{0%{transform:rotate(16deg) translateX(-60%) scale(2.4);opacity:0}80%{transform:rotate(16deg);opacity:1}100%{transform:rotate(16deg);opacity:1}}" +
   "@keyframes tpf-stab{0%{transform:translateY(-22%) rotate(-10deg)}70%{transform:translateY(1.5%) rotate(1deg)}100%{transform:none}}" +
   "@keyframes tpf-dot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-2.5px);opacity:1}}" +
-  "@keyframes tpf-blink{0%{opacity:1}50%{opacity:.25}}" +
   "@keyframes tpf-ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}" +
   "@media (prefers-reduced-motion: reduce){.tpf *,.tpf *::before,.tpf *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}";
 
@@ -595,7 +562,6 @@ export type TornPosterFooterProps = {
   quickMessage: { label: string; placeholder: string; greeting: string };
   statusLine: string;
   statusHref: string;
-  clock: { timeZone: string; label: string };
   columns: readonly FooterColumn[];
   chat: FooterLink;
   sideLinks: readonly { icon: "doc" | "globe"; label: string; href: string }[];
@@ -629,6 +595,42 @@ function A({
     >
       {children}
     </a>
+  );
+}
+
+/** A link column on the sheet: title, links and one big call to action. */
+function Column({
+  c,
+  side,
+  i,
+}: {
+  c: FooterColumn;
+  side: "l" | "r";
+  i: number;
+}) {
+  return (
+    <nav
+      className={"tpf-col tpf-h " + side}
+      style={{ "--i": i } as React.CSSProperties}
+      aria-label={c.title}
+    >
+      <h2>
+        {c.title}
+        <Icon name="squiggle" />
+      </h2>
+      <ul>
+        {c.links.map((l) => (
+          <li key={l.label}>
+            <A href={l.href}>{l.label}</A>
+          </li>
+        ))}
+      </ul>
+      {c.cta ? (
+        <A href={c.cta.href} className="tpf-big">
+          {c.cta.label}
+        </A>
+      ) : null}
+    </nav>
   );
 }
 
@@ -682,7 +684,6 @@ export function TornPosterFooter({
   quickMessage,
   statusLine,
   statusHref,
-  clock,
   columns,
   chat,
   sideLinks,
@@ -691,6 +692,7 @@ export function TornPosterFooter({
   handle,
   seed = 11,
 }: TornPosterFooterProps) {
+  const ui = useUi();
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const rootRef = React.useRef<HTMLElement>(null);
   const svgRef = React.useRef<SVGSVGElement>(null);
@@ -939,7 +941,7 @@ export function TornPosterFooter({
   const copyPhone = () => {
     if (navigator.clipboard?.writeText)
       navigator.clipboard.writeText(phone.copy).then(
-        () => flash("number copied"),
+        () => flash(ui.footer.copied),
         () => flash(phone.display),
       );
     else flash(phone.display);
@@ -1117,123 +1119,92 @@ export function TornPosterFooter({
       </svg>
 
       {/* ---- on the sheet ---- */}
-      <div className="tpf-z tpf-top">
-        <div className="tpf-row tpf-h" style={I(0)}>
-          <button
-            type="button"
-            className="tpf-ib tpf-up"
-            onClick={toTop}
-            aria-label="Back to top"
-          >
-            <Icon name="chevL" />
-          </button>
-          <span style={{ width: ".6em" }} />
-          {socials.map((l) => (
-            <A key={l.label} href={l.href} className="tpf-ib" label={l.label}>
-              <Icon name={l.icon} />
-            </A>
-          ))}
+      <div className="tpf-z tpf-chrome">
+        <div className="tpf-top">
+          <div className="tpf-row tpf-h" style={I(0)}>
+            <button
+              type="button"
+              className="tpf-ib tpf-up"
+              onClick={toTop}
+              aria-label={ui.footer.backToTop}
+            >
+              <Icon name="chevL" />
+            </button>
+            <span style={{ width: ".6em" }} />
+            {socials.map((l) => (
+              <A key={l.label} href={l.href} className="tpf-ib" label={l.label}>
+                <Icon name={l.icon} />
+              </A>
+            ))}
+          </div>
+          <a href="#home" className="tpf-logo tpf-h" style={I(1)}>
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              sizes="200px"
+            />
+          </a>
+          <div className="tpf-h" style={{ ...I(2), position: "relative" }}>
+            <button
+              type="button"
+              className="tpf-mail"
+              onClick={copyPhone}
+              aria-label={ui.footer.copyNumber(phone.display)}
+            >
+              <span>{phone.display}</span>
+              <Icon name="copy" />
+            </button>
+            <span
+              className={"tpf-toast" + (toast ? " on" : "")}
+              role="status"
+              aria-live="polite"
+            >
+              {toast}
+            </span>
+          </div>
         </div>
-        <a href="#home" className="tpf-logo tpf-h" style={I(1)}>
-          <Image
-            src={logo.src}
-            alt={logo.alt}
-            width={logo.width}
-            height={logo.height}
-            sizes="200px"
-          />
-        </a>
-        <div className="tpf-h" style={{ ...I(2), position: "relative" }}>
-          <button
-            type="button"
-            className="tpf-mail"
-            onClick={copyPhone}
-            aria-label={`Copy our WhatsApp number, ${phone.display}`}
-          >
-            <span>{phone.display}</span>
-            <Icon name="copy" />
-          </button>
-          <span
-            className={"tpf-toast" + (toast ? " on" : "")}
-            role="status"
-            aria-live="polite"
-          >
-            {toast}
-          </span>
+        <div className="tpf-mid">
+          {columns[0] ? <Column c={columns[0]} side="l" i={4} /> : null}
+          <div className="tpf-center tpf-h" style={I(3)}>
+            <form className="tpf-news" onSubmit={submit}>
+              <label htmlFor={uid + "m"}>{quickMessage.label}</label>
+              <div className="tpf-pill" data-sent={sent}>
+                <input
+                  id={uid + "m"}
+                  type="text"
+                  placeholder={quickMessage.placeholder}
+                  maxLength={300}
+                  value={message}
+                  disabled={sent}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+                <span className="tpf-sent" aria-live="polite">
+                  {sent ? (
+                    <>
+                      <Icon name="check" /> {ui.footer.opening}
+                    </>
+                  ) : null}
+                </span>
+                <button
+                  type="submit"
+                  className="tpf-knob"
+                  aria-label={ui.footer.send}
+                  disabled={sent}
+                >
+                  <Icon name={sent ? "check" : "arrow"} />
+                </button>
+              </div>
+            </form>
+            <A href={statusHref} className="tpf-status">
+              <i className="tpf-live" aria-hidden="true" />
+              <span>{statusLine}</span>
+            </A>
+          </div>
+          {columns[1] ? <Column c={columns[1]} side="r" i={6} /> : null}
         </div>
       </div>
-
-      <form className="tpf-z tpf-news tpf-h" style={I(3)} onSubmit={submit}>
-        <label htmlFor={uid + "m"}>{quickMessage.label}</label>
-        <div className="tpf-pill" data-sent={sent}>
-          <input
-            id={uid + "m"}
-            type="text"
-            placeholder={quickMessage.placeholder}
-            maxLength={300}
-            value={message}
-            disabled={sent}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-          <span className="tpf-sent" aria-live="polite">
-            {sent ? (
-              <>
-                <Icon name="check" /> opening WhatsApp…
-              </>
-            ) : null}
-          </span>
-          <button
-            type="submit"
-            className="tpf-knob"
-            aria-label="Send on WhatsApp (opens WhatsApp)"
-            disabled={sent}
-          >
-            <Icon name={sent ? "check" : "arrow"} />
-          </button>
-        </div>
-      </form>
-
-      <span className="tpf-z tpf-flank tpf-h" style={{ ...I(4), left: "24%" }}>
-        {tagline}
-      </span>
-      <span
-        className="tpf-z tpf-flank tpf-h"
-        style={{ ...I(4), left: "76%" }}
-        title={"Local time, " + clock.timeZone}
-      >
-        <Clock zone={clock.timeZone} label={clock.label} />
-      </span>
-
-      <A href={statusHref} className="tpf-z tpf-status tpf-h" style={I(5)}>
-        <i className="tpf-live" aria-hidden="true" />
-        <span>{statusLine}</span>
-      </A>
-
-      {columns.slice(0, 2).map((c, i) => (
-        <nav
-          key={c.title}
-          className={"tpf-z tpf-col tpf-h " + (i ? "r" : "l")}
-          style={I(6 + i)}
-          aria-label={c.title}
-        >
-          <h2>
-            {c.title}
-            <Icon name="squiggle" />
-          </h2>
-          <ul>
-            {c.links.map((l) => (
-              <li key={l.label}>
-                <A href={l.href}>{l.label}</A>
-              </li>
-            ))}
-          </ul>
-          {c.cta ? (
-            <A href={c.cta.href} className="tpf-big">
-              {c.cta.label}
-            </A>
-          ) : null}
-        </nav>
-      ))}
 
       {/* ---- the pin ---- */}
       <button
@@ -1242,7 +1213,7 @@ export function TornPosterFooter({
         className="tpf-pin"
         data-pin={pin}
         onClick={repin}
-        aria-label="Pull the pin to tear a new edge"
+        aria-label={ui.footer.pin}
       >
         <span className="tpf-shadow" aria-hidden="true" />
         <span className="tpf-tilt">
@@ -1270,7 +1241,7 @@ export function TornPosterFooter({
         <a
           href="#home"
           className="tpf-word"
-          aria-label={`${brandName}, back to top`}
+          aria-label={ui.footer.toTop(brandName)}
         >
           <span>{wordmark}</span>
         </a>

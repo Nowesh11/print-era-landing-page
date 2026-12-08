@@ -2,7 +2,8 @@
 
 /*
  * Project Orbit Carousel: adapted from the "Dish Orbit Carousel" pattern.
- * A finished wall sits in a round frame; changing project swings it out over
+ * A finished wall sits in a rounded square frame (the client asked for
+ * square, Dec 2026); changing project swings it out over
  * the top on a wide orbit while the next one swings in from the other side.
  * The two-weight title wipes out and back in (thin line from the right, heavy
  * line from the left), the detail card cross-fades, and a band in the brand
@@ -18,6 +19,7 @@ import { gsap } from "gsap";
 import {
   ChevronLeft,
   ChevronRight,
+  MapPin,
   MessageCircle,
   Pause,
   Play,
@@ -32,7 +34,8 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import type { ProjectCategoryId, ShowcaseProject } from "@/content/projects";
+import { useUi } from "@/components/locale-provider";
+import type { ShowcaseAccent } from "@/content/projects";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -61,8 +64,8 @@ const ORBIT_X = 50;
 const ORBIT_Y = -150;
 const ORBIT_R = 200;
 const BAND = 36;
-// Plate box is inset 12% → 76 units square, top at 12. Pivot relative to it:
-const PLATE_ORIGIN = "50% -213%";
+// Plate box is inset 7% → 86 units square, top at 7. Pivot relative to it:
+const PLATE_ORIGIN = "50% -183%";
 const SWING = 50; // degrees the plate travels round the pivot
 const THUMB = 88; // thumbnail pitch, px
 
@@ -130,23 +133,41 @@ function tokenColor(token: string): string {
   return v || "currentColor";
 }
 
+/** A showcase project with its text already in the page language. */
+export type OrbitProject = {
+  id: string;
+  /** Full title, for enquiries and screen readers. */
+  name: string;
+  title: string;
+  subtitle: string;
+  /** e.g. "Direct wall printing" */
+  service: string;
+  /** e.g. "Home" */
+  space: string;
+  location?: string;
+  description: string;
+  details: readonly string[];
+  image: { src: string; alt: string };
+  accent: ShowcaseAccent;
+};
+
 export type ProjectOrbitCarouselProps = {
-  projects: readonly ShowcaseProject[];
-  categoryLabels: Record<ProjectCategoryId, string>;
-  /** Autoplay interval in ms. */
+  projects: readonly OrbitProject[];
+  /** Autoplay interval in ms. Slowed from 6 s so the longer write-ups can be read. */
   interval?: number;
   className?: string;
 };
 
 export function ProjectOrbitCarousel({
   projects,
-  categoryLabels,
-  interval = 6000,
+  interval = 10000,
   className,
 }: ProjectOrbitCarouselProps) {
+  const ui = useUi();
   const n = projects.length;
   const [index, setIndex] = useState(0);
   const [tab, setTab] = useState<"overview" | "details">("overview");
+  const [expanded, setExpanded] = useState(false);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [hold, setHold] = useState(false);
   const [inView, setInView] = useState(true);
@@ -160,7 +181,9 @@ export function ProjectOrbitCarousel({
   );
   // Reduced motion starts paused; the button always overrides.
   const playing = userPaused === null ? !reduced : !userPaused;
-  const running = playing && !hold && inView && pageVisible && n > 1;
+  // Reading the full write-up pauses autoplay.
+  const running =
+    playing && !hold && !expanded && inView && pageVisible && n > 1;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const winRef = useRef<HTMLDivElement>(null);
@@ -188,6 +211,7 @@ export function ProjectOrbitCarousel({
       dirRef.current = dir ?? stepDirection(cur, next, n);
       indexRef.current = next;
       setIndex(next);
+      setExpanded(false);
     },
     [n],
   );
@@ -383,9 +407,7 @@ export function ProjectOrbitCarousel({
   const project = projects[index];
   const start = stripStart(index, n, visible);
   const enquiry = project
-    ? whatsappLink(
-        `Hi Print Era! I saw the "${project.title} ${project.subtitle}" wall on your website and would like something similar.`,
-      )
+    ? whatsappLink(ui.hero.enquiry(project.name))
     : undefined;
 
   return (
@@ -393,7 +415,7 @@ export function ProjectOrbitCarousel({
       ref={rootRef}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Walls we have printed"
+      aria-label={ui.hero.carouselLabel}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
@@ -408,7 +430,7 @@ export function ProjectOrbitCarousel({
         className,
       )}
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-6 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         {/* Stage: the orbiting plates */}
         <div
           className="relative mx-auto aspect-square w-full max-w-[22rem] touch-pan-y select-none sm:max-w-none"
@@ -431,7 +453,7 @@ export function ProjectOrbitCarousel({
             />
           </svg>
 
-          <div className="absolute inset-[12%]">
+          <div className="absolute inset-[7%]">
             {projects.map((p, i) => (
               <div
                 key={p.id}
@@ -445,8 +467,8 @@ export function ProjectOrbitCarousel({
                 )}
                 style={{ transformOrigin: PLATE_ORIGIN }}
               >
-                <div className="size-full rounded-full bg-gradient-brand p-[3%] shadow-lifted">
-                  <div className="relative size-full overflow-hidden rounded-full ring-1 ring-white/30">
+                <div className="size-full rounded-card-lg bg-gradient-brand p-[3%] shadow-lifted">
+                  <div className="relative size-full overflow-hidden rounded-card-sm ring-1 ring-white/30">
                     <Image
                       src={p.image.src}
                       alt={p.image.alt}
@@ -469,7 +491,7 @@ export function ProjectOrbitCarousel({
               <button
                 key={p.id}
                 type="button"
-                aria-label={`Show ${p.title} ${p.subtitle}`}
+                aria-label={`${ui.hero.show} ${p.title} ${p.subtitle}`}
                 aria-current={i === index ? "true" : undefined}
                 onClick={() => go(i)}
                 className="group grid h-6 w-6 place-items-center rounded-full transition-[height] duration-(--duration-slow) ease-glass aria-[current]:h-8"
@@ -496,19 +518,18 @@ export function ProjectOrbitCarousel({
                   data-eye
                   className="mb-2 text-xs font-semibold tracking-[0.18em] text-brand-sky uppercase"
                 >
-                  {String(i + 1).padStart(2, "0")} ·{" "}
-                  {categoryLabels[p.category]}
+                  {String(i + 1).padStart(2, "0")} · {p.service}
                 </p>
                 <p className="font-heading leading-none text-white uppercase">
                   <span
                     data-t1
-                    className="block text-[clamp(2rem,3.6vw,3.25rem)] font-extralight tracking-[-0.015em]"
+                    className="block text-[clamp(1.5rem,2.4vw,2.5rem)] font-extralight tracking-[-0.015em]"
                   >
                     {p.title}
                   </span>
                   <span
                     data-t2
-                    className="mt-1 block text-[clamp(2.25rem,4.2vw,3.75rem)] font-extrabold tracking-[-0.03em]"
+                    className="mt-1 block text-[clamp(1.75rem,2.8vw,2.875rem)] font-extrabold tracking-[-0.03em]"
                   >
                     {p.subtitle}
                   </span>
@@ -519,24 +540,35 @@ export function ProjectOrbitCarousel({
 
           <div className="glass-strong p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3 whitespace-nowrap">
+              <div className="flex min-w-0 items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="h-9 w-1.5 rounded-full transition-colors duration-(--duration-slow)"
+                  className="h-9 w-1.5 shrink-0 rounded-full transition-colors duration-(--duration-slow)"
                   style={{
                     background: `var(--color-${project?.accent ?? "brand-sky"})`,
                   }}
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
-                    {project?.space}
+                    {project?.space} · {ui.hero.finishedProject}
                   </p>
-                  <p className="text-xs text-white/75">Finished project</p>
+                  {project?.location ? (
+                    <p className="flex items-start gap-1 text-xs text-white/85">
+                      <MapPin
+                        className="mt-px size-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <span className="sr-only">{ui.hero.location}: </span>
+                        {project.location}
+                      </span>
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div
                 role="group"
-                aria-label="Project info"
+                aria-label={ui.hero.projectInfo}
                 className="flex rounded-full bg-white/10 p-0.5 text-xs"
               >
                 {(["overview", "details"] as const).map((t) => (
@@ -545,9 +577,9 @@ export function ProjectOrbitCarousel({
                     type="button"
                     aria-pressed={tab === t}
                     onClick={() => setTab(t)}
-                    className="rounded-full px-3 py-1.5 font-medium text-white/80 capitalize transition-colors aria-pressed:bg-white aria-pressed:text-ink"
+                    className="rounded-full px-3 py-1.5 font-medium text-white/80 transition-colors aria-pressed:bg-white aria-pressed:text-ink"
                   >
-                    {t}
+                    {t === "overview" ? ui.hero.overview : ui.hero.details}
                   </button>
                 ))}
               </div>
@@ -563,12 +595,17 @@ export function ProjectOrbitCarousel({
                   className={cn("[grid-area:1/1]", i !== 0 && "invisible")}
                 >
                   {tab === "overview" ? (
-                    <p className="min-h-[4.5rem] text-sm leading-relaxed text-white/90">
+                    <p
+                      className={cn(
+                        "min-h-[4.5rem] text-sm leading-relaxed text-white/90",
+                        !expanded && "line-clamp-5",
+                      )}
+                    >
                       {p.description}
                     </p>
                   ) : (
                     <ul className="flex min-h-[4.5rem] flex-wrap content-start gap-2">
-                      {[categoryLabels[p.category], ...p.details].map((d) => (
+                      {[p.service, p.space, ...p.details].map((d) => (
                         <li
                           key={d}
                           className="rounded-full bg-white/12 px-3 py-1 text-xs text-white"
@@ -581,6 +618,16 @@ export function ProjectOrbitCarousel({
                 </div>
               ))}
             </div>
+            {tab === "overview" ? (
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpanded((e) => !e)}
+                className="mt-2 block text-xs font-semibold text-brand-sky underline-offset-4 hover:underline"
+              >
+                {expanded ? ui.hero.showLess : ui.hero.readMore}
+              </button>
+            ) : null}
             <a
               href={enquiry}
               target="_blank"
@@ -588,8 +635,8 @@ export function ProjectOrbitCarousel({
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:underline"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Ask about a wall like this
-              <span className="sr-only">(opens WhatsApp)</span>
+              {ui.hero.askLikeThis}
+              <span className="sr-only">{ui.opensWhatsapp}</span>
             </a>
           </div>
         </div>
@@ -599,7 +646,7 @@ export function ProjectOrbitCarousel({
       <div className="mt-6 flex items-center gap-1">
         <button
           type="button"
-          aria-label="Previous project"
+          aria-label={ui.hero.previous}
           onClick={() => step(-1)}
           className="grid size-10 shrink-0 place-items-center rounded-full text-white hover:bg-white/10"
         >
@@ -628,7 +675,7 @@ export function ProjectOrbitCarousel({
                   onClick={() => go(i)}
                   className="group relative flex w-20 flex-col items-center gap-1.5 overflow-hidden rounded-card-sm px-1 pt-2 pb-2.5 transition-colors duration-(--duration-slow) hover:bg-white/8 aria-[current]:bg-white/14"
                 >
-                  <span className="relative size-12 overflow-hidden rounded-full ring-2 ring-white/25 transition-transform duration-(--duration-slow) group-aria-[current]:scale-105 group-aria-[current]:ring-white/80">
+                  <span className="relative size-12 overflow-hidden rounded-[0.625rem] ring-2 ring-white/25 transition-transform duration-(--duration-slow) group-aria-[current]:scale-105 group-aria-[current]:ring-white/80">
                     <Image
                       src={p.image.src}
                       alt=""
@@ -663,7 +710,7 @@ export function ProjectOrbitCarousel({
         </div>
         <button
           type="button"
-          aria-label="Next project"
+          aria-label={ui.hero.next}
           onClick={() => step(1)}
           className="grid size-10 shrink-0 place-items-center rounded-full text-white hover:bg-white/10"
         >
@@ -671,7 +718,7 @@ export function ProjectOrbitCarousel({
         </button>
         <button
           type="button"
-          aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+          aria-label={playing ? ui.pauseAutoplay : ui.playAutoplay}
           onClick={() => setUserPaused(playing)}
           className="glass-pill ml-1 grid size-10 shrink-0 place-items-center"
         >
@@ -685,7 +732,7 @@ export function ProjectOrbitCarousel({
 
       <p className="sr-only" aria-live={running ? "off" : "polite"}>
         {project
-          ? `Project ${index + 1} of ${n}: ${project.title} ${project.subtitle}, ${project.space}`
+          ? `${ui.hero.projectOf(index + 1, n)}: ${project.name}, ${project.space}${project.location ? `, ${project.location}` : ""}`
           : ""}
       </p>
     </div>

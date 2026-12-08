@@ -1,3 +1,5 @@
+import type { Locale, Localized } from "@/i18n/locales";
+
 /**
  * Print Era site config: the single source of truth for business details.
  * Facts here come from the client's sample PDF and the current draft site.
@@ -11,8 +13,14 @@ const siteUrl = (
 export const site = {
   name: "Print Era",
   tagline: "A New Age of Printing",
-  description:
-    "Direct-to-wall UV printing for homes and businesses in Malaysia and Singapore. Based in Penang.",
+  description: {
+    en: "Direct-to-wall UV printing for homes and businesses in Malaysia and Singapore. Based in Penang.",
+    ms: "Cetakan UV terus ke dinding untuk kediaman dan perniagaan di Malaysia dan Singapura. Berpangkalan di Pulau Pinang.",
+  } satisfies Localized,
+  title: {
+    en: "Print Era | UV wall printing specialist in Malaysia & Singapore",
+    ms: "Print Era | Pakar cetakan dinding UV di Malaysia & Singapura",
+  } satisfies Localized,
   url: siteUrl,
   whatsapp: {
     /** E.164 digits only, used to build wa.me links */
@@ -33,17 +41,17 @@ export const site = {
   serviceArea: ["Malaysia", "Singapore"],
 } as const;
 
-/** Section anchors, in page order. Matches docs/SECTIONS.md. */
+/** Section anchors, in page order (client's arrangement, Dec 2026). */
 export const navLinks = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "reviews", label: "Reviews" },
-  { id: "projects", label: "Projects" },
-  { id: "materials", label: "Materials" },
-  { id: "how-it-works", label: "How it works" },
-  { id: "faq", label: "FAQs" },
-  { id: "contact", label: "Contact" },
-] as const;
+  { id: "home", label: { en: "Home", ms: "Utama" } },
+  { id: "about", label: { en: "About", ms: "Tentang" } },
+  { id: "materials", label: { en: "Materials", ms: "Bahan" } },
+  { id: "reviews", label: { en: "Reviews", ms: "Ulasan" } },
+  { id: "projects", label: { en: "Projects", ms: "Projek" } },
+  { id: "how-it-works", label: { en: "How it works", ms: "Cara kerja" } },
+  { id: "contact", label: { en: "Contact", ms: "Hubungi" } },
+  { id: "faq", label: { en: "FAQs", ms: "Soalan lazim" } },
+] as const satisfies readonly { id: string; label: Localized }[];
 
 export type SectionId = (typeof navLinks)[number]["id"];
 
@@ -64,26 +72,53 @@ export type EnquiryDetails = {
   location: string;
   width: string | number;
   height: string | number;
-  unit: MeasurementUnit;
+  unit: string;
   space: string;
   idea?: string;
+};
+
+const enquiryLabels: Record<Locale, Record<string, string>> = {
+  en: {
+    intro: "Hi Print Era! I would like to enquire about printing.",
+    name: "Name",
+    location: "Location",
+    size: "Wall size",
+    space: "Space",
+    idea: "Design idea",
+    noIdea: "I would like your advice.",
+    photo: "I will attach my wall photo here.",
+  },
+  ms: {
+    intro: "Hai Print Era! Saya ingin bertanya tentang cetakan.",
+    name: "Nama",
+    location: "Lokasi",
+    size: "Saiz dinding",
+    space: "Ruang",
+    idea: "Idea reka bentuk",
+    noIdea: "Saya ingin mendapatkan nasihat anda.",
+    photo: "Saya akan lampirkan foto dinding saya di sini.",
+  },
 };
 
 /**
  * The consultation form message. Same wording as the draft site's form,
  * so the client receives enquiries in the format they already know.
  */
-export function buildEnquiryMessage(details: EnquiryDetails): string {
-  const idea = details.idea?.trim() || "I would like your advice.";
+export function buildEnquiryMessage(
+  details: EnquiryDetails,
+  locale: Locale = "en",
+): string {
+  const l = enquiryLabels[locale];
+  const idea = details.idea?.trim() || l.noIdea;
   return [
-    "Hi Print Era! I would like to enquire about printing.",
+    l.intro,
     "",
-    `Name: ${details.name}`,
-    `Location: ${details.location}`,
-    `Wall size: ${details.width} W × ${details.height} H (${details.unit})`,
-    `Space: ${details.space}`,
-    `Design idea: ${idea}`,
+    `${l.name}: ${details.name}`,
+    `${l.location}: ${details.location}`,
+    `${l.size}: ${details.width} W × ${details.height} H (${details.unit})`,
+    `${l.space}: ${details.space}`,
+    `${l.idea}: ${idea}`,
     "",
-    "I will attach my wall photo here.",
+    l.photo,
   ].join("\n");
 }

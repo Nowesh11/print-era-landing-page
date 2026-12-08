@@ -2,10 +2,18 @@ import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PhotoSlideshow } from "@/components/photo-slideshow";
-import { contactImages, contactSection } from "@/content/contact";
+import { contactImages, contactSection as c } from "@/content/contact";
+import { type Locale, t } from "@/i18n/locales";
+import { ui as dict } from "@/i18n/ui";
 import { site, whatsappLink } from "@/lib/site";
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const ui = dict[locale];
+  const slides = contactImages.map((img) => ({
+    src: img.src,
+    alt: t(img.alt, locale),
+    caption: t(img.caption, locale),
+  }));
   return (
     <section
       id="contact"
@@ -27,24 +35,22 @@ export function Contact() {
               aria-hidden="true"
               className="size-2 rounded-full bg-brand-green"
             />
-            {contactSection.eyebrow}
+            {t(c.eyebrow, locale)}
           </p>
           <h2 id="contact-title" className="text-title font-semibold">
-            {contactSection.title[0]}
+            {t(c.title[0], locale)}
             <br />
             <span className="text-gradient-on-dark">
-              {contactSection.title[1]}
+              {t(c.title[1], locale)}
             </span>
           </h2>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
-            {contactSection.intro}
+            {t(c.intro, locale)}
           </p>
 
           <div className="mt-8 flex flex-col gap-3">
             <a
-              href={whatsappLink(
-                "Hi Print Era! I would like to enquire about printing.",
-              )}
+              href={whatsappLink(t(c.whatsappGreeting, locale))}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 self-start font-heading text-2xl font-semibold text-white sm:text-3xl"
@@ -59,18 +65,18 @@ export function Contact() {
                 className="size-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-              <span className="sr-only">(opens WhatsApp)</span>
+              <span className="sr-only">{ui.opensWhatsapp}</span>
             </a>
             <p className="inline-flex items-center gap-2 text-sm text-white/80">
               <MapPin className="size-4" aria-hidden="true" />
-              {contactSection.locationLine}
+              {t(c.locationLine, locale)}
             </p>
           </div>
 
           {/* Finished jobs, sliding on their own */}
           <PhotoSlideshow
-            slides={contactImages}
-            label="Finished Print Era walls"
+            slides={slides}
+            label={t(c.slideshowLabel, locale)}
             className="mt-12 max-w-md"
           />
         </div>
@@ -81,9 +87,9 @@ export function Contact() {
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-white/10 blur-2xl"
           />
           <div className="rounded-card-lg bg-white p-6 text-ink shadow-lifted ring-1 ring-white/60 sm:p-8">
-            <h3 className="text-xl font-semibold">Book a consultation</h3>
+            <h3 className="text-xl font-semibold">{t(c.formTitle, locale)}</h3>
             <p className="mt-1 mb-6 text-sm text-ink-muted">
-              A few details now save a lot of back-and-forth later.
+              {t(c.formIntro, locale)}
             </p>
             <EnquiryForm />
           </div>

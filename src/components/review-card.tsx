@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import Image from "next/image";
 
+import { useLocale, useUi } from "@/components/locale-provider";
 import type { Testimonial } from "@/content/testimonials";
 import { cn } from "@/lib/utils";
 
@@ -11,13 +12,17 @@ export function ReviewCard({
   review: Testimonial;
   className?: string;
 }) {
+  const locale = useLocale();
+  const ui = useUi();
   const initials = review.name
     .replace(/^(Mr|Ms|Mrs|Dr)\.?\s*/i, "")
     .split(/\s+/)
     .map((w) => w[0])
     .join("")
     .slice(0, 2);
-  const detail = [review.role, review.context].filter(Boolean).join(" · ");
+  const detail = [review.role[locale], review.context?.[locale]]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <figure
       className={cn(
@@ -34,7 +39,7 @@ export function ReviewCard({
       <div
         className="flex gap-0.5"
         role="img"
-        aria-label={`Rated ${review.rating} out of 5`}
+        aria-label={ui.reviews.rated(review.rating)}
       >
         {Array.from({ length: 5 }, (_, i) => (
           <Star
@@ -49,7 +54,10 @@ export function ReviewCard({
           />
         ))}
       </div>
-      <blockquote className="mt-4 text-[0.9375rem] leading-relaxed text-ink-body">
+      <blockquote
+        lang="en"
+        className="mt-4 text-[0.9375rem] leading-relaxed text-ink-body"
+      >
         {review.quote}
       </blockquote>
       <figcaption className="mt-6 flex items-center gap-3">

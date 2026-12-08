@@ -7,7 +7,7 @@ test.describe("autoplay", () => {
     await section.scrollIntoViewIfNeeded();
     await page.mouse.move(1, 1);
     await expect(
-      section.getByRole("button", { name: "Fast and Simple" }),
+      section.getByRole("button", { name: "Fast and Easy" }),
     ).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
     await section.getByRole("button", { name: "Pause the highlights" }).click();
     await expect(

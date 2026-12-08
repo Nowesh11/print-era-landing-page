@@ -1,19 +1,29 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-import { ProjectOrbitCarousel } from "@/components/project-orbit-carousel";
+import {
+  type OrbitProject,
+  ProjectOrbitCarousel,
+} from "@/components/project-orbit-carousel";
 import { Button } from "@/components/ui/button";
 import { hero } from "@/content/hero";
-import {
-  type ProjectCategoryId,
-  projectCategories,
-  showcaseProjects,
-} from "@/content/projects";
+import { serviceLabels, showcaseProjects } from "@/content/projects";
+import { type Locale, t } from "@/i18n/locales";
 
-const categoryLabels = Object.fromEntries(
-  projectCategories.map((c) => [c.id, c.label]),
-) as Record<ProjectCategoryId, string>;
+export function Hero({ locale }: { locale: Locale }) {
+  const projects: OrbitProject[] = showcaseProjects.map((p) => ({
+    id: p.id,
+    name: t(p.name, locale),
+    title: t(p.title, locale),
+    subtitle: t(p.subtitle, locale),
+    service: t(serviceLabels[p.service], locale),
+    space: t(p.space, locale),
+    location: p.location,
+    description: t(p.description, locale),
+    details: p.details.map((d) => t(d, locale)),
+    image: { src: p.image.src, alt: t(p.image.alt, locale) },
+    accent: p.accent,
+  }));
 
-export function Hero() {
   return (
     <section
       id="home"
@@ -30,56 +40,51 @@ export function Hero() {
         <div className="absolute inset-0 bg-slate-950/20" />
       </div>
 
-      <div className="mx-auto grid min-h-svh w-full max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-4 pt-28 pb-16 sm:px-8 sm:pt-32 lg:px-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14 xl:pt-28 xl:pb-16 2xl:max-w-[96rem]">
+      <div className="mx-auto grid min-h-svh w-full max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-4 pt-28 pb-16 sm:px-8 sm:pt-32 lg:px-12 xl:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] xl:gap-14 xl:pt-28 xl:pb-16 2xl:max-w-[96rem]">
         <div className="flex max-w-2xl flex-col items-start">
           <p className="glass-pill mb-6 inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold tracking-wide">
             <span
               aria-hidden="true"
               className="size-2 rounded-full bg-brand-green"
             />
-            Direct-to-wall UV printing · Malaysia &amp; Singapore
+            {t(hero.badge, locale)}
           </p>
           <h1
             id="hero-title"
             className="text-display font-semibold xl:text-[clamp(3rem,4.2vw,5rem)]"
           >
-            A New Way to Experience{" "}
-            <span className="text-gradient-on-dark">Your Walls</span>
+            {t(hero.headline.lead, locale)}{" "}
+            <span className="text-gradient-on-dark">
+              {t(hero.headline.emphasis, locale)}
+            </span>
           </h1>
-          <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-white/85 sm:text-lg">
-            {hero.body}
-          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <a href={hero.ctas.primary.href}>
-                {hero.ctas.primary.label}
+                {t(hero.ctas.primary.label, locale)}
                 <ArrowUpRight data-icon="inline-end" />
               </a>
             </Button>
             <Button asChild size="lg" variant="glass">
               <a href={hero.ctas.secondary.href}>
-                {hero.ctas.secondary.label}
+                {t(hero.ctas.secondary.label, locale)}
                 <ArrowDown data-icon="inline-end" />
               </a>
             </Button>
           </div>
           <p className="mt-10 font-heading text-lg leading-snug font-medium text-white/85 sm:text-xl">
-            {hero.tagline.lead}
+            {t(hero.tagline.lead, locale)}
             <br />
             <span className="font-bold text-brand-green">
-              {hero.tagline.emphasis[0]}
+              {t(hero.tagline.emphasis[0], locale)}
             </span>{" "}
             <span className="font-bold text-brand-sky">
-              {hero.tagline.emphasis[1]}
+              {t(hero.tagline.emphasis[1], locale)}
             </span>
           </p>
         </div>
 
-        <ProjectOrbitCarousel
-          projects={showcaseProjects}
-          categoryLabels={categoryLabels}
-          className="w-full"
-        />
+        <ProjectOrbitCarousel projects={projects} className="w-full" />
       </div>
     </section>
   );
