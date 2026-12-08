@@ -8,6 +8,7 @@ const en = {
   skipToContent: "Skip to content",
   opensWhatsapp: "(opens WhatsApp)",
   opensInstagram: "(opens Instagram)",
+  opensGoogle: "(opens Google Maps)",
   pauseAutoplay: "Pause autoplay",
   playAutoplay: "Play autoplay",
   nav: {
@@ -37,6 +38,10 @@ const en = {
     projectOf: (i: number, n: number) => `Project ${i} of ${n}`,
     enquiry: (name: string) =>
       `Hi Print Era! I saw the "${name}" wall on your website and would like something similar.`,
+  },
+  video: {
+    pause: "Pause the video",
+    play: "Play the video",
   },
   highlights: {
     pause: "Pause the highlights",
@@ -124,6 +129,7 @@ const ms: UiStrings = {
   skipToContent: "Langkau ke kandungan",
   opensWhatsapp: "(membuka WhatsApp)",
   opensInstagram: "(membuka Instagram)",
+  opensGoogle: "(membuka Google Maps)",
   pauseAutoplay: "Jeda main automatik",
   playAutoplay: "Main automatik",
   nav: {
@@ -153,6 +159,10 @@ const ms: UiStrings = {
     projectOf: (i: number, n: number) => `Projek ${i} daripada ${n}`,
     enquiry: (name: string) =>
       `Hai Print Era! Saya nampak dinding "${name}" di laman web anda dan mahukan sesuatu yang serupa.`,
+  },
+  video: {
+    pause: "Jeda video",
+    play: "Main video",
   },
   highlights: {
     pause: "Jeda sorotan",

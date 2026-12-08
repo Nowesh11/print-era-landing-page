@@ -11,12 +11,14 @@ import { Intro } from "@/components/sections/intro";
 import { Materials } from "@/components/sections/materials";
 import { Projects } from "@/components/sections/projects";
 import { Reviews } from "@/components/sections/reviews";
+import { StructuredData } from "@/components/structured-data";
 import type { Locale } from "@/i18n/locales";
 
 /** The one-page site. Section order follows the client's arrangement (website2.pdf page 12). */
 export function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
+      <StructuredData locale={locale} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <Hero locale={locale} />

@@ -35,8 +35,39 @@ export function localeMetadata(locale: Locale): Metadata {
     },
     description: site.description[locale],
     applicationName: site.name,
+    keywords: [...site.keywords[locale]],
+    authors: [{ name: site.name, url: site.url }],
+    creator: site.name,
+    publisher: site.name,
+    category: "Home & Garden",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+        "max-snippet": -1,
+      },
+    },
+    // Google Search Console "HTML tag" method: paste the content="…" value
+    // into NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION on Vercel.
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : undefined,
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: "/icons/apple-touch-icon.png",
+    },
     openGraph: {
       type: "website",
+      title: site.title[locale],
+      description: site.description[locale],
       siteName: site.name,
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales
@@ -44,7 +75,11 @@ export function localeMetadata(locale: Locale): Metadata {
         .map((l) => localeMeta[l].ogLocale),
       url: path,
     },
-    twitter: { card: "summary_large_image" },
+    twitter: {
+      card: "summary_large_image",
+      title: site.title[locale],
+      description: site.description[locale],
+    },
     alternates: {
       canonical: path,
       languages: {

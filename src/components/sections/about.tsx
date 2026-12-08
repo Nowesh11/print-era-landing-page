@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 
 import { AnimatedShowcase } from "@/components/animated-showcase";
+import { WorkVideo } from "@/components/work-video";
 import { about } from "@/content/about";
 import { type Locale, t } from "@/i18n/locales";
 import { cn } from "@/lib/utils";
@@ -147,6 +148,29 @@ export function About({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* The showreel */}
+        <div className="mt-24 grid grid-cols-[minmax(0,1fr)] items-center gap-10 sm:mt-32 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] text-brand-indigo uppercase">
+              {t(about.video.eyebrow, locale)}
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">
+              {t(about.video.title.lead, locale)}{" "}
+              <span className="text-gradient-brand">
+                {t(about.video.title.emphasis, locale)}
+              </span>
+            </h3>
+            <p className="mt-4 max-w-md text-base leading-relaxed">
+              {t(about.video.body, locale)}
+            </p>
+          </div>
+          <WorkVideo
+            label={t(about.video.label, locale)}
+            poster={about.video.poster}
+            sources={about.video.sources}
+          />
         </div>
 
         {/* What we print */}

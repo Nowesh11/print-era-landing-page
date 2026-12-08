@@ -11,9 +11,8 @@ import { type Locale, t } from "@/i18n/locales";
 import { ui as dict } from "@/i18n/ui";
 import { site } from "@/lib/site";
 
-const average = reviews.length
-  ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
-  : 0;
+/** The Google rating covers every review, including ones without text. */
+const average = site.google.rating;
 
 export function Reviews({ locale }: { locale: Locale }) {
   if (!reviews.length) return null;
@@ -75,12 +74,29 @@ export function Reviews({ locale }: { locale: Locale }) {
                 <p className="mt-1 text-xs font-semibold text-ink">
                   {t(copy.ratingLabel, locale)}
                 </p>
-                <p className="text-xs text-ink-muted">
-                  {t(copy.fromReviews(reviews.length), locale)}
-                </p>
+                <a
+                  href={site.google.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-ink-muted underline underline-offset-2 hover:text-ink"
+                >
+                  {site.google.reviewCount} {t(copy.google, locale)}
+                </a>
               </div>
             </div>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a
+                  href={site.google.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Star data-icon="inline-start" />
+                  {t(copy.seeAll, locale)}
+                  <ArrowUpRight data-icon="inline-end" />
+                  <span className="sr-only">{ui.opensGoogle}</span>
+                </a>
+              </Button>
               <Button asChild variant="outline" size="lg">
                 <a
                   href={site.social.instagram}

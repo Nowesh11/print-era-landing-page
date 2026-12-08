@@ -143,7 +143,7 @@ export type OrbitProject = {
   /** e.g. "Direct wall printing" */
   service: string;
   /** e.g. "Home" */
-  space: string;
+  space?: string;
   location?: string;
   description: string;
   details: readonly string[];
@@ -550,7 +550,8 @@ export function ProjectOrbitCarousel({
                 />
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
-                    {project?.space} · {ui.hero.finishedProject}
+                    {project?.space ? `${project.space} · ` : ""}
+                    {ui.hero.finishedProject}
                   </p>
                   {project?.location ? (
                     <p className="flex items-start gap-1 text-xs text-white/85">
@@ -605,14 +606,16 @@ export function ProjectOrbitCarousel({
                     </p>
                   ) : (
                     <ul className="flex min-h-[4.5rem] flex-wrap content-start gap-2">
-                      {[p.service, p.space, ...p.details].map((d) => (
-                        <li
-                          key={d}
-                          className="rounded-full bg-white/12 px-3 py-1 text-xs text-white"
-                        >
-                          {d}
-                        </li>
-                      ))}
+                      {[p.service, p.space, ...p.details]
+                        .filter((d): d is string => !!d)
+                        .map((d) => (
+                          <li
+                            key={d}
+                            className="rounded-full bg-white/12 px-3 py-1 text-xs text-white"
+                          >
+                            {d}
+                          </li>
+                        ))}
                     </ul>
                   )}
                 </div>
@@ -732,7 +735,7 @@ export function ProjectOrbitCarousel({
 
       <p className="sr-only" aria-live={running ? "off" : "polite"}>
         {project
-          ? `${ui.hero.projectOf(index + 1, n)}: ${project.name}, ${project.space}${project.location ? `, ${project.location}` : ""}`
+          ? `${ui.hero.projectOf(index + 1, n)}: ${project.name}${project.space ? `, ${project.space}` : ""}${project.location ? `, ${project.location}` : ""}`
           : ""}
       </p>
     </div>

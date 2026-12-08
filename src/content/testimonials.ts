@@ -33,11 +33,15 @@ export const reviewsSection = {
     en: "5 star average client rating",
     ms: "Purata penilaian pelanggan 5 bintang",
   },
-  fromReviews: (n: number): Localized => ({
-    en: `From ${n} client reviews`,
-    ms: `Daripada ${n} ulasan pelanggan`,
-  }),
   more: { en: "More on", ms: "Lagi di" },
+  google: {
+    en: "Google reviews",
+    ms: "ulasan Google",
+  },
+  seeAll: {
+    en: "See all reviews on Google",
+    ms: "Lihat semua ulasan di Google",
+  },
   /** Reviews are quoted as written, in English. */
   quoteNote: {
     en: "",
@@ -103,6 +107,15 @@ export const testimonials: readonly Testimonial[] = [
     name: "Ms. Tamilsugi",
     role: customer,
     context: { en: "New home", ms: "Rumah baharu" },
+    rating: 5,
+    status: "confirmed",
+  },
+  {
+    id: "saravanan-selvam",
+    /** Google review (Dec 2026); a stray trailing "l" dropped. */
+    quote: "Awesome work and amazing arts. I love it so much...",
+    name: "Saravanan Selvam",
+    role: customer,
     rating: 5,
     status: "confirmed",
   },

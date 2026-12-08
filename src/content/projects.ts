@@ -73,7 +73,7 @@ export type ShowcaseProject = {
   category: ProjectCategoryId;
   service: ProjectService;
   /** Type of space, e.g. "Home". */
-  space: Localized;
+  space?: Localized;
   /** Town and state, from the client. */
   location?: string;
   description: Localized;
@@ -85,15 +85,14 @@ export type ShowcaseProject = {
 };
 
 const home: Localized = { en: "Home", ms: "Kediaman" };
-const restaurant: Localized = { en: "Restaurant", ms: "Restoran" };
 const barbershop: Localized = { en: "Barbershop", ms: "Kedai gunting rambut" };
 
 /**
  * Hero showcase: the client's own project write-ups and locations
  * (website2.pdf pages 2–4, Dec 2026), with their new photos in /images.
  * Two typos fixed: "Ithis" → "This", and a sentence pasted in from the
- * Madinah text dropped from the Porsche description. Nanas Thai is
- * labelled "HOME" in the PDF but is a restaurant, so it says Restaurant.
+ * Madinah text dropped from the Porsche description. Space labels follow
+ * the client (Nanas Thai: Home); Golden Buddha shows no space label.
  */
 export const showcaseProjects: readonly ShowcaseProject[] = [
   {
@@ -133,7 +132,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     subtitle: { en: "3D Illusion", ms: "Ilusi 3D" },
     category: "commercial",
     service: "direct",
-    space: restaurant,
+    space: home,
     location: "Paradigm Mall Johor Bahru",
     description: {
       en: "We printed this custom mural directly onto the restaurant wall at Nanas Thai. Designed to look like an Instagram post, it shows a platter of prawn pad Thai being offered to diners. The rim of the platter and a purple orchid appear to extend beyond the frame, creating the 3D illusion that the dish is being served straight from the wall.",
@@ -193,7 +192,6 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     subtitle: { en: "& Peacocks", ms: "& Merak" },
     category: "devotional",
     service: "direct",
-    space: barbershop,
     location: "Jempol, Negeri Sembilan",
     description: {
       en: "A golden Buddha sits on a sculpted lotus, framed by two peacocks and a landscape of misty peaks and waterfalls. We print this artwork directly onto your wall, capturing the warm glow of the halo and the deep blues and greens of the peacocks’ feathers. A verse on health and contentment offers a quiet focus for a prayer room or meditation space.",
@@ -280,7 +278,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     subtitle: { en: "Thailand", ms: "Thailand" },
     category: "premium-wall-panel",
     service: "panel",
-    space: restaurant,
+    space: home,
     location: "Paradigm Mall Johor Bahru",
     description: {
       en: "For Nanas Thai at Paradigm Mall Johor Bahru, we UV-printed a Thai riverside panorama across a series of glossy wall panels. Temple spires, traditional boats and orchids frame the restaurant’s logo in the warm light of sunset. A matching panel on the adjoining wall carries the scene around the corner, tying the dining space together.",

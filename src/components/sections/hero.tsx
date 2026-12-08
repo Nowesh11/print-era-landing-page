@@ -16,7 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
     title: t(p.title, locale),
     subtitle: t(p.subtitle, locale),
     service: t(serviceLabels[p.service], locale),
-    space: t(p.space, locale),
+    space: p.space ? t(p.space, locale) : undefined,
     location: p.location,
     description: t(p.description, locale),
     details: p.details.map((d) => t(d, locale)),

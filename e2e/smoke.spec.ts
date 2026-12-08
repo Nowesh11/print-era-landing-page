@@ -6,7 +6,7 @@ test.describe("home page smoke test", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(
-      "Print Era | UV wall printing specialist in Malaysia & Singapore",
+      "Print Era | UV Wall Printing Specialist in Penang, Malaysia",
     );
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
@@ -56,5 +56,54 @@ test.describe("home page smoke test", () => {
     await expect(
       page.getByRole("link", { name: "Skip to content" }),
     ).toBeAttached();
+  });
+});
+
+test.describe("SEO", () => {
+  test("structured data, canonical and hreflang are present", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    const graph = blocks
+      .map((b) => JSON.parse(b) as { "@graph"?: { "@type": unknown }[] })
+      .flatMap((b) => b["@graph"] ?? []);
+    const types = graph.flatMap((n) => [n["@type"]].flat());
+    expect(types).toEqual(
+      expect.arrayContaining(["LocalBusiness", "WebSite", "VideoObject"]),
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="ms"]'),
+    ).toHaveAttribute("href", /\/ms$/);
+  });
+
+  test("sitemap, robots and manifest respond", async ({ request }) => {
+    for (const path of [
+      "/sitemap.xml",
+      "/robots.txt",
+      "/manifest.webmanifest",
+    ]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+    }
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/ms");
+    expect(sitemap).toContain("print-era-at-work");
+  });
+});
+
+test.describe("showreel", () => {
+  test("video has a poster, sources and a pause button", async ({ page }) => {
+    await page.goto("/");
+    const video = page.locator("#about video");
+    await video.scrollIntoViewIfNeeded();
+    await expect(video).toHaveAttribute("poster", /print-era-at-work-poster/);
+    await expect(video.locator("source")).toHaveCount(2);
+    await expect(
+      page.locator("#about").getByRole("button", { name: /the video/ }),
+    ).toBeVisible();
   });
 });

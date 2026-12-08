@@ -6,21 +6,57 @@ import type { Locale, Localized } from "@/i18n/locales";
  * Anything not yet confirmed by the client is tracked in docs/OPEN-ITEMS.md.
  */
 
+/**
+ * Public URL. Set NEXT_PUBLIC_SITE_URL on Vercel once the custom domain is
+ * live; until then Vercel's production URL is used, so canonical links,
+ * the sitemap and Open Graph never point at localhost.
+ */
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
 ).replace(/\/$/, "");
 
 export const site = {
   name: "Print Era",
   tagline: "A New Age of Printing",
   description: {
-    en: "Direct-to-wall UV printing for homes and businesses in Malaysia and Singapore. Based in Penang.",
-    ms: "Cetakan UV terus ke dinding untuk kediaman dan perniagaan di Malaysia dan Singapura. Berpangkalan di Pulau Pinang.",
+    en: "Penang-based UV wall printing specialist. We print murals, 3D-effect art, devotional walls and UV wall panels directly onto walls across Malaysia and Singapore. Rated 5.0 on Google.",
+    ms: "Pakar cetakan dinding UV dari Pulau Pinang. Kami mencetak mural, seni kesan 3D, dinding keagamaan dan panel dinding UV terus pada dinding di seluruh Malaysia dan Singapura. Dinilai 5.0 di Google.",
   } satisfies Localized,
   title: {
-    en: "Print Era | UV wall printing specialist in Malaysia & Singapore",
-    ms: "Print Era | Pakar cetakan dinding UV di Malaysia & Singapura",
+    en: "Print Era | UV Wall Printing Specialist in Penang, Malaysia",
+    ms: "Print Era | Pakar Cetakan Dinding UV di Pulau Pinang, Malaysia",
   } satisfies Localized,
+  keywords: {
+    en: [
+      "wall printing Penang",
+      "UV wall printing Malaysia",
+      "direct to wall printing",
+      "wall mural printing",
+      "3D wall art Malaysia",
+      "feature wall Penang",
+      "devotional wall art",
+      "prayer room wall art",
+      "UV wall panel",
+      "acrylic printing Malaysia",
+      "restaurant mural Malaysia",
+      "wall printing Singapore",
+      "Print Era",
+    ],
+    ms: [
+      "cetakan dinding Pulau Pinang",
+      "cetakan dinding UV Malaysia",
+      "cetak terus ke dinding",
+      "mural dinding",
+      "seni dinding 3D",
+      "dinding ciri",
+      "panel dinding UV",
+      "cetakan akrilik",
+      "Print Era",
+    ],
+  },
   url: siteUrl,
   whatsapp: {
     /** E.164 digits only, used to build wa.me links */
@@ -32,6 +68,14 @@ export const site = {
     handle: "@print.era.my",
     instagram: "https://www.instagram.com/print.era.my/",
     tiktok: "https://www.tiktok.com/@print.era.my",
+  },
+  /** Google Business Profile, found Dec 2026 (all 10 reviews are 5 stars). */
+  google: {
+    name: "Wall Printing Malaysia – Print Era",
+    mapsUrl: "https://maps.google.com/?cid=7395335610294647736",
+    rating: 5,
+    reviewCount: 10,
+    category: "Digital printing service",
   },
   location: {
     city: "Penang",

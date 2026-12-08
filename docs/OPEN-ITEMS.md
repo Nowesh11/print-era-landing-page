@@ -24,12 +24,10 @@ Questions to resolve before launch. Content waiting on these is marked `needs-co
 
 Done: EN/BM switch (`/` and `/ms`), "UV wall printing specialist" badge and page title, the hero paragraph moved under the hero as "Your Vision, Printed Directly on Your Wall", square project frames with locations, slower hero autoplay (10 s), new project photos and write-ups, "Fast and Easy" with the living room photo, printer features in About, stock surface swatches (`public/images/surfaces/CREDITS.md`), ink-and-surface copy, review columns that no longer show the same review side by side, "7 m" and "5 star average client rating" in the stats strip, six new prints on the rail, a fifth kind of wall ("UV wall panel series", acrylic dropped from "3D-effect"), item buttons under each How-it-works folder, a tidier footer, and the client's section order.
 
+Round 3 (Dec 2026): Google Business Profile found ("Wall Printing Malaysia – Print Era", 5.0 from 10 reviews); the one extra text review (Saravanan Selvam) was added and the site links to the listing. Nanas Thai shows "Home" as the client wrote, Golden Buddha shows no space label, acrylic printing stays in the form, the client's showreel is in the About section, and SEO is set up (see `docs/SEO.md`).
+
 Still to confirm with the client:
 
-1. **Google reviews.** No Google Business listing for Print Era could be found, so no reviews were added. Send the Google Maps link (or screenshots) to add more real reviews.
-2. **Nanas Thai** is labelled "HOME" in the PDF; the site says "Restaurant". **Golden Buddha & Peacocks** is labelled "BARBER" (shown as Barbershop): confirm.
-3. **Porsche write-up**: "Ithis" fixed to "This", and the pasted-in sentence "along the central aisle lend it a quiet, contemplative mood" removed.
-4. **Boss Barber**: no location supplied, so none is shown.
-5. **Bahasa Melayu copy** was translated for the site; a native speaker should proofread it. Client reviews stay in English, as written.
-6. **Acrylic**: dropped from the "3D-effect" card as asked, but "Acrylic printing" is still an option in the enquiry form. Keep or remove?
-7. The six new rail prints (Adiyogi, Sacred Tree & Cow, Jade Buddha & Koi, Trishul & Hand, Stitch on the Moon, Baby Murugan) have descriptions written from the photos; send locations if they should be shown.
+1. **Malay copy** was translated for the site; a native speaker should proofread it.
+2. **Boss Barber** and the six newer rail prints have no locations; send them if they should be shown.
+3. **Custom domain** and Search Console verification (`docs/SEO.md`).

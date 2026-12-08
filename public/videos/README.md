@@ -1,15 +1,16 @@
-# Hero video
+# Videos
 
-Put the hero background video here. The hero section (`src/components/sections/hero.tsx`) expects:
-
-| File | Notes |
+| File | Use |
 | --- | --- |
-| `hero.webm` | VP9/AV1, 1920×1080, 10–20 s seamless loop, **no audio track**, ideally < 4 MB |
-| `hero.mp4` | H.264 fallback, same cut, ideally < 6 MB |
-| `hero-poster.jpg` | First frame as a still (also used under reduced motion and on save-data), < 200 KB |
+| `print-era-at-work-1080.mp4` | Showreel in the About section ("See us at work"), desktop. H.264, 1920×1080, 30 fps, no audio. |
+| `print-era-at-work-720.mp4` | Same, for phones (`max-width: 767px`). |
+| `print-era-at-work-poster.jpg` | Poster frame (Golden Buddha & Peacocks), also the VideoObject thumbnail. |
 
-Optional: `hero-mobile.mp4` (720×1280 portrait crop) for phones.
+Re-encoded from the client's 4K original (`images/copy_….MOV`, 103 MB, kept out of git because GitHub refuses files over 100 MB):
 
-Content: real Print Era footage (the printer working on a wall, close-ups of ink, a finished room reveal). Never use footage from wallzen.ae or other sites.
+```bash
+ffmpeg -i in.MOV -an -vf "scale=1920:-2,fps=30" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart print-era-at-work-1080.mp4
+ffmpeg -i in.MOV -an -vf "scale=1280:-2,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart print-era-at-work-720.mp4
+```
 
-Status: **PLACEHOLDER**: not supplied yet (docs/OPEN-ITEMS.md #3).
+The hero still has no background video (docs/OPEN-ITEMS.md #3).

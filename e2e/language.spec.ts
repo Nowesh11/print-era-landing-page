@@ -7,7 +7,7 @@ test.describe("Bahasa Melayu", () => {
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", "ms");
     await expect(page).toHaveTitle(
-      "Print Era | Pakar cetakan dinding UV di Malaysia & Singapura",
+      "Print Era | Pakar Cetakan Dinding UV di Pulau Pinang, Malaysia",
     );
     await expect(
       page.getByRole("heading", {

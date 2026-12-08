@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The share images read this photo from disk at request time on Vercel.
+  outputFileTracingIncludes: {
+    "/opengraph-image*": ["./src/assets/og-photo.jpg"],
+    "/ms/opengraph-image*": ["./src/assets/og-photo.jpg"],
+  },
   experimental: {
     // One root layout per language (app/(en), app/(ms)), so the 404 page
     // is app/global-not-found.tsx.

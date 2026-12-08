@@ -1,42 +1,64 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import type { Locale } from "@/i18n/locales";
 import { brandColors as c } from "@/lib/brand-colors";
 import { site } from "@/lib/site";
 
-// PLACEHOLDER Open Graph image. Replace with a real branded image once the
-// logo files and project photos arrive (docs/OPEN-ITEMS.md).
-export const ogAlt = `${site.name}: ${site.tagline}`;
+/** Share image: brand panel plus a finished job (Golden Buddha & Peacocks). */
+export const ogAlt = `${site.name}: ${site.tagline}. UV wall printing in Penang, Malaysia`;
 export const ogSize = { width: 1200, height: 630 };
 
-const strapline: Record<Locale, string> = {
-  en: "UV wall printing specialist · Malaysia & Singapore",
-  ms: "Pakar cetakan dinding UV · Malaysia & Singapura",
+const copy: Record<Locale, { line: string; rating: string }> = {
+  en: {
+    line: "UV wall printing specialist · Penang, Malaysia & Singapore",
+    rating: "Rated 5.0 on Google",
+  },
+  ms: {
+    line: "Pakar cetakan dinding UV · Pulau Pinang, Malaysia & Singapura",
+    rating: "Dinilai 5.0 di Google",
+  },
 };
 
-export function renderOgImage(locale: Locale) {
+export async function renderOgImage(locale: Locale) {
+  const photo = await readFile(join(process.cwd(), "src/assets/og-photo.jpg"));
+  const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
   return new ImageResponse(
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: 96,
         color: "white",
         backgroundImage: `linear-gradient(135deg, ${c.glowCyan} 0%, ${c.glowDeep} 55%, ${c.glowLavender} 100%)`,
       }}
     >
-      <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -3 }}>
-        {site.name}
+      <div
+        style={{
+          width: 570,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "0 56px 0 72px",
+        }}
+      >
+        <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>
+          {site.name}
+        </div>
+        <div style={{ fontSize: 24, letterSpacing: 7, marginTop: 6 }}>
+          {site.tagline.toUpperCase()}
+        </div>
+        <div style={{ fontSize: 30, marginTop: 40, lineHeight: 1.3 }}>
+          {copy[locale].line}
+        </div>
+        <div style={{ fontSize: 28, marginTop: 28, opacity: 0.9 }}>
+          {copy[locale].rating}
+        </div>
       </div>
-      <div style={{ fontSize: 36, letterSpacing: 10, marginTop: 8 }}>
-        {site.tagline.toUpperCase()}
-      </div>
-      <div style={{ fontSize: 30, marginTop: 48, opacity: 0.9 }}>
-        {strapline[locale]}
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs <img> */}
+      <img src={src} width={630} height={630} alt="" />
     </div>,
     ogSize,
   );

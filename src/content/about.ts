@@ -75,6 +75,30 @@ export const about = {
       },
     },
   ],
+  /** The client's showreel (copy_….MOV, Dec 2026), re-encoded for the web without sound. */
+  video: {
+    eyebrow: { en: "See us at work", ms: "Lihat kami bekerja" },
+    title: {
+      lead: { en: "From screen", ms: "Dari skrin" },
+      emphasis: { en: "to wall", ms: "ke dinding" },
+    },
+    body: {
+      en: "The Porsche 911 GT3 RS poster going onto the wall, our team designing and setting up the printer, and finished walls such as the Golden Buddha & Peacocks.",
+      ms: "Poster Porsche 911 GT3 RS dicetak pada dinding, pasukan kami mereka dan memasang pencetak, serta dinding yang telah siap seperti Buddha Emas & Merak.",
+    },
+    label: {
+      en: "Print Era showreel: the wall printer printing a Porsche 911 GT3 RS poster, the design on a laptop, the team setting up and smiling, and finished walls including the Golden Buddha & Peacocks and a devotional family mural. No sound.",
+      ms: "Video Print Era: pencetak dinding mencetak poster Porsche 911 GT3 RS, reka bentuk pada komputer riba, pasukan memasang peralatan, dan dinding siap termasuk Buddha Emas & Merak serta mural keagamaan keluarga. Tiada bunyi.",
+    },
+    poster: "/videos/print-era-at-work-poster.jpg",
+    sources: [
+      { src: "/videos/print-era-at-work-720.mp4", media: "(max-width: 767px)" },
+      { src: "/videos/print-era-at-work-1080.mp4" },
+    ],
+    /** For VideoObject structured data. */
+    durationIso: "PT19S",
+    uploadDate: "2026-12-08T00:00:00+08:00",
+  },
   servicesEyebrow: { en: "What we print", ms: "Apa yang kami cetak" },
   /** "add 1 more: uv wall panel series" (website2.pdf page 10) */
   servicesTitle: {

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("reviews", () => {
-  test("shows the five real reviews and the average", async ({ page }) => {
+  test("shows the real reviews and the Google rating", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("#reviews");
     await section.scrollIntoViewIfNeeded();
@@ -9,9 +9,12 @@ test.describe("reviews", () => {
       section.getByRole("heading", { level: 2, name: /What our clients say/ }),
     ).toBeVisible();
     // Accessible list: one entry per real review
-    await expect(section.locator("ul.sr-only > li")).toHaveCount(5);
+    await expect(section.locator("ul.sr-only > li")).toHaveCount(6);
     await expect(section.locator("ul.sr-only")).toContainText("Mr. Vinoth");
-    await expect(section.getByText("From 5 client reviews")).toBeVisible();
+    await expect(section.getByText("10 Google reviews")).toBeVisible();
+    await expect(
+      section.getByRole("link", { name: /See all reviews on Google/ }),
+    ).toHaveAttribute("href", /maps\.google\.com/);
     await expect(section.getByText("5 star average client rating")).toHaveCount(
       2,
     );
