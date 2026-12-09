@@ -11,33 +11,33 @@ export const footer = {
   quickMessage: {
     label: {
       en: "Tell us about your wall, we reply on WhatsApp",
-      ms: "Ceritakan tentang dinding anda, kami balas di WhatsApp",
+      ms: "Ceritakan tentang dinding anda, kami akan balas melalui WhatsApp",
     },
     placeholder: {
       en: "e.g. 3 m feature wall in Penang",
-      ms: "cth. dinding ciri 3 m di Pulau Pinang",
+      ms: "cth. dinding tema 3 m di Pulau Pinang",
     },
     greeting: { en: "Hi Print Era!", ms: "Hai Print Era!" },
-    question: { en: "I have a question.", ms: "Saya ada soalan." },
+    question: { en: "I have a question.", ms: "Saya ingin bertanya." },
   },
   /** Line under the box: facts from src/lib/site.ts. */
   statusLine: {
     en: "Based in Penang · Printing across Malaysia & Singapore",
-    ms: "Berpangkalan di Pulau Pinang · Mencetak di seluruh Malaysia & Singapura",
+    ms: "Berpangkalan di Pulau Pinang · Perkhidmatan ke seluruh Malaysia & Singapura",
   },
   columns: [
     {
-      title: { en: "explore", ms: "terokai" },
+      title: { en: "explore", ms: "jelajah" },
       links: [
-        { label: { en: "About", ms: "Tentang" }, href: "#about" },
+        { label: { en: "About", ms: "Mengenai" }, href: "#about" },
         { label: { en: "Projects", ms: "Projek" }, href: "#projects" },
         {
-          label: { en: "How it works", ms: "Cara kerja" },
+          label: { en: "How it works", ms: "Cara ia berfungsi" },
           href: "#how-it-works",
         },
       ],
       cta: {
-        label: { en: "our work.", ms: "hasil kerja." },
+        label: { en: "our work.", ms: "karya kami." },
         href: "#projects",
       },
     },
@@ -46,13 +46,16 @@ export const footer = {
       links: [
         { label: { en: "Reviews", ms: "Ulasan" }, href: "#reviews" },
         { label: { en: "FAQs", ms: "Soalan lazim" }, href: "#faq" },
-        { label: { en: "Get a quote", ms: "Sebut harga" }, href: "#contact" },
+        {
+          label: { en: "Get a quote", ms: "Minta sebut harga" },
+          href: "#contact",
+        },
       ],
       /** href filled with the WhatsApp link in the footer component */
-      cta: { label: { en: "talk.", ms: "bual." }, href: "" },
+      cta: { label: { en: "talk.", ms: "sembang." }, href: "" },
     },
   ],
-  chat: { en: "chat with us", ms: "berbual dengan kami" },
+  chat: { en: "chat with us", ms: "sembang dengan kami" },
   sideLinks: [
     { icon: "doc", label: { en: "faqs", ms: "soalan lazim" }, href: "#faq" },
     {

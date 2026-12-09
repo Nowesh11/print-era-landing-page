@@ -1,6 +1,6 @@
 # Surface swatch credits
 
-Stock photos from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash License). Each swatch is a stock surface photo with a stock artwork blended onto part of it to illustrate a UV print. No Print Era project photos are used here.
+Stock photos from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash License). Each swatch is a stock surface photo with a stock artwork printed onto a panel of it: the artwork follows the surface relief (grain, mortar, weave, stone) so it reads as printed directly on that surface. No Print Era project photos are used here.
 
 | Swatch | Surface photo | Artwork |
 | --- | --- | --- |

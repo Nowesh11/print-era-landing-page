@@ -28,6 +28,6 @@ Round 3 (Dec 2026): Google Business Profile found ("Wall Printing Malaysia – P
 
 Still to confirm with the client:
 
-1. **Malay copy** was translated for the site; a native speaker should proofread it.
+1. **Malay copy** was rewritten in Dec 2026 as natural Bahasa Melayu (not word-for-word); a native speaker at Print Era should still give it a final read.
 2. **Boss Barber** and the six newer rail prints have no locations; send them if they should be shown.
 3. **Custom domain** and Search Console verification (`docs/SEO.md`).

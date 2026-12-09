@@ -21,31 +21,27 @@ const customer: Localized = { en: "Customer", ms: "Pelanggan" };
 export const reviewsSection = {
   eyebrow: { en: "Client reviews", ms: "Ulasan pelanggan" },
   title: {
-    lead: { en: "What our", ms: "Kata" },
+    lead: { en: "What our", ms: "Apa kata" },
     emphasis: { en: "clients say", ms: "pelanggan kami" },
-  },
-  intro: {
-    en: "Homes, prayer rooms and businesses, in their own words.",
-    ms: "Kediaman, bilik sembahyang dan perniagaan, dalam kata-kata mereka sendiri.",
   },
   /** "5 star average client rating" (website2.pdf page 7) */
   ratingLabel: {
     en: "5 star average client rating",
-    ms: "Purata penilaian pelanggan 5 bintang",
+    ms: "Purata penilaian 5 bintang daripada pelanggan",
   },
-  more: { en: "More on", ms: "Lagi di" },
+  more: { en: "More on", ms: "Lebih banyak di" },
   google: {
     en: "Google reviews",
     ms: "ulasan Google",
   },
   seeAll: {
     en: "See all reviews on Google",
-    ms: "Lihat semua ulasan di Google",
+    ms: "Baca semua ulasan di Google",
   },
   /** Reviews are quoted as written, in English. */
   quoteNote: {
     en: "",
-    ms: "Ulasan dipaparkan dalam bahasa asal.",
+    ms: "Ulasan dipaparkan dalam bahasa asal pelanggan.",
   },
 } as const;
 
@@ -86,7 +82,7 @@ export const testimonials: readonly Testimonial[] = [
       "Very happy with the wall printing by Print Era Malaysia. The design looks premium, sharp, and professional. It has completely upgraded our car wash & detailing space and made the wall look more attractive for customers. Good service, clean finishing, and high-quality print. Highly recommended.",
     name: "Mr. Jay",
     role: customer,
-    context: { en: "Car wash & detailing", ms: "Cucian & dandanan kereta" },
+    context: { en: "Car wash & detailing", ms: "Cucian & detailing kereta" },
     rating: 5,
     avatar: "/images/reviews/jay.webp",
     status: "confirmed",

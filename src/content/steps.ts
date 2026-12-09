@@ -31,20 +31,20 @@ const note: Localized = { en: "Note", ms: "Nota" };
 export const howItWorks = {
   eyebrow: {
     en: "Simple from start to finish",
-    ms: "Mudah dari mula hingga akhir",
+    ms: "Mudah dari awal hingga siap",
   },
   title: [
-    { en: "Your idea to your wall.", ms: "Daripada idea ke dinding anda." },
-    { en: "In 3 easy steps.", ms: "Dalam 3 langkah mudah." },
+    { en: "Your idea to your wall.", ms: "Dari idea ke dinding anda." },
+    { en: "In 3 easy steps.", ms: "Hanya 3 langkah mudah." },
   ],
   intro: {
     en: "We guide you from your first idea through to the final print.",
-    ms: "Kami membimbing anda daripada idea pertama hingga cetakan akhir.",
+    ms: "Kami akan membantu anda di setiap peringkat, dari idea awal hinggalah cetakan siap.",
   },
   cta: {
     label: {
       en: "Let's start with your wall",
-      ms: "Mari mulakan dengan dinding anda",
+      ms: "Mulakan dengan dinding anda",
     },
     href: "#contact",
   },
@@ -53,49 +53,49 @@ export const howItWorks = {
       n: "01",
       title: {
         en: "Consultation & online site assessment",
-        ms: "Konsultasi & penilaian tapak dalam talian",
+        ms: "Rundingan & tinjauan tapak secara dalam talian",
       },
       body: {
         en: "Send your wall size (width × height), a wall photo, your location and your design idea. We assess your space online and advise you.",
-        ms: "Hantar saiz dinding anda (lebar × tinggi), foto dinding, lokasi dan idea reka bentuk anda. Kami menilai ruang anda dalam talian dan memberi nasihat.",
+        ms: "Kongsikan ukuran dinding (lebar × tinggi), foto dinding, lokasi serta idea reka bentuk anda. Kami akan meneliti ruang anda secara dalam talian dan memberikan cadangan yang sesuai.",
       },
       folder: {
-        label: { en: "Consultation", ms: "Konsultasi" },
+        label: { en: "Consultation", ms: "Rundingan" },
         art: "sky",
         seed: 4,
         files: [
           {
-            name: { en: "What to send us", ms: "Apa yang perlu dihantar" },
+            name: { en: "What to send us", ms: "Maklumat yang diperlukan" },
             meta: { en: "Checklist", ms: "Senarai semak" },
             lines: [
               {
                 en: "Wall size (width × height)",
-                ms: "Saiz dinding (lebar × tinggi)",
+                ms: "Ukuran dinding (lebar × tinggi)",
               },
               { en: "A photo of the wall", ms: "Foto dinding" },
               { en: "Your location", ms: "Lokasi anda" },
-              { en: "Your design idea", ms: "Idea reka bentuk anda" },
+              { en: "Your design idea", ms: "Idea rekaan anda" },
             ],
             href: "#contact",
           },
           {
-            name: { en: "Measuring the height", ms: "Mengukur ketinggian" },
+            name: { en: "Measuring the height", ms: "Mengukur tinggi dinding" },
             meta: photo,
             image: "/images/process/measure-height.webp",
             full: "/images/process/measure-height-full.webp",
             alt: {
               en: "A Print Era team member measuring the height of a white wall with a tape measure",
-              ms: "Ahli pasukan Print Era mengukur ketinggian dinding putih dengan pita pengukur",
+              ms: "Petugas Print Era mengukur tinggi dinding putih menggunakan pita ukur",
             },
           },
           {
-            name: { en: "Measuring the width", ms: "Mengukur lebar" },
+            name: { en: "Measuring the width", ms: "Mengukur lebar dinding" },
             meta: photo,
             image: "/images/process/measure-width.webp",
             full: "/images/process/measure-width-full.webp",
             alt: {
               en: "A Print Era team member measuring the width of a wall with a tape measure",
-              ms: "Ahli pasukan Print Era mengukur lebar dinding dengan pita pengukur",
+              ms: "Petugas Print Era mengukur lebar dinding menggunakan pita ukur",
             },
           },
         ],
@@ -105,11 +105,11 @@ export const howItWorks = {
       n: "02",
       title: {
         en: "Mockup approval & booking",
-        ms: "Kelulusan mockup & tempahan",
+        ms: "Pengesahan mockup & tempahan",
       },
       body: {
         en: "Review the design for your space. Once the mockup and quotation are approved, confirm your booking with a deposit.",
-        ms: "Semak reka bentuk untuk ruang anda. Setelah mockup dan sebut harga diluluskan, sahkan tempahan anda dengan deposit.",
+        ms: "Semak rekaan yang disediakan untuk ruang anda. Setelah mockup dan sebut harga dipersetujui, sahkan tempahan dengan membayar deposit.",
       },
       folder: {
         label: { en: "Mockup & booking", ms: "Mockup & tempahan" },
@@ -122,12 +122,12 @@ export const howItWorks = {
             lines: [
               {
                 en: "Design for your space",
-                ms: "Reka bentuk untuk ruang anda",
+                ms: "Rekaan khas untuk ruang anda",
               },
               { en: "Size and finish", ms: "Saiz dan kemasan" },
               {
                 en: "Clear quotation to approve",
-                ms: "Sebut harga yang jelas untuk diluluskan",
+                ms: "Sebut harga yang telus untuk kelulusan anda",
               },
             ],
           },
@@ -135,22 +135,22 @@ export const howItWorks = {
             name: { en: "Booking", ms: "Tempahan" },
             meta: note,
             lines: [
-              { en: "Mockup approved", ms: "Mockup diluluskan" },
-              { en: "Quotation approved", ms: "Sebut harga diluluskan" },
+              { en: "Mockup approved", ms: "Mockup dipersetujui" },
+              { en: "Quotation approved", ms: "Sebut harga dipersetujui" },
               {
                 en: "Deposit confirms your date",
-                ms: "Deposit mengesahkan tarikh anda",
+                ms: "Bayaran deposit untuk mengesahkan tarikh",
               },
             ],
           },
           {
-            name: { en: "Designing your mockup", ms: "Mereka mockup anda" },
+            name: { en: "Designing your mockup", ms: "Penyediaan mockup anda" },
             meta: photo,
             image: "/images/process/design-mockup.webp",
             full: "/images/process/design-mockup-full.webp",
             alt: {
               en: "A Print Era designer preparing an artwork on a laptop",
-              ms: "Pereka Print Era menyediakan karya seni pada komputer riba",
+              ms: "Pereka Print Era menyiapkan karya seni menggunakan komputer riba",
             },
           },
         ],
@@ -158,44 +158,44 @@ export const howItWorks = {
     },
     {
       n: "03",
-      title: { en: "Setup & printing", ms: "Pemasangan & pencetakan" },
+      title: { en: "Setup & printing", ms: "Persediaan & cetakan" },
       body: {
         en: "Our team arrives, sets up the equipment and prints the approved artwork directly onto your prepared surface.",
-        ms: "Pasukan kami tiba, memasang peralatan dan mencetak karya seni yang diluluskan terus pada permukaan anda yang telah disediakan.",
+        ms: "Pasukan kami akan hadir ke lokasi, memasang peralatan dan mencetak karya seni yang telah dipersetujui terus pada permukaan dinding yang telah disediakan.",
       },
       folder: {
-        label: { en: "Setup & printing", ms: "Pemasangan & cetakan" },
+        label: { en: "Setup & printing", ms: "Persediaan & cetakan" },
         art: "glow",
         seed: 15,
         files: [
           {
-            name: { en: "Setting up", ms: "Memasang peralatan" },
+            name: { en: "Setting up", ms: "Menyediakan peralatan" },
             meta: photo,
             image: "/images/process/setup-printer.webp",
             full: "/images/process/setup-printer-full.webp",
             alt: {
               en: "Two Print Era team members setting up the wall printer on site",
-              ms: "Dua ahli pasukan Print Era memasang pencetak dinding di lokasi",
+              ms: "Dua petugas Print Era memasang mesin cetak dinding di lokasi",
             },
           },
           {
-            name: { en: "Assembling the printer", ms: "Memasang pencetak" },
+            name: { en: "Assembling the printer", ms: "Memasang mesin cetak" },
             meta: photo,
             image: "/images/process/assemble.webp",
             full: "/images/process/assemble-full.webp",
             alt: {
               en: "Print Era team members assembling the wall printer's print head",
-              ms: "Ahli pasukan Print Era memasang kepala cetak pencetak dinding",
+              ms: "Petugas Print Era memasang kepala cetak pada mesin cetak dinding",
             },
           },
           {
-            name: { en: "Calibrating", ms: "Menentukur" },
+            name: { en: "Calibrating", ms: "Kalibrasi mesin" },
             meta: photo,
             image: "/images/process/calibrate.webp",
             full: "/images/process/calibrate-full.webp",
             alt: {
               en: "A Print Era team member calibrating the wall printer beside its ink bottles",
-              ms: "Ahli pasukan Print Era menentukur pencetak dinding di sebelah botol dakwatnya",
+              ms: "Petugas Print Era melaraskan mesin cetak dinding di sebelah botol dakwatnya",
             },
           },
           {
@@ -205,7 +205,7 @@ export const howItWorks = {
             full: "/images/process/printing-full.webp",
             alt: {
               en: "The wall printer printing a flute and peacock feather design onto a white balcony wall",
-              ms: "Pencetak dinding mencetak reka bentuk seruling dan bulu merak pada dinding balkoni putih",
+              ms: "Mesin cetak dinding sedang mencetak rekaan seruling dan bulu merak pada dinding putih di balkoni",
             },
           },
         ],

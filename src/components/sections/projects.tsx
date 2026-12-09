@@ -15,18 +15,18 @@ const copy = {
   eyebrow: { en: "Our work", ms: "Hasil kerja kami" },
   railLabel: {
     en: "Finished Print Era walls",
-    ms: "Dinding Print Era yang telah siap",
+    ms: "Hasil siap dinding Print Era",
   },
   caption: {
     en: "Hover or swipe along the rail to light a print, then tap it to open.",
-    ms: "Halakan tetikus atau leret di sepanjang rel untuk menyerlahkan cetakan, kemudian ketik untuk membukanya.",
+    ms: "Gerakkan tetikus atau leret di sepanjang rel untuk melihat setiap cetakan, kemudian sentuh untuk membukanya.",
   },
-  ask: { en: "Ask about this design", ms: "Tanya tentang reka bentuk ini" },
-  start: { en: "Start my wall", ms: "Mulakan dinding saya" },
-  more: { en: "See more on WhatsApp", ms: "Lihat lagi di WhatsApp" },
+  ask: { en: "Ask about this design", ms: "Tanya tentang rekaan ini" },
+  start: { en: "Start my wall", ms: "Mula reka dinding saya" },
+  more: { en: "See more on WhatsApp", ms: "Lihat lebih banyak di WhatsApp" },
   moreMessage: {
     en: "Hi Print Era! I would like to see more of your past projects.",
-    ms: "Hai Print Era! Saya ingin melihat lebih banyak projek anda sebelum ini.",
+    ms: "Hai Print Era! Saya ingin melihat lebih banyak hasil kerja anda.",
   },
 } as const;
 

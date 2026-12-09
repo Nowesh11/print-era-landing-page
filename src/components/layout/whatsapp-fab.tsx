@@ -17,8 +17,9 @@ const copy = {
     message: "Hi Print Era! I would like to ask about wall printing.",
   },
   ms: {
-    label: "Berbual di WhatsApp",
-    message: "Hai Print Era! Saya ingin bertanya tentang cetakan dinding.",
+    label: "Hubungi kami di WhatsApp",
+    message:
+      "Hai Print Era! Saya berminat dengan perkhidmatan cetakan dinding anda.",
   },
 };
 

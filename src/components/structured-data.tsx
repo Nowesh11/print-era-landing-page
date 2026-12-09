@@ -5,7 +5,10 @@ import { site } from "@/lib/site";
 
 const services = [
   { en: "Direct-to-wall UV printing", ms: "Cetakan UV terus ke dinding" },
-  { en: "Home & feature wall murals", ms: "Mural dinding kediaman & ciri" },
+  {
+    en: "Home & feature wall murals",
+    ms: "Mural dinding kediaman & dinding tema",
+  },
   { en: "Devotional wall art", ms: "Seni dinding keagamaan" },
   { en: "Business & branding walls", ms: "Dinding perniagaan & penjenamaan" },
   { en: "3D-effect wall art", ms: "Seni dinding kesan 3D" },

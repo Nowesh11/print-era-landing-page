@@ -53,11 +53,8 @@ export function Reviews({ locale }: { locale: Locale }) {
                 {t(copy.title.emphasis, locale)}
               </span>
             </h2>
-            <p className="mt-4 max-w-md text-base sm:text-lg">
-              {t(copy.intro, locale)}
-            </p>
             {t(copy.quoteNote, locale) ? (
-              <p className="mt-2 text-xs text-ink-muted">
+              <p className="mt-4 text-xs text-ink-muted">
                 {t(copy.quoteNote, locale)}
               </p>
             ) : null}
