@@ -11,16 +11,16 @@ export const hero = {
     ms: "Pakar cetakan dinding UV · Malaysia & Singapura",
   } satisfies Localized,
   headline: {
-    lead: { en: "A New Way to Experience", ms: "Cara Baru Menikmati" },
+    lead: { en: "A New Way to Experience", ms: "Cara Baharu Menikmati" },
     emphasis: { en: "Your Walls", ms: "Dinding Anda" },
   },
   ctas: {
     primary: {
-      label: { en: "Create my wall", ms: "Buat dinding saya" },
+      label: { en: "Create my wall", ms: "Reka dinding saya" },
       href: "#contact",
     },
     secondary: {
-      label: { en: "Explore designs", ms: "Lihat design" },
+      label: { en: "Explore designs", ms: "Lihat rekaan" },
       href: "#projects",
     },
   },
@@ -30,8 +30,8 @@ export const hero = {
       ms: "Selamat Tinggal Dinding Kosong,",
     },
     emphasis: [
-      { en: "Hello Bold", ms: "Hello Design" },
-      { en: "Designs", ms: "Yang Berani" },
+      { en: "Hello Bold", ms: "Selamat Datang Rekaan" },
+      { en: "Designs", ms: "Yang Menyerlah" },
     ],
   },
   video: {
@@ -68,7 +68,7 @@ export const intro = {
     },
     after: {
       en: ", creating custom feature walls for homes and businesses across Malaysia and Singapore. We print artwork directly onto your walls and offer decorative panels that add texture and depth. Our interior design background guides every choice, from the scale of a mural to the way a panel catches the light.",
-      ms: ". Kami buat feature wall ikut citarasa untuk rumah dan perniagaan di seluruh Malaysia dan Singapura. Kami cetak artwork terus pada dinding anda, dan ada juga panel hiasan yang beri tekstur dan dimensi. Dengan pengalaman dalam rekaan dalaman, kami fikirkan setiap perkara, daripada saiz mural sampailah cara panel memantulkan cahaya.",
+      ms: ". Kami menghasilkan feature wall yang direka khas untuk kediaman dan premis perniagaan di seluruh Malaysia dan Singapura. Karya seni dicetak terus pada dinding anda, dan kami turut menawarkan panel hiasan yang menambah tekstur serta dimensi. Berbekalkan latar belakang dalam reka bentuk dalaman, setiap pilihan kami dibuat dengan teliti, daripada skala mural hinggalah cara panel menangkap cahaya.",
     },
   },
 } as const;

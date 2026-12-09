@@ -28,6 +28,6 @@ Round 3 (Dec 2026): Google Business Profile found ("Wall Printing Malaysia – P
 
 Still to confirm with the client:
 
-1. **Malay copy** was rewritten in Dec 2026 as natural Bahasa Melayu (not word-for-word); a native speaker at Print Era should still give it a final read.
+1. **Malay copy** was rewritten in Dec 2026 as professional Bahasa Melayu Malaysia (not word-for-word): standard forms (_tidak_, _ingin_, _telah_), Malay terms where they exist (_rekaan_, _karya seni_, _pasukan_, _dalam talian_, _penjenamaan_, _kertas dinding_, _pelekat_), and accepted industry terms kept (_feature wall_, _mockup_, _UV_, _DPI_, _detailing_). A native speaker at Print Era should still give it a final read, especially whether to keep _feature wall_ or use _dinding tumpuan_.
 2. **Boss Barber** and the six newer rail prints have no locations; send them if they should be shown.
 3. **Custom domain** and Search Console verification (`docs/SEO.md`).

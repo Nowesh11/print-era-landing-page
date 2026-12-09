@@ -88,7 +88,7 @@ export function PhotoSlideshow({
       <div
         ref={rootRef}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription={ui.carousel}
         aria-label={label}
         className={cn("relative", className)}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}

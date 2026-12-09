@@ -414,7 +414,7 @@ export function ProjectOrbitCarousel({
     <div
       ref={rootRef}
       role="region"
-      aria-roledescription="carousel"
+      aria-roledescription={ui.carousel}
       aria-label={ui.hero.carouselLabel}
       tabIndex={0}
       onKeyDown={onKeyDown}

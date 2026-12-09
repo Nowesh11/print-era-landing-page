@@ -10,19 +10,19 @@ export const materialsSection = {
   /** "this page focus abit on ink and surface" (website2.pdf page 6) */
   intro: {
     en: "From painted walls and decorative panels to glass and tile, we print your artwork directly onto the surface in rich colour and fine detail. Our low-odour ink sets under UV light as we print, so your artwork is dry to the touch as soon as we finish.",
-    ms: "Dinding bercat, panel hiasan, kaca, jubin dan banyak lagi, kami cetak artwork anda terus pada permukaannya dengan warna yang cantik dan detail yang halus. Dakwat UV kami tak berbau kuat dan terus kering masa dicetak, jadi bila siap boleh terus sentuh.",
+    ms: "Daripada dinding bercat dan panel hiasan hinggalah kaca dan jubin, kami mencetak karya seni anda terus pada permukaan dengan warna yang kaya dan perincian yang halus. Dakwat kami rendah bau dan mengeras di bawah cahaya UV semasa dicetak, jadi karya anda sudah kering sebaik sahaja kami selesai.",
   },
   stats: {
     surfaces: { en: "Surfaces", ms: "Permukaan" },
     ink: { en: "Ink", ms: "Dakwat" },
     inkValue: {
       en: "Low-odour UV, dry as we finish",
-      ms: "UV, kurang bau, terus kering",
+      ms: "UV rendah bau, kering sebaik siap",
     },
   },
   note: {
     en: "Swatches are illustrations made from stock photos, showing artwork printed across each surface. Not sure about your wall? Send us a photo and we’ll advise.",
-    ms: "Contoh ini ilustrasi daripada foto stok, untuk tunjuk rupa artwork yang dicetak pada setiap permukaan. Tak pasti dinding anda sesuai? Hantar gambar, kami akan bagi nasihat.",
+    ms: "Contoh ini ialah ilustrasi daripada foto stok yang menunjukkan karya seni dicetak pada setiap permukaan. Tidak pasti tentang dinding anda? Hantarkan gambar dan kami akan memberi nasihat.",
   },
   galleryLabel: { en: "Choose a surface", ms: "Pilih permukaan" },
 } as const;
@@ -50,7 +50,7 @@ export const materialSwatches: readonly {
     slug: "brick",
     note: {
       en: "Exposed brick and cladding",
-      ms: "Dinding bata dan cladding",
+      ms: "Bata terdedah dan pelapis dinding",
     },
   },
   {
@@ -71,15 +71,15 @@ export const materialSwatches: readonly {
     slug: "plaster",
     note: {
       en: "Painted and textured plaster",
-      ms: "Dinding plaster bercat dan bertekstur",
+      ms: "Plaster bercat dan bertekstur",
     },
   },
   {
-    name: { en: "Metal", ms: "Besi" },
+    name: { en: "Metal", ms: "Logam" },
     slug: "metal",
     note: {
       en: "Doors, shutters and panels",
-      ms: "Pintu, roller shutter dan panel",
+      ms: "Pintu, pintu gulung dan panel",
     },
   },
   {
@@ -88,7 +88,7 @@ export const materialSwatches: readonly {
     note: { en: "Stretched canvas pieces", ms: "Kanvas berbingkai" },
   },
   {
-    name: { en: "Uneven surfaces", ms: "Permukaan tak rata" },
+    name: { en: "Uneven surfaces", ms: "Permukaan tidak rata" },
     slug: "uneven",
     note: {
       en: "Rough stone and textured walls",
@@ -100,7 +100,7 @@ export const materialSwatches: readonly {
     slug: "glass",
     note: {
       en: "Textured and clear glass",
-      ms: "Kaca bercorak dan kaca lut sinar",
+      ms: "Kaca bertekstur dan kaca jernih",
     },
   },
   {
@@ -108,23 +108,23 @@ export const materialSwatches: readonly {
     slug: "leather",
     note: {
       en: "Leather and faux-leather finishes",
-      ms: "Kulit asli dan kulit tiruan",
+      ms: "Kemasan kulit asli dan kulit tiruan",
     },
   },
   {
-    name: { en: "Concrete", ms: "Simen" },
+    name: { en: "Concrete", ms: "Konkrit" },
     slug: "concrete",
     note: {
       en: "Bare and polished concrete",
-      ms: "Simen kasar dan simen licin",
+      ms: "Konkrit mentah dan konkrit bergilap",
     },
   },
   {
-    name: { en: "Wallpaper", ms: "Wallpaper" },
+    name: { en: "Wallpaper", ms: "Kertas dinding" },
     slug: "wallpaper",
     note: {
       en: "Existing wallpapered walls",
-      ms: "Dinding yang dah ada wallpaper",
+      ms: "Dinding sedia ada yang berkertas dinding",
     },
   },
 ];

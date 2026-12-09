@@ -7,10 +7,10 @@ const services = [
   { en: "Direct-to-wall UV printing", ms: "Cetakan UV terus ke dinding" },
   {
     en: "Home & feature wall murals",
-    ms: "Mural dinding rumah & feature wall",
+    ms: "Mural dinding kediaman & feature wall",
   },
   { en: "Devotional wall art", ms: "Seni dinding keagamaan" },
-  { en: "Business & branding walls", ms: "Dinding perniagaan & branding" },
+  { en: "Business & branding walls", ms: "Dinding perniagaan & penjenamaan" },
   { en: "3D-effect wall art", ms: "Seni dinding kesan 3D" },
   { en: "Premium UV wall panel series", ms: "Siri panel dinding UV premium" },
   { en: "Acrylic printing", ms: "Cetakan akrilik" },
@@ -89,7 +89,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
           name: t(
             {
               en: "Wall printing services",
-              ms: "Servis cetakan dinding",
+              ms: "Perkhidmatan cetakan dinding",
             },
             locale,
           ),

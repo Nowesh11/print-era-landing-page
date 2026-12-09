@@ -13,7 +13,7 @@ export const trust = {
       value: { en: "7 m", ms: "7 m" },
       label: {
         en: "Print height, at any width",
-        ms: "Tinggi cetakan, lebar ikut suka",
+        ms: "Tinggi cetakan, tanpa had lebar",
       },
       status: "confirmed" satisfies ContentStatus,
     },
@@ -22,7 +22,7 @@ export const trust = {
       value: { en: "5.0", ms: "5.0" },
       label: {
         en: "5 star average client rating",
-        ms: "Purata rating 5 bintang daripada pelanggan",
+        ms: "Purata penilaian 5 bintang daripada pelanggan",
       },
       star: true,
       status: "confirmed" satisfies ContentStatus,
@@ -32,7 +32,7 @@ export const trust = {
       value: { en: "2,400 DPI", ms: "2,400 DPI" },
       label: {
         en: "Print resolution, for fine detail",
-        ms: "Resolusi cetakan, untuk detail halus",
+        ms: "Resolusi cetakan untuk perincian halus",
       },
       status: "confirmed" satisfies ContentStatus,
     },

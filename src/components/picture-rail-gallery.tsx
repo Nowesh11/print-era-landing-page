@@ -1057,7 +1057,7 @@ export function PictureRailGallery({
       data-slot="picture-rail-gallery"
       data-mode={layout.carousel ? "carousel" : "rail"}
       data-active={current ?? ""}
-      aria-roledescription="picture rail gallery"
+      aria-roledescription={ui.pictureRail}
       className={cn("relative isolate w-full overflow-hidden", className)}
     >
       <div

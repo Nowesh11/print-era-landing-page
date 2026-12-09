@@ -3,17 +3,17 @@ import type { ContentStatus } from "./types";
 /** Section 2: Highlights. Copy from PDF page 2, amended Dec 2026. */
 export const highlights = {
   status: "confirmed" satisfies ContentStatus,
-  eyebrow: { en: "Why Print Era", ms: "Kenapa Print Era" },
+  eyebrow: { en: "Why Print Era", ms: "Mengapa Print Era" },
   title: {
     lead: {
       en: "Designed for your space,",
-      ms: "Direka ikut ruang anda,",
+      ms: "Direka untuk ruang anda,",
     },
-    emphasis: { en: "printed onto it", ms: "dicetak terus di situ" },
+    emphasis: { en: "printed onto it", ms: "dicetak terus padanya" },
   },
   intro: {
     en: "From a family portrait in your living room to a mural across your restaurant wall, Print Era designs artwork to fit your space and prints it directly onto the surface.",
-    ms: "Daripada potret keluarga di ruang tamu sampai mural di dinding restoran, Print Era reka artwork yang sesuai dengan ruang anda dan cetak terus di permukaannya.",
+    ms: "Daripada potret keluarga di ruang tamu hinggalah mural di dinding restoran, Print Era mereka karya seni yang sesuai dengan ruang anda dan mencetaknya terus pada permukaan.",
   },
   cards: [
     {
@@ -23,13 +23,13 @@ export const highlights = {
       stat: "2,400 DPI",
       body: {
         en: "Up to 2,400 DPI captures vibrant colour, facial details, fine lettering and intricate patterns.",
-        ms: "Sehingga 2,400 DPI, warna terang, wajah jelas, tulisan halus dan corak terperinci semuanya tajam.",
+        ms: "Resolusi sehingga 2,400 DPI menghasilkan warna yang terang serta memaparkan wajah, tulisan halus dan corak yang rumit dengan jelas.",
       },
       image: {
         src: "/images/highlights/quality.webp",
         alt: {
           en: "Close-up of a printed artwork: a smiling child's face, sharp down to the eyelashes",
-          ms: "Gambar dekat cetakan: wajah kanak-kanak tersenyum, jelas sampai ke bulu mata",
+          ms: "Gambar dekat karya cetakan: wajah kanak-kanak yang tersenyum, jelas hingga ke bulu mata",
         },
       },
       status: "confirmed" satisfies ContentStatus,
@@ -40,31 +40,31 @@ export const highlights = {
       title: { en: "Fast and Easy", ms: "Cepat dan Mudah" },
       body: {
         en: "Durable prints with direct wall application: no waiting for the finished mural to air dry, no drilling and no dust.",
-        ms: "Cetakan tahan lama terus di dinding: tak perlu tunggu mural kering, tak perlu gerudi dan tak berhabuk.",
+        ms: "Cetakan tahan lama yang dihasilkan terus pada dinding: tiada masa menunggu mural kering, tiada gerudi dan tiada habuk.",
       },
       image: {
         src: "/images/highlights/fast-easy.webp",
         alt: {
           en: "Three mountain lake prints on a grey living room wall above a corner sofa",
-          ms: "Tiga cetakan tasik dan gunung di dinding kelabu ruang tamu, atas sofa",
+          ms: "Tiga cetakan gunung dan tasik di dinding kelabu ruang tamu, di atas sofa sudut",
         },
       },
       status: "confirmed" satisfies ContentStatus,
     },
     {
       id: "options",
-      title: { en: "Endless Options", ms: "Banyak Pilihan" },
-      eyebrow: { en: "high, any width", ms: "tinggi, lebar ikut suka" },
+      title: { en: "Endless Options", ms: "Pilihan Tanpa Had" },
+      eyebrow: { en: "high, any width", ms: "tinggi, tanpa had lebar" },
       stat: "23 ft",
       body: {
         en: "Prints up to 23 ft high and any width, compatible with nearly all surfaces and techniques.",
-        ms: "Boleh cetak sampai 23 kaki tinggi dan selebar mana pun, sesuai untuk hampir semua jenis permukaan dan teknik.",
+        ms: "Cetakan setinggi 23 kaki dengan sebarang lebar, sesuai untuk hampir semua jenis permukaan dan teknik.",
       },
       image: {
         src: "/images/highlights/options.webp",
         alt: {
           en: "A restaurant wall printed edge to edge with one long, wide mural",
-          ms: "Dinding restoran yang dicetak penuh dengan satu mural panjang",
+          ms: "Dinding restoran yang dicetak sepenuhnya dengan satu mural yang panjang dan lebar",
         },
       },
       status: "confirmed" satisfies ContentStatus,

@@ -109,7 +109,7 @@ export function AnimatedShowcase({
       <div
         ref={rootRef}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription={ui.carousel}
         aria-label={label}
         tabIndex={0}
         onKeyDown={(e) => {
