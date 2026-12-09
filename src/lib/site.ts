@@ -23,7 +23,7 @@ export const site = {
   tagline: "A New Age of Printing",
   description: {
     en: "Penang-based UV wall printing specialist. We print murals, 3D-effect art, devotional walls and UV wall panels directly onto walls across Malaysia and Singapore. Rated 5.0 on Google.",
-    ms: "Pakar cetakan dinding UV yang berpangkalan di Pulau Pinang. Kami mencetak mural, seni kesan 3D, dinding keagamaan dan panel dinding UV terus pada dinding di seluruh Malaysia dan Singapura. Penilaian 5.0 di Google.",
+    ms: "Pakar cetakan dinding UV di Pulau Pinang. Kami cetak mural, seni 3D, dinding keagamaan dan panel dinding UV terus di dinding, di seluruh Malaysia dan Singapura. Rating 5.0 di Google.",
   } satisfies Localized,
   title: {
     en: "Print Era | UV Wall Printing Specialist in Penang, Malaysia",
@@ -51,7 +51,7 @@ export const site = {
       "cetak terus ke dinding",
       "mural dinding",
       "seni dinding 3D",
-      "dinding tema",
+      "feature wall",
       "mural bilik sembahyang",
       "cetakan dinding Singapura",
       "panel dinding UV",
@@ -90,13 +90,13 @@ export const site = {
 /** Section anchors, in page order (client's arrangement, Dec 2026). */
 export const navLinks = [
   { id: "home", label: { en: "Home", ms: "Utama" } },
-  { id: "about", label: { en: "About", ms: "Mengenai" } },
+  { id: "about", label: { en: "About", ms: "Tentang" } },
   { id: "materials", label: { en: "Materials", ms: "Permukaan" } },
   { id: "reviews", label: { en: "Reviews", ms: "Ulasan" } },
   { id: "projects", label: { en: "Projects", ms: "Projek" } },
   {
     id: "how-it-works",
-    label: { en: "How it works", ms: "Cara ia berfungsi" },
+    label: { en: "How it works", ms: "Cara kami bekerja" },
   },
   { id: "contact", label: { en: "Contact", ms: "Hubungi" } },
   { id: "faq", label: { en: "FAQs", ms: "Soalan lazim" } },
@@ -138,15 +138,14 @@ const enquiryLabels: Record<Locale, Record<string, string>> = {
     photo: "I will attach my wall photo here.",
   },
   ms: {
-    intro:
-      "Hai Print Era! Saya ingin membuat pertanyaan tentang cetakan dinding.",
+    intro: "Hai Print Era! Saya nak tanya tentang cetakan dinding.",
     name: "Nama",
     location: "Lokasi",
-    size: "Saiz dinding",
+    size: "Ukuran dinding",
     space: "Ruang",
-    idea: "Idea rekaan",
-    noIdea: "Saya perlukan cadangan daripada pihak anda.",
-    photo: "Saya akan lampirkan foto dinding di sini.",
+    idea: "Idea design",
+    noIdea: "Saya nak minta cadangan dari pihak anda.",
+    photo: "Saya akan hantar gambar dinding saya di sini.",
   },
 };
 

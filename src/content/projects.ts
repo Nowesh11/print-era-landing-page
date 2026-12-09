@@ -19,11 +19,11 @@ export const projectCategories: readonly {
       ms: "Siri Panel Dinding UV Premium",
     },
     featured: true, // "make this block bigger"
-    badge: { en: "Hot selling", ms: "Paling laris" }, // "mark as our hot selling product"
+    badge: { en: "Hot selling", ms: "Paling laku" }, // "mark as our hot selling product"
   },
   {
     id: "home-nature",
-    label: { en: "Home & Nature", ms: "Kediaman & Alam Semula Jadi" },
+    label: { en: "Home & Nature", ms: "Rumah & Alam" },
   },
   { id: "devotional", label: { en: "Devotional", ms: "Keagamaan" } },
   { id: "commercial", label: { en: "Commercial", ms: "Komersial" } },
@@ -33,7 +33,7 @@ export const projectCategories: readonly {
 export type ProjectService = "direct" | "panel";
 
 export const serviceLabels: Record<ProjectService, Localized> = {
-  direct: { en: "Direct wall printing", ms: "Cetakan terus ke dinding" },
+  direct: { en: "Direct wall printing", ms: "Cetak terus ke dinding" },
   panel: {
     en: "Premium UV Wall Panel Series",
     ms: "Siri Panel Dinding UV Premium",
@@ -43,16 +43,16 @@ export const serviceLabels: Record<ProjectService, Localized> = {
 export const projectsSection = {
   title: {
     en: "The projects we have done",
-    ms: "Projek yang telah kami siapkan",
+    ms: "Projek yang dah kami siapkan",
   },
   intro: {
     en: "Real walls we have printed for homes, prayer rooms and businesses. Move along the rail, then open a piece to see it on the client's wall.",
-    ms: "Hasil cetakan dinding sebenar kami untuk kediaman, bilik sembahyang dan premis perniagaan. Tatal di sepanjang rel, kemudian buka mana-mana karya untuk melihatnya di dinding pelanggan.",
+    ms: "Dinding sebenar yang kami cetak untuk rumah, bilik sembahyang dan perniagaan. Gerakkan sepanjang rel, kemudian buka mana-mana karya untuk tengok di dinding pelanggan.",
   },
   /** Adapted from the draft site's inspiration note. */
   disclaimer: {
     en: "Photos of finished Print Era jobs. Final artwork, scale and finish are agreed for each project. 3D and frame effects are printed visual effects.",
-    ms: "Foto hasil kerja sebenar Print Era. Karya seni, saiz dan kemasan akhir dipersetujui bersama pelanggan bagi setiap projek. Kesan 3D dan bingkai ialah ilusi visual yang turut dicetak.",
+    ms: "Gambar kerja sebenar Print Era. Artwork, saiz dan kemasan dipersetujui dengan pelanggan untuk setiap projek. Kesan 3D dan bingkai pun sebahagian daripada cetakan.",
   },
 } as const;
 
@@ -87,7 +87,7 @@ export type ShowcaseProject = {
   status: ContentStatus;
 };
 
-const home: Localized = { en: "Home", ms: "Kediaman" };
+const home: Localized = { en: "Home", ms: "Rumah" };
 const barbershop: Localized = { en: "Barbershop", ms: "Kedai gunting rambut" };
 
 /**
@@ -109,7 +109,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Serene Heights, Semenyih, Selangor",
     description: {
       en: "Inspired by the architecture of the Prophet’s Mosque in Madinah, this artwork draws the eye through a series of black-and-ivory arches towards a sunlit doorway. Warm lantern light catches the intricate gold detailing atop white marble columns. The symmetry gives the scene a sense of depth, while the soft reflections along the central aisle lend it a quiet, contemplative mood.",
-      ms: "Berinspirasikan seni bina Masjid Nabawi di Madinah, karya ini membawa pandangan menyusuri deretan gerbang hitam dan gading menuju ke pintu yang disimbahi cahaya matahari. Cahaya tanglung yang hangat menyerlahkan ukiran emas yang halus pada tiang marmar putih. Susunannya yang simetri memberikan dimensi pada pemandangan, manakala pantulan lembut di sepanjang laluan tengah menghadirkan suasana yang tenang dan khusyuk.",
+      ms: "Diilhamkan daripada seni bina Masjid Nabawi di Madinah, karya ini membawa mata melalui deretan gerbang hitam dan putih gading menuju ke pintu yang disinari cahaya matahari. Cahaya tanglung yang hangat menyerlahkan ukiran emas di atas tiang marmar putih. Susunan yang simetri beri rasa luas, dan pantulan lembut di laluan tengah buat suasananya tenang dan damai.",
     },
     details: [
       { en: "Floor-to-ceiling mural", ms: "Mural dari lantai ke siling" },
@@ -119,7 +119,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
       src: "/images/projects/madinah.webp",
       alt: {
         en: "Mural of the black-and-ivory arches of the Prophet’s Mosque printed on a living room wall, with the Print Era printer beside it",
-        ms: "Mural gerbang hitam dan gading Masjid Nabawi yang dicetak pada dinding ruang tamu, dengan mesin cetak Print Era di sebelahnya",
+        ms: "Mural gerbang hitam dan putih gading Masjid Nabawi di dinding ruang tamu, dengan mesin Print Era di sebelah",
       },
     },
     accent: "brand-sky",
@@ -139,17 +139,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Paradigm Mall Johor Bahru",
     description: {
       en: "We printed this custom mural directly onto the restaurant wall at Nanas Thai. Designed to look like an Instagram post, it shows a platter of prawn pad Thai being offered to diners. The rim of the platter and a purple orchid appear to extend beyond the frame, creating the 3D illusion that the dish is being served straight from the wall.",
-      ms: "Mural khas ini kami cetak terus pada dinding restoran Nanas Thai. Direka seperti hantaran Instagram, ia memaparkan sepinggan pad Thai udang yang sedang dihidangkan kepada pelanggan. Bibir pinggan dan sekuntum orkid ungu seakan-akan terkeluar dari bingkai, menghasilkan ilusi 3D seolah-olah hidangan itu disajikan terus dari dinding.",
+      ms: "Kami cetak mural khas ini terus di dinding restoran Nanas Thai. Design-nya macam post Instagram, dengan sepinggan pad Thai udang sedang dihidangkan kepada pelanggan. Tepi pinggan dan sekuntum orkid ungu nampak macam keluar dari bingkai, jadi seolah-olah makanan tu dihidang terus dari dinding.",
     },
     details: [
       { en: "3D illusion", ms: "Ilusi 3D" },
-      { en: "Brand wall", ms: "Dinding identiti jenama" },
+      { en: "Brand wall", ms: "Dinding jenama" },
     ],
     image: {
       src: "/images/projects/nanas-thai.webp",
       alt: {
         en: "Restaurant wall printed like an Instagram post, with a woman offering a platter of prawn pad Thai that appears to come out of the frame",
-        ms: "Dinding restoran yang dicetak seperti hantaran Instagram, memaparkan seorang wanita menghidangkan sepinggan pad Thai udang yang seolah-olah keluar dari bingkai",
+        ms: "Dinding restoran dicetak macam post Instagram, dengan seorang wanita menghulurkan sepinggan pad Thai udang yang nampak keluar dari bingkai",
       },
     },
     accent: "brand-purple",
@@ -162,24 +162,24 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
       ms: "Tujuh Ekor Kuda | Cetakan Dinding Percikan Air 3D",
     },
     title: { en: "Seven", ms: "Tujuh" },
-    subtitle: { en: "Horses", ms: "Kuda" },
+    subtitle: { en: "Horses", ms: "Ekor Kuda" },
     category: "home-nature",
     service: "direct",
     space: home,
     location: "Klang, Selangor",
     description: {
       en: "We print this mural directly onto the wall, creating the illusion that water is splashing out of the gold frame and into the room. Seven horses gallop towards you, their hooves sending droplets beyond the frame’s edges for a striking sense of depth and movement.",
-      ms: "Mural ini dicetak terus pada dinding dengan ilusi air yang memercik keluar dari bingkai emas ke dalam ruang. Tujuh ekor kuda berlari ke arah anda, kuku mereka memercikkan air melepasi tepi bingkai, menghasilkan kesan dimensi dan pergerakan yang memukau.",
+      ms: "Mural ini dicetak terus di dinding, dengan ilusi air terpercik keluar dari bingkai emas ke dalam bilik. Tujuh ekor kuda berlari ke arah anda, dan percikan air dari kaki mereka melepasi tepi bingkai, nampak sangat hidup dan bergerak.",
     },
     details: [
-      { en: "Printed 3D frame", ms: "Bingkai 3D bercetak" },
-      { en: "Splash-out effect", ms: "Kesan percikan air" },
+      { en: "Printed 3D frame", ms: "Bingkai 3D yang dicetak" },
+      { en: "Splash-out effect", ms: "Kesan air terpercik" },
     ],
     image: {
       src: "/images/projects/seven-horses-splash.webp",
       alt: {
         en: "Seven galloping horses in a printed gold frame, with water splashing out of the frame onto a white wall",
-        ms: "Tujuh ekor kuda berlari dalam bingkai emas yang dicetak, dengan air memercik keluar dari bingkai ke dinding putih",
+        ms: "Tujuh ekor kuda berlari dalam bingkai emas yang dicetak, dengan air terpercik keluar ke dinding putih",
       },
     },
     accent: "glow-cyan",
@@ -198,17 +198,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Jempol, Negeri Sembilan",
     description: {
       en: "A golden Buddha sits on a sculpted lotus, framed by two peacocks and a landscape of misty peaks and waterfalls. We print this artwork directly onto your wall, capturing the warm glow of the halo and the deep blues and greens of the peacocks’ feathers. A verse on health and contentment offers a quiet focus for a prayer room or meditation space.",
-      ms: "Buddha emas bersila di atas teratai berukir, diapit dua ekor merak berlatarkan puncak gunung berkabus dan air terjun. Karya ini dicetak terus pada dinding, menyerlahkan sinar hangat lingkaran cahaya serta warna biru dan hijau pekat pada bulu merak. Kata-kata hikmah tentang kesihatan dan rasa syukur menjadikannya tumpuan yang menenangkan untuk bilik sembahyang atau ruang meditasi.",
+      ms: "Buddha emas duduk di atas teratai, diapit dua ekor merak dengan latar gunung berkabus dan air terjun. Kami cetak karya ini terus di dinding anda, dengan cahaya halo yang hangat dan warna biru serta hijau pada bulu merak yang terang. Ayat tentang kesihatan dan rasa cukup menjadikannya sesuai untuk bilik sembahyang atau ruang meditasi.",
     },
     details: [
-      { en: "Gold detail", ms: "Sentuhan emas" },
-      { en: "Vivid colour", ms: "Warna yang hidup" },
+      { en: "Gold detail", ms: "Detail emas" },
+      { en: "Vivid colour", ms: "Warna terang" },
     ],
     image: {
       src: "/images/projects/golden-buddha.webp",
       alt: {
         en: "Golden Buddha seated on a lotus between two peacocks, with misty mountains and waterfalls behind",
-        ms: "Buddha emas bersila di atas teratai di antara dua ekor merak, berlatarkan gunung berkabus dan air terjun",
+        ms: "Buddha emas duduk di atas teratai antara dua ekor merak, dengan gunung berkabus dan air terjun di belakang",
       },
     },
     accent: "brand-green",
@@ -218,7 +218,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     id: "radha-krishna",
     name: {
       en: "Radha & Krishna | Moonlit Devotion",
-      ms: "Radha & Krishna | Kasih di Bawah Bulan",
+      ms: "Radha & Krishna | Kasih di Bawah Cahaya Bulan",
     },
     title: { en: "Radha &", ms: "Radha &" },
     subtitle: { en: "Krishna", ms: "Krishna" },
@@ -228,11 +228,11 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Muar, Johor",
     description: {
       en: "Beneath a flower-covered stone arch, Radha rests her head on Lord Krishna’s shoulder as he holds his golden flute. We print this devotional artwork directly onto your wall, where the arch frames a moonlit lake and gives the room the feeling of opening onto a quiet garden.",
-      ms: "Di bawah gerbang batu yang dihiasi bunga-bungaan, Radha melentokkan kepala di bahu Dewa Krishna yang memegang seruling emas. Karya keagamaan ini dicetak terus pada dinding, dengan gerbang yang membingkai tasik bermandikan cahaya bulan, seolah-olah ruang itu terbuka ke sebuah taman yang damai.",
+      ms: "Di bawah gerbang batu yang penuh bunga, Radha melentokkan kepala di bahu Dewa Krishna yang memegang seruling emas. Kami cetak karya ini terus di dinding anda, dengan gerbang yang membingkai tasik di bawah cahaya bulan, seolah-olah bilik anda terbuka ke sebuah taman yang tenang.",
     },
     details: [
-      { en: "Fine detail", ms: "Butiran halus" },
-      { en: "Moonlit scene", ms: "Suasana malam bulan purnama" },
+      { en: "Fine detail", ms: "Detail halus" },
+      { en: "Moonlit scene", ms: "Suasana malam berbulan" },
     ],
     image: {
       src: "/images/projects/radha-krishna-moonlit.webp",
@@ -248,7 +248,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     id: "porsche-911",
     name: {
       en: "Porsche 911 GT3 RS | Personalised Motorsport Wall Print",
-      ms: "Porsche 911 GT3 RS | Cetakan Dinding Bertema Sukan Permotoran",
+      ms: "Porsche 911 GT3 RS | Cetakan Dinding Tema Motorsport",
     },
     title: { en: "Porsche", ms: "Porsche" },
     subtitle: { en: "911 GT3 RS", ms: "911 GT3 RS" },
@@ -258,7 +258,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Tampin, Negeri Sembilan",
     description: {
       en: "This custom mural places his portrait beside an ice-blue Porsche 911 GT3 RS. Close-ups of the headlight, alloy wheel and rear wing give the layout the feel of a motorsport poster, with his name in script beneath the car. We print the complete design directly onto the wall.",
-      ms: "Mural khas ini menampilkan potret pemiliknya di sisi Porsche 911 GT3 RS berwarna biru ais. Gambar dekat lampu hadapan, rim aloi dan sayap belakang memberikan gaya poster sukan permotoran, lengkap dengan nama pemilik dalam tulisan sambung di bawah kereta. Keseluruhan rekaan dicetak terus pada dinding.",
+      ms: "Mural khas ini letakkan potret dia di sebelah Porsche 911 GT3 RS warna biru ais. Gambar dekat lampu depan, sport rim dan spoiler belakang buat ia nampak macam poster motorsport, dengan nama dia ditulis di bawah kereta. Keseluruhan design dicetak terus di dinding.",
     },
     details: [
       { en: "Personalised portrait", ms: "Potret peribadi" },
@@ -268,7 +268,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
       src: "/images/projects/porsche-911.webp",
       alt: {
         en: "Motorsport-style wall print of a boy standing beside an ice-blue Porsche 911 GT3 RS, with close-ups of the wheel and rear wing",
-        ms: "Cetakan dinding gaya sukan permotoran: seorang budak lelaki berdiri di sebelah Porsche 911 GT3 RS biru ais, dengan gambar dekat rim dan sayap belakang",
+        ms: "Cetakan dinding gaya motorsport: budak lelaki berdiri di sebelah Porsche 911 GT3 RS biru ais, dengan gambar dekat rim dan spoiler belakang",
       },
     },
     accent: "brand-blue",
@@ -285,17 +285,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Paradigm Mall Johor Bahru",
     description: {
       en: "For Nanas Thai at Paradigm Mall Johor Bahru, we UV-printed a Thai riverside panorama across a series of glossy wall panels. Temple spires, traditional boats and orchids frame the restaurant’s logo in the warm light of sunset. A matching panel on the adjoining wall carries the scene around the corner, tying the dining space together.",
-      ms: "Untuk Nanas Thai di Paradigm Mall Johor Bahru, kami menghasilkan cetakan UV panorama tepian sungai Thailand pada satu siri panel dinding berkilat. Menara kuil, perahu tradisional dan bunga orkid membingkai logo restoran dalam suasana senja yang hangat. Panel yang sepadan pada dinding bersebelahan menyambung pemandangan di sudut, sekali gus menyatukan keseluruhan ruang makan.",
+      ms: "Untuk Nanas Thai di Paradigm Mall Johor Bahru, kami cetak UV pemandangan tepi sungai Thailand pada beberapa panel dinding berkilat. Kuil, perahu tradisional dan bunga orkid mengelilingi logo restoran dalam suasana senja. Panel yang sama di dinding sebelah menyambung pemandangan sampai ke sudut, jadi seluruh ruang makan nampak sekata.",
     },
     details: [
       { en: "Glossy wall panels", ms: "Panel dinding berkilat" },
-      { en: "Wraps the corner", ms: "Bersambung di sudut" },
+      { en: "Wraps the corner", ms: "Bersambung ke sudut" },
     ],
     image: {
       src: "/images/projects/scenes-of-thailand.webp",
       alt: {
         en: "Restaurant dining area with a Thai riverside panorama and the Nanas Thai logo printed across glossy wall panels",
-        ms: "Ruang makan restoran dengan panorama tepian sungai Thailand dan logo Nanas Thai yang dicetak pada panel dinding berkilat",
+        ms: "Ruang makan restoran dengan pemandangan tepi sungai Thailand dan logo Nanas Thai pada panel dinding berkilat",
       },
     },
     accent: "brand-purple",
@@ -312,17 +312,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Kubang Semang, Pulau Pinang",
     description: {
       en: "A golden halo frames the Buddha’s serene face, while a single pink lotus rests against the ivory folds of his robe. Delicate shadows beneath the petals and leaves give this UV-printed panel the appearance of carved stone, creating a quiet focal point for a prayer room or meditation space.",
-      ms: "Lingkaran cahaya keemasan membingkai wajah Buddha yang tenang, manakala sekuntum teratai merah jambu terletak pada lipatan jubahnya yang berwarna gading. Bayang halus di bawah kelopak dan daun memberikan panel cetakan UV ini kemasan seakan batu ukiran, menjadikannya tumpuan yang menenangkan untuk bilik sembahyang atau ruang meditasi.",
+      ms: "Halo emas mengelilingi wajah Buddha yang tenang, dan sekuntum teratai merah jambu terletak pada jubahnya yang berwarna putih gading. Bayang halus di bawah kelopak dan daun buat panel cetakan UV ini nampak macam batu ukir, sesuai untuk bilik sembahyang atau ruang meditasi.",
     },
     details: [
-      { en: "Carved-stone look", ms: "Kemasan seakan batu ukiran" },
+      { en: "Carved-stone look", ms: "Rupa batu ukir" },
       { en: "UV-printed panel", ms: "Panel cetakan UV" },
     ],
     image: {
       src: "/images/projects/buddha-lotus.webp",
       alt: {
         en: "Wall panel of a serene Buddha with a golden halo and a pink lotus, in soft stone tones",
-        ms: "Panel dinding Buddha yang tenang dengan lingkaran cahaya keemasan dan teratai merah jambu, dalam ton batu yang lembut",
+        ms: "Panel dinding Buddha yang tenang dengan halo emas dan teratai merah jambu, dalam warna batu yang lembut",
       },
     },
     accent: "brand-sky",
@@ -342,17 +342,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     location: "Klang, Selangor",
     description: {
       en: "A joyful portrait of Baby Murugan fills the wall, with his peacock beside him in deep blue and emerald green. In the foreground, a smaller figure of Murugan holds his golden Vel and stands among the peacock’s sweeping tail feathers. The layered composition gives the artwork depth, while his upward gaze draws the eye back to his smile.",
-      ms: "Potret ceria Bayi Murugan memenuhi dinding, ditemani meraknya dalam warna biru pekat dan hijau zamrud. Di hadapan, figura Murugan yang lebih kecil memegang Vel emas sambil berdiri di antara bulu ekor merak yang mengembang. Susunan berlapis memberikan dimensi pada karya ini, manakala renungannya yang mendongak menarik perhatian kembali kepada senyumannya.",
+      ms: "Potret Bayi Murugan yang ceria memenuhi dinding, dengan meraknya di sebelah dalam warna biru pekat dan hijau zamrud. Di depan, Murugan yang lebih kecil memegang Vel emas sambil berdiri di antara bulu ekor merak. Susunan berlapis ini buat karya nampak lebih dalam, dan pandangannya ke atas menarik mata kembali kepada senyumannya.",
     },
     details: [
       { en: "Layered composition", ms: "Susunan berlapis" },
-      { en: "Vivid colour", ms: "Warna yang hidup" },
+      { en: "Vivid colour", ms: "Warna terang" },
     ],
     image: {
       src: "/images/projects/baby-murugan.webp",
       alt: {
         en: "Wall print of a smiling Baby Murugan beside a blue peacock, with a smaller Murugan holding a golden Vel",
-        ms: "Cetakan dinding Bayi Murugan yang tersenyum di sebelah merak biru, dengan Murugan yang lebih kecil memegang Vel emas",
+        ms: "Cetakan dinding Bayi Murugan tersenyum di sebelah merak biru, dengan Murugan kecil memegang Vel emas",
       },
     },
     accent: "glow-cyan",
@@ -368,17 +368,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     space: barbershop,
     description: {
       en: "A gold crest logo and barber tools printed across a shop wall, so the brand greets every customer at full scale.",
-      ms: "Logo jata emas dan peralatan gunting rambut dicetak pada dinding kedai dalam skala besar, menyambut setiap pelanggan yang melangkah masuk.",
+      ms: "Logo emas dan alat gunting rambut dicetak besar di dinding kedai, jadi jenama ini terus menyambut setiap pelanggan yang masuk.",
     },
     details: [
-      { en: "Brand wall", ms: "Dinding identiti jenama" },
+      { en: "Brand wall", ms: "Dinding jenama" },
       { en: "Metallic-look print", ms: "Cetakan kesan metalik" },
     ],
     image: {
       src: "/images/projects/boss-barber-crest.webp",
       alt: {
         en: "Gold Boss Barber Empire crest with a brush, clippers, scissors and comb printed on a barbershop wall",
-        ms: "Jata emas Boss Barber Empire dengan berus, pemotong rambut, gunting dan sikat dicetak pada dinding kedai gunting rambut",
+        ms: "Logo emas Boss Barber Empire dengan berus, mesin gunting, gunting dan sikat di dinding kedai gunting rambut",
       },
     },
     accent: "brand-green",
@@ -415,7 +415,7 @@ const directUv: Localized = {
   en: "Direct-to-wall UV",
   ms: "UV terus ke dinding",
 };
-const hotSelling: Localized = { en: "Hot selling", ms: "Paling laris" };
+const hotSelling: Localized = { en: "Hot selling", ms: "Paling laku" };
 
 /**
  * Projects section (#projects): a picture rail of finished jobs from the
@@ -430,25 +430,25 @@ export const galleryProjects: readonly GalleryProject[] = [
     space: { en: "Stairway wall", ms: "Dinding tangga" },
     description: {
       en: "A floor-to-ceiling Ganesha panel with a carved-relief look, printed straight onto the wall beside the stairs.",
-      ms: "Panel Ganesha dari lantai ke siling dengan kemasan seakan ukiran timbul, dicetak terus pada dinding di sisi tangga.",
+      ms: "Panel Ganesha dari lantai ke siling yang nampak macam ukiran timbul, dicetak terus di dinding sebelah tangga.",
     },
     details: [
       panelSeries,
-      { en: "Carved-relief look", ms: "Kemasan ukiran timbul" },
+      { en: "Carved-relief look", ms: "Rupa ukiran timbul" },
       { en: "Floor to ceiling", ms: "Lantai ke siling" },
     ],
     image: {
       src: "/images/gallery/ganesha-panel.webp",
       alt: {
         en: "Tall Ganesha panel in orange and gold with a carved-relief look",
-        ms: "Panel Ganesha tinggi berwarna jingga dan emas dengan kemasan seakan ukiran timbul",
+        ms: "Panel Ganesha tinggi warna oren dan emas, nampak macam ukiran timbul",
       },
     },
     wallImage: {
       src: "/images/gallery/ganesha-panel-wall.webp",
       alt: {
         en: "The Ganesha panel on a narrow wall next to a staircase",
-        ms: "Panel Ganesha pada dinding sempit di sisi tangga",
+        ms: "Panel Ganesha di dinding sempit sebelah tangga",
       },
     },
     aspect: 0.459,
@@ -459,29 +459,29 @@ export const galleryProjects: readonly GalleryProject[] = [
     id: "buddha-panel",
     title: { en: "Buddha & the Lotus", ms: "Buddha & Teratai" },
     category: "premium-wall-panel",
-    space: { en: "Home", ms: "Kediaman" },
+    space: { en: "Home", ms: "Rumah" },
     location: "Kubang Semang, Pulau Pinang",
     description: {
       en: "A calm Buddha with a pink lotus and drifting leaves, in soft stone tones with a sculpted-relief look.",
-      ms: "Buddha yang tenang dengan teratai merah jambu dan daun berguguran, dalam rona batu yang lembut dan kemasan seakan ukiran timbul.",
+      ms: "Buddha yang tenang dengan teratai merah jambu dan daun berguguran, dalam warna batu yang lembut dan nampak macam ukiran.",
     },
     details: [
       panelSeries,
-      { en: "Sculpted-relief look", ms: "Kemasan ukiran timbul" },
-      { en: "Soft stone tones", ms: "Rona batu yang lembut" },
+      { en: "Sculpted-relief look", ms: "Rupa ukiran timbul" },
+      { en: "Soft stone tones", ms: "Warna batu yang lembut" },
     ],
     image: {
       src: "/images/gallery/buddha-panel.webp",
       alt: {
         en: "Buddha panel in white stone tones with a pink lotus and leaves",
-        ms: "Panel Buddha dalam rona batu putih dengan teratai merah jambu dan dedaun",
+        ms: "Panel Buddha warna batu putih dengan teratai merah jambu dan daun",
       },
     },
     wallImage: {
       src: "/images/gallery/buddha-panel-wall.webp",
       alt: {
         en: "The Buddha panel on a white wall above a small altar table",
-        ms: "Panel Buddha pada dinding putih di atas meja altar kecil",
+        ms: "Panel Buddha di dinding putih atas meja altar kecil",
       },
     },
     aspect: 0.522,
@@ -491,30 +491,30 @@ export const galleryProjects: readonly GalleryProject[] = [
   },
   {
     id: "tree-of-life",
-    title: { en: "Tree of Life", ms: "Pohon Kehidupan" },
+    title: { en: "Tree of Life", ms: "Pokok Kehidupan" },
     category: "premium-wall-panel",
     space: { en: "Prayer corner", ms: "Sudut sembahyang" },
     description: {
       en: "A golden tree with a serene face in its canopy and a cow and calf at its roots, on a deep black ground.",
-      ms: "Pohon emas dengan wajah yang tenang pada rimbunan daunnya, serta seekor lembu dan anaknya di pangkal akar, berlatarkan warna hitam pekat.",
+      ms: "Pokok emas dengan wajah yang tenang di daunnya, serta seekor lembu dan anaknya di akar, dengan latar hitam pekat.",
     },
     details: [
       panelSeries,
-      { en: "Gold on black", ms: "Emas berlatarkan hitam" },
+      { en: "Gold on black", ms: "Emas atas hitam" },
       { en: "Metallic-look print", ms: "Cetakan kesan metalik" },
     ],
     image: {
       src: "/images/gallery/tree-of-life.webp",
       alt: {
         en: "Golden tree of life with a face in the canopy and a cow and calf below, on black",
-        ms: "Pohon kehidupan emas dengan wajah pada rimbunan daun serta lembu dan anaknya di bawah, berlatarkan hitam",
+        ms: "Pokok kehidupan emas dengan wajah di daunnya serta lembu dan anaknya di bawah, latar hitam",
       },
     },
     wallImage: {
       src: "/images/gallery/tree-of-life-wall.webp",
       alt: {
         en: "The tree of life panel on a white wall beside a doorway",
-        ms: "Panel pohon kehidupan pada dinding putih di sebelah pintu",
+        ms: "Panel pokok kehidupan di dinding putih sebelah pintu",
       },
     },
     aspect: 0.64,
@@ -526,25 +526,25 @@ export const galleryProjects: readonly GalleryProject[] = [
     id: "baby-murugan",
     title: { en: "Baby Murugan", ms: "Bayi Murugan" },
     category: "devotional",
-    space: { en: "Home", ms: "Kediaman" },
+    space: { en: "Home", ms: "Rumah" },
     location: "Klang, Selangor",
     description: {
       en: "A joyful Baby Murugan with his peacock in deep blue and emerald green, and a smaller Murugan holding his golden Vel among the tail feathers.",
-      ms: "Bayi Murugan yang ceria bersama meraknya dalam warna biru pekat dan hijau zamrud, serta figura Murugan yang lebih kecil memegang Vel emas di antara bulu ekor merak.",
+      ms: "Bayi Murugan yang ceria dengan meraknya dalam warna biru pekat dan hijau zamrud, serta Murugan kecil memegang Vel emas di antara bulu ekor.",
     },
     details: [{ en: "Layered composition", ms: "Susunan berlapis" }, directUv],
     image: {
       src: "/images/gallery/baby-murugan.webp",
       alt: {
         en: "Baby Murugan smiling beside a blue peacock, printed on a white wall",
-        ms: "Bayi Murugan tersenyum di sebelah merak biru, dicetak pada dinding putih",
+        ms: "Bayi Murugan tersenyum di sebelah merak biru, dicetak di dinding putih",
       },
     },
     wallImage: {
       src: "/images/gallery/baby-murugan-wall.webp",
       alt: {
         en: "The Baby Murugan print on a white wall above a power socket",
-        ms: "Cetakan Bayi Murugan pada dinding putih di atas soket elektrik",
+        ms: "Cetakan Bayi Murugan di dinding putih atas soket elektrik",
       },
     },
     aspect: 0.75,
@@ -558,25 +558,25 @@ export const galleryProjects: readonly GalleryProject[] = [
     space: { en: "Hallway", ms: "Laluan rumah" },
     description: {
       en: "Lord Shiva against a blazing cosmic sky, inside an ornate frame that is printed too. No nails, no bulky frame.",
-      ms: "Dewa Shiva berlatarkan langit kosmik yang menyala, dalam bingkai berhias yang turut dicetak. Tanpa paku, tanpa bingkai yang berat.",
+      ms: "Dewa Shiva dengan latar langit kosmik yang menyala, dalam bingkai berhias yang turut dicetak. Tak perlu paku, tak perlu bingkai besar.",
     },
     details: [
-      { en: "Printed frame", ms: "Bingkai bercetak" },
-      { en: "Vivid colour", ms: "Warna yang hidup" },
+      { en: "Printed frame", ms: "Bingkai pun dicetak" },
+      { en: "Vivid colour", ms: "Warna terang" },
       directUv,
     ],
     image: {
       src: "/images/gallery/shiva.webp",
       alt: {
         en: "Lord Shiva against a fiery blue and orange sky inside a printed ornate frame",
-        ms: "Dewa Shiva berlatarkan langit biru dan jingga yang menyala, dalam bingkai berhias bercetak",
+        ms: "Dewa Shiva dengan latar langit biru dan oren yang menyala dalam bingkai berhias yang dicetak",
       },
     },
     wallImage: {
       src: "/images/gallery/shiva-wall.webp",
       alt: {
         en: "The Shiva print on a hallway wall next to two other devotional prints",
-        ms: "Cetakan Shiva pada dinding laluan, bersebelahan dua cetakan keagamaan lain",
+        ms: "Cetakan Shiva di dinding laluan, sebelah dua lagi cetakan keagamaan",
       },
     },
     aspect: 0.778,
@@ -585,26 +585,26 @@ export const galleryProjects: readonly GalleryProject[] = [
   },
   {
     id: "adiyogi",
-    title: { en: "Adiyogi at Dusk", ms: "Adiyogi di Kala Senja" },
+    title: { en: "Adiyogi at Dusk", ms: "Adiyogi Waktu Senja" },
     category: "devotional",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "The Adiyogi figure under a glowing halo and a starry dusk sky, above a lit temple on a mountainside.",
-      ms: "Figura Adiyogi di bawah lingkaran cahaya yang bersinar dan langit senja berbintang, menaungi kuil yang bercahaya di lereng gunung.",
+      ms: "Adiyogi di bawah halo yang bercahaya dan langit senja berbintang, di atas kuil yang terang di lereng gunung.",
     },
     details: [{ en: "Night-sky colours", ms: "Warna langit malam" }, directUv],
     image: {
       src: "/images/gallery/adiyogi.webp",
       alt: {
         en: "Adiyogi figure with a glowing halo over a lit mountain temple at dusk",
-        ms: "Figura Adiyogi dengan lingkaran cahaya di atas kuil gunung yang bercahaya pada waktu senja",
+        ms: "Adiyogi dengan halo bercahaya di atas kuil gunung waktu senja",
       },
     },
     wallImage: {
       src: "/images/gallery/adiyogi-wall.webp",
       alt: {
         en: "The Adiyogi print on a wall beside wooden slats and a kitchen cabinet",
-        ms: "Cetakan Adiyogi pada dinding bersebelahan panel kayu dan kabinet dapur",
+        ms: "Cetakan Adiyogi di dinding sebelah panel kayu dan kabinet dapur",
       },
     },
     aspect: 0.75,
@@ -618,11 +618,11 @@ export const galleryProjects: readonly GalleryProject[] = [
     space: { en: "Living area", ms: "Ruang tamu" },
     description: {
       en: "Radha and Krishna under a moonlit arch, surrounded by flowers, with a carved wooden frame printed around them.",
-      ms: "Radha dan Krishna di bawah gerbang yang disinari cahaya bulan, dikelilingi bunga-bungaan dan dibingkai ukiran kayu yang turut dicetak.",
+      ms: "Radha dan Krishna di bawah gerbang bercahaya bulan, dikelilingi bunga, dengan bingkai kayu ukir yang turut dicetak.",
     },
     details: [
-      { en: "Printed carved frame", ms: "Bingkai ukiran bercetak" },
-      { en: "Fine detail", ms: "Butiran halus" },
+      { en: "Printed carved frame", ms: "Bingkai ukir yang dicetak" },
+      { en: "Fine detail", ms: "Detail halus" },
       directUv,
     ],
     image: {
@@ -645,29 +645,26 @@ export const galleryProjects: readonly GalleryProject[] = [
   },
   {
     id: "tree-of-life-cow",
-    title: { en: "Sacred Tree & Cow", ms: "Pohon Suci & Lembu" },
+    title: { en: "Sacred Tree & Cow", ms: "Pokok Suci & Lembu" },
     category: "devotional",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "A sculpted-look tree with a decorated cow and calf beneath it, standing among pink lotuses with a peacock at its side.",
-      ms: "Pohon berkemasan seakan ukiran dengan seekor lembu berhias dan anaknya di bawahnya, berdiri di antara teratai merah jambu dan seekor merak di sisi.",
+      ms: "Pokok yang nampak macam ukiran, dengan seekor lembu berhias dan anaknya di bawah, di antara teratai merah jambu dan seekor merak di sisi.",
     },
-    details: [
-      { en: "Carved-relief look", ms: "Kemasan ukiran timbul" },
-      directUv,
-    ],
+    details: [{ en: "Carved-relief look", ms: "Rupa ukiran timbul" }, directUv],
     image: {
       src: "/images/gallery/tree-of-life-cow.webp",
       alt: {
         en: "Tree with a decorated cow and calf among pink lotuses, printed on a white wall",
-        ms: "Pohon dengan lembu berhias dan anaknya di antara teratai merah jambu, dicetak pada dinding putih",
+        ms: "Pokok dengan lembu berhias dan anaknya di antara teratai merah jambu, dicetak di dinding putih",
       },
     },
     wallImage: {
       src: "/images/gallery/tree-of-life-cow-wall.webp",
       alt: {
         en: "The sacred tree print on a white wall beside a doorway",
-        ms: "Cetakan pohon suci pada dinding putih di sebelah pintu",
+        ms: "Cetakan pokok suci di dinding putih sebelah pintu",
       },
     },
     aspect: 0.75,
@@ -676,26 +673,26 @@ export const galleryProjects: readonly GalleryProject[] = [
   },
   {
     id: "green-buddha",
-    title: { en: "Jade Buddha & Koi", ms: "Buddha Jed & Koi" },
+    title: { en: "Jade Buddha & Koi", ms: "Buddha Jed & Ikan Koi" },
     category: "devotional",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "A jade-green Buddha in meditation on a lotus, with a golden halo, koi fish and splashing water around him.",
-      ms: "Buddha berwarna hijau jed sedang bermeditasi di atas teratai, dengan lingkaran cahaya keemasan, ikan koi dan percikan air di sekelilingnya.",
+      ms: "Buddha warna hijau jed sedang bermeditasi di atas teratai, dengan halo emas, ikan koi dan percikan air di sekelilingnya.",
     },
     details: [{ en: "Splash effect", ms: "Kesan percikan air" }, directUv],
     image: {
       src: "/images/gallery/green-buddha.webp",
       alt: {
         en: "Jade-green Buddha meditating on a lotus with koi fish and a golden halo",
-        ms: "Buddha hijau jed bermeditasi di atas teratai dengan ikan koi dan lingkaran cahaya keemasan",
+        ms: "Buddha hijau jed bermeditasi di atas teratai dengan ikan koi dan halo emas",
       },
     },
     wallImage: {
       src: "/images/gallery/green-buddha-wall.webp",
       alt: {
         en: "The jade Buddha print on a white wall",
-        ms: "Cetakan Buddha jed pada dinding putih",
+        ms: "Cetakan Buddha jed di dinding putih",
       },
     },
     aspect: 0.75,
@@ -706,24 +703,24 @@ export const galleryProjects: readonly GalleryProject[] = [
     id: "trishul",
     title: { en: "Trishul & Hand", ms: "Trishul & Tangan" },
     category: "devotional",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "A blue hand raising a trishul against flowing red cloth, inside a printed wooden frame above a prayer candle.",
-      ms: "Tangan biru mengangkat trishul berlatarkan kain merah yang beralun, dalam bingkai kayu bercetak di atas lilin sembahyang.",
+      ms: "Tangan biru mengangkat trishul dengan latar kain merah yang beralun, dalam bingkai kayu yang dicetak, di atas lilin sembahyang.",
     },
-    details: [{ en: "Printed frame", ms: "Bingkai bercetak" }, directUv],
+    details: [{ en: "Printed frame", ms: "Bingkai pun dicetak" }, directUv],
     image: {
       src: "/images/gallery/trishul.webp",
       alt: {
         en: "Blue hand holding a trishul against red cloth inside a printed wooden frame",
-        ms: "Tangan biru memegang trishul berlatarkan kain merah dalam bingkai kayu bercetak",
+        ms: "Tangan biru memegang trishul dengan latar kain merah dalam bingkai kayu yang dicetak",
       },
     },
     wallImage: {
       src: "/images/gallery/trishul-wall.webp",
       alt: {
         en: "The trishul print on a white wall above a lit candle",
-        ms: "Cetakan trishul pada dinding putih di atas lilin yang menyala",
+        ms: "Cetakan trishul di dinding putih atas lilin yang menyala",
       },
     },
     aspect: 0.75,
@@ -737,10 +734,10 @@ export const galleryProjects: readonly GalleryProject[] = [
     space: { en: "Barbershop", ms: "Kedai gunting rambut" },
     description: {
       en: "A sharp-suited barber with a striped pole and grooming products, printed life-size across a shop wall.",
-      ms: "Tukang gunting bersut kemas bersama tiang berjalur dan produk dandanan rambut, dicetak dalam saiz sebenar pada dinding kedai.",
+      ms: "Tukang gunting bersut segak dengan tiang barber dan produk rambut, dicetak saiz sebenar di dinding kedai.",
     },
     details: [
-      { en: "Brand wall", ms: "Dinding identiti jenama" },
+      { en: "Brand wall", ms: "Dinding jenama" },
       { en: "Life-size figure", ms: "Figura saiz sebenar" },
       directUv,
     ],
@@ -748,14 +745,14 @@ export const galleryProjects: readonly GalleryProject[] = [
       src: "/images/gallery/boss-barber.webp",
       alt: {
         en: "Life-size barber in a cream suit beside a gold and white barber pole",
-        ms: "Tukang gunting saiz sebenar dalam sut krim di sebelah tiang gunting rambut emas dan putih",
+        ms: "Tukang gunting saiz sebenar dalam sut krim di sebelah tiang barber emas dan putih",
       },
     },
     wallImage: {
       src: "/images/gallery/boss-barber-wall.webp",
       alt: {
         en: "The Boss Barber Empire shop wall with the crest, tools and barber figure",
-        ms: "Dinding kedai Boss Barber Empire dengan jata, peralatan dan figura tukang gunting",
+        ms: "Dinding kedai Boss Barber Empire dengan logo, alatan dan figura tukang gunting",
       },
     },
     aspect: 0.589,
@@ -766,24 +763,24 @@ export const galleryProjects: readonly GalleryProject[] = [
     id: "stitch-moon",
     title: { en: "Stitch on the Moon", ms: "Stitch di Bulan" },
     category: "home-nature",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "Stitch sitting on a crescent moon with a fishing rod and a glowing star, over a calm night sea.",
-      ms: "Stitch duduk di atas bulan sabit sambil memegang joran, dikelilingi bintang bergemerlapan di atas laut malam yang tenang.",
+      ms: "Stitch duduk di atas bulan sabit dengan joran dan bintang bercahaya, di atas laut malam yang tenang.",
     },
     details: [{ en: "Night-sky colours", ms: "Warna langit malam" }, directUv],
     image: {
       src: "/images/gallery/stitch-moon.webp",
       alt: {
         en: "Stitch fishing from a crescent moon with a glowing star, in deep blues",
-        ms: "Stitch memancing dari bulan sabit dikelilingi bintang bergemerlapan, dalam warna biru pekat",
+        ms: "Stitch memancing dari bulan sabit dengan bintang bercahaya, dalam warna biru gelap",
       },
     },
     wallImage: {
       src: "/images/gallery/stitch-moon-wall.webp",
       alt: {
         en: "The Stitch moon mural printed on a white wall",
-        ms: "Mural Stitch di bulan dicetak pada dinding putih",
+        ms: "Mural Stitch di bulan dicetak di dinding putih",
       },
     },
     aspect: 0.75,
@@ -792,12 +789,12 @@ export const galleryProjects: readonly GalleryProject[] = [
   },
   {
     id: "mountain-lake",
-    title: { en: "Mountain Lake", ms: "Tasik Pergunungan" },
+    title: { en: "Mountain Lake", ms: "Tasik di Pergunungan" },
     category: "home-nature",
     space: { en: "Living room", ms: "Ruang tamu" },
     description: {
       en: "Snow peaks mirrored in a still lake, one of a set of three printed above the sofa in soft morning light.",
-      ms: "Puncak gunung bersalji terpantul pada tasik yang tenang, sebahagian daripada set tiga cetakan di atas sofa dalam suasana pagi yang lembut.",
+      ms: "Gunung bersalji terpantul di tasik yang tenang, salah satu daripada set tiga cetakan di atas sofa, dalam cahaya pagi yang lembut.",
     },
     details: [
       { en: "Set of three", ms: "Set tiga keping" },
@@ -808,14 +805,14 @@ export const galleryProjects: readonly GalleryProject[] = [
       src: "/images/gallery/mountain-lake.webp",
       alt: {
         en: "Snow-capped mountain reflected in a still lake inside a dark border",
-        ms: "Gunung bersalji terpantul pada tasik yang tenang dalam bingkai gelap",
+        ms: "Gunung bersalji terpantul di tasik yang tenang dalam bingkai gelap",
       },
     },
     wallImage: {
       src: "/images/gallery/mountain-lake-wall.webp",
       alt: {
         en: "Three mountain lake prints on a grey living room wall above a sofa",
-        ms: "Tiga cetakan pemandangan tasik dan gunung pada dinding kelabu ruang tamu, di atas sofa",
+        ms: "Tiga cetakan tasik dan gunung di dinding kelabu ruang tamu, atas sofa",
       },
     },
     aspect: 0.684,
@@ -826,28 +823,28 @@ export const galleryProjects: readonly GalleryProject[] = [
     id: "village-sunset",
     title: { en: "Village Sunset", ms: "Senja di Kampung" },
     category: "home-nature",
-    space: { en: "Feature wall", ms: "Dinding tema" },
+    space: { en: "Feature wall", ms: "Feature wall" },
     description: {
       en: "A tiled-roof village house among coconut palms and banana leaves, with a garden path in warm evening light.",
-      ms: "Rumah kampung beratap genting di celah pohon kelapa dan pokok pisang, dengan denai taman dalam suasana petang yang hangat.",
+      ms: "Rumah kampung beratap genting di celah pokok kelapa dan pokok pisang, dengan laluan taman dalam cahaya petang yang hangat.",
     },
     details: [
       { en: "Scenic mural", ms: "Mural pemandangan" },
-      { en: "Full-colour print", ms: "Cetakan warna penuh" },
+      { en: "Full-colour print", ms: "Cetakan penuh warna" },
       directUv,
     ],
     image: {
       src: "/images/gallery/village-sunset.webp",
       alt: {
         en: "Village house with a tiled roof among coconut palms at sunset",
-        ms: "Rumah kampung beratap genting di celah pohon kelapa pada waktu senja",
+        ms: "Rumah kampung beratap genting di celah pokok kelapa waktu senja",
       },
     },
     wallImage: {
       src: "/images/gallery/village-sunset-wall.webp",
       alt: {
         en: "The village mural printed freely across a white wall",
-        ms: "Mural kampung yang dicetak bebas tanpa bingkai pada dinding putih",
+        ms: "Mural kampung dicetak bebas di dinding putih",
       },
     },
     aspect: 0.75,

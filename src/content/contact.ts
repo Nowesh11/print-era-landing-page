@@ -3,51 +3,51 @@ import type { MeasurementUnit } from "@/lib/site";
 
 /** Section 8: Book a consultation. Copy + fields from the draft site. */
 export const contactSection = {
-  eyebrow: { en: "Let's make it yours", ms: "Realisasikan impian anda" },
+  eyebrow: { en: "Let's make it yours", ms: "Jom buat dinding impian anda" },
   title: [
-    { en: "Big idea?", ms: "Ada idea besar?" },
-    { en: "Start with your wall.", ms: "Mulakan dengan dinding anda." },
+    { en: "Big idea?", ms: "Ada idea?" },
+    { en: "Start with your wall.", ms: "Mula dengan dinding anda." },
   ],
   intro: {
     en: "Tell us a little about your space. We'll help you explore the possibilities and prepare a personalised quotation.",
-    ms: "Ceritakan sedikit tentang ruang anda. Kami sedia membantu anda meneroka pelbagai idea dan menyediakan sebut harga khusus untuk anda.",
+    ms: "Ceritakan sedikit tentang ruang anda. Kami boleh bantu cari idea yang sesuai dan sediakan sebut harga untuk anda.",
   },
   locationLine: {
     en: "Penang, Malaysia · Service across Malaysia & Singapore",
-    ms: "Pulau Pinang, Malaysia · Perkhidmatan ke seluruh Malaysia & Singapura",
+    ms: "Pulau Pinang, Malaysia · Servis ke seluruh Malaysia & Singapura",
   },
   whatsappGreeting: {
     en: "Hi Print Era! I would like to enquire about printing.",
-    ms: "Hai Print Era! Saya ingin mendapatkan maklumat tentang perkhidmatan cetakan anda.",
+    ms: "Hai Print Era! Saya nak tanya tentang cetakan dinding.",
   },
   slideshowLabel: {
     en: "Finished Print Era walls",
-    ms: "Hasil siap dinding Print Era",
+    ms: "Dinding yang dah siap oleh Print Era",
   },
-  formTitle: { en: "Book a consultation", ms: "Tempah sesi rundingan" },
+  formTitle: { en: "Book a consultation", ms: "Tempah konsultasi" },
   formIntro: {
     en: "A few details now save a lot of back-and-forth later.",
-    ms: "Isi sedikit maklumat sekarang, jimat banyak masa kemudian.",
+    ms: "Isi sikit maklumat sekarang, lagi cepat urusan nanti.",
   },
-  submitLabel: { en: "Continue on WhatsApp", ms: "Teruskan melalui WhatsApp" },
+  submitLabel: { en: "Continue on WhatsApp", ms: "Teruskan di WhatsApp" },
   helper: {
     en: "Opens WhatsApp with your enquiry ready to review and send. Please attach a photo of your wall in the chat.",
-    ms: "WhatsApp akan dibuka dengan pertanyaan anda yang sedia untuk disemak dan dihantar. Sila lampirkan foto dinding anda dalam perbualan tersebut.",
+    ms: "WhatsApp akan dibuka dengan mesej anda yang dah siap, tinggal semak dan hantar. Jangan lupa hantar sekali gambar dinding anda.",
   },
   sent: {
     title: {
       en: "Your enquiry is ready",
-      ms: "Pertanyaan anda telah disediakan",
+      ms: "Mesej anda dah siap",
     },
     body: {
       en: "WhatsApp has opened with your details. Press send, then attach a photo of your wall in the chat.",
-      ms: "WhatsApp telah dibuka bersama butiran anda. Tekan hantar, kemudian lampirkan foto dinding anda dalam perbualan tersebut.",
+      ms: "WhatsApp dah dibuka dengan maklumat anda. Tekan hantar, lepas tu kongsikan gambar dinding anda dalam chat.",
     },
     retry: {
       en: "Didn’t open? Open WhatsApp",
-      ms: "WhatsApp tidak terbuka? Klik di sini",
+      ms: "Tak terbuka? Buka WhatsApp",
     },
-    edit: { en: "Edit my details", ms: "Kemas kini butiran saya" },
+    edit: { en: "Edit my details", ms: "Ubah maklumat saya" },
   },
 } as const;
 
@@ -57,33 +57,33 @@ export const contactImages = [
     src: "/images/contact/peacock-wall.webp",
     alt: {
       en: "Wall print of a smiling child beside a peacock",
-      ms: "Cetakan dinding bergambar kanak-kanak tersenyum di sebelah burung merak",
+      ms: "Cetakan dinding kanak-kanak tersenyum di sebelah burung merak",
     },
     caption: {
       en: "Devotional wall · Home",
-      ms: "Dinding keagamaan · Kediaman",
+      ms: "Dinding keagamaan · Rumah",
     },
   },
   {
     src: "/images/contact/pets-mural.webp",
     alt: {
       en: "Mural of a family's dogs and other pets, each with their name",
-      ms: "Mural anjing dan haiwan kesayangan sebuah keluarga, lengkap dengan nama masing-masing",
+      ms: "Mural anjing dan haiwan peliharaan sebuah keluarga, setiap satu dengan namanya",
     },
     caption: {
       en: "Family pets mural · Home",
-      ms: "Mural haiwan kesayangan · Kediaman",
+      ms: "Mural haiwan peliharaan · Rumah",
     },
   },
   {
     src: "/images/contact/detail.webp",
     alt: {
       en: "Close-up of printed detail: golden feet on a pedestal surrounded by flowers",
-      ms: "Gambar dekat butiran cetakan: kaki keemasan di atas alas, dikelilingi bunga-bungaan",
+      ms: "Gambar dekat cetakan: kaki keemasan di atas tapak, dikelilingi bunga",
     },
     caption: {
       en: "Printed up close · Fine detail",
-      ms: "Cetakan dari dekat · Butiran halus",
+      ms: "Dari dekat · Detail halus",
     },
   },
 ] as const;
@@ -93,7 +93,7 @@ export const enquiryFields = {
     label: { en: "Your name", ms: "Nama anda" },
     placeholder: {
       en: "What should we call you?",
-      ms: "Bagaimana kami boleh memanggil anda?",
+      ms: "Nak kami panggil apa?",
     },
     maxLength: 100,
   },
@@ -111,12 +111,12 @@ export const enquiryFields = {
     placeholder: { en: "e.g. 5", ms: "cth. 5" },
   },
   unit: { label: { en: "Measurement unit", ms: "Unit ukuran" } },
-  space: { label: { en: "What's your space?", ms: "Jenis ruang anda?" } },
+  space: { label: { en: "What's your space?", ms: "Untuk ruang apa?" } },
   idea: {
-    label: { en: "Your design idea", ms: "Idea rekaan anda" },
+    label: { en: "Your design idea", ms: "Idea design anda" },
     placeholder: {
       en: "Tell us what you would love on your wall…",
-      ms: "Kongsikan rekaan yang anda impikan untuk dinding anda…",
+      ms: "Ceritakan apa yang anda nak di dinding…",
     },
     maxLength: 1500,
   },
@@ -135,11 +135,11 @@ export const measurementUnits: readonly {
 export const spaceTypes: readonly { value: string; label: Localized }[] = [
   {
     value: "Home / feature wall",
-    label: { en: "Home / feature wall", ms: "Kediaman / dinding tema" },
+    label: { en: "Home / feature wall", ms: "Rumah / feature wall" },
   },
   {
     value: "Prayer space",
-    label: { en: "Prayer space", ms: "Ruang ibadah" },
+    label: { en: "Prayer space", ms: "Ruang sembahyang" },
   },
   {
     value: "Business / commercial",

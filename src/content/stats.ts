@@ -4,7 +4,7 @@ import type { ContentStatus } from "./types";
 export const trust = {
   title: {
     en: "Malaysia's trusted direct-to-wall UV printing specialists",
-    ms: "Pakar cetakan UV terus ke dinding pilihan ramai di Malaysia",
+    ms: "Pakar cetakan UV terus ke dinding yang dipercayai di Malaysia",
   },
   stats: [
     {
@@ -13,7 +13,7 @@ export const trust = {
       value: { en: "7 m", ms: "7 m" },
       label: {
         en: "Print height, at any width",
-        ms: "Ketinggian cetakan, lebar tanpa had",
+        ms: "Tinggi cetakan, lebar ikut suka",
       },
       status: "confirmed" satisfies ContentStatus,
     },
@@ -22,7 +22,7 @@ export const trust = {
       value: { en: "5.0", ms: "5.0" },
       label: {
         en: "5 star average client rating",
-        ms: "Purata penilaian 5 bintang daripada pelanggan",
+        ms: "Purata rating 5 bintang daripada pelanggan",
       },
       star: true,
       status: "confirmed" satisfies ContentStatus,
@@ -32,7 +32,7 @@ export const trust = {
       value: { en: "2,400 DPI", ms: "2,400 DPI" },
       label: {
         en: "Print resolution, for fine detail",
-        ms: "Resolusi cetakan untuk butiran yang halus",
+        ms: "Resolusi cetakan, untuk detail halus",
       },
       status: "confirmed" satisfies ContentStatus,
     },

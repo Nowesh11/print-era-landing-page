@@ -27,16 +27,16 @@ export const reviewsSection = {
   /** "5 star average client rating" (website2.pdf page 7) */
   ratingLabel: {
     en: "5 star average client rating",
-    ms: "Purata penilaian 5 bintang daripada pelanggan",
+    ms: "Purata rating 5 bintang daripada pelanggan",
   },
-  more: { en: "More on", ms: "Lebih banyak di" },
+  more: { en: "More on", ms: "Lagi di" },
   google: {
     en: "Google reviews",
-    ms: "ulasan Google",
+    ms: "Google reviews",
   },
   seeAll: {
     en: "See all reviews on Google",
-    ms: "Baca semua ulasan di Google",
+    ms: "Tengok semua ulasan di Google",
   },
   /** Reviews are quoted as written, in English. */
   quoteNote: {
@@ -82,7 +82,7 @@ export const testimonials: readonly Testimonial[] = [
       "Very happy with the wall printing by Print Era Malaysia. The design looks premium, sharp, and professional. It has completely upgraded our car wash & detailing space and made the wall look more attractive for customers. Good service, clean finishing, and high-quality print. Highly recommended.",
     name: "Mr. Jay",
     role: customer,
-    context: { en: "Car wash & detailing", ms: "Cucian & detailing kereta" },
+    context: { en: "Car wash & detailing", ms: "Car wash & detailing" },
     rating: 5,
     avatar: "/images/reviews/jay.webp",
     status: "confirmed",
@@ -102,7 +102,7 @@ export const testimonials: readonly Testimonial[] = [
       "Absolutely love the beautiful wall artwork by Print Era! The whole process was smooth and professional, from the initial design to the final printing. The artwork turned out even more beautiful than we imagined, and it has given our new home such a special and peaceful feel. The quality, attention to detail and workmanship are truly amazing. Thank you, Print Era, for bringing our vision to life and creating such a meaningful piece for our home. Highly recommended!",
     name: "Ms. Tamilsugi",
     role: customer,
-    context: { en: "New home", ms: "Rumah baharu" },
+    context: { en: "New home", ms: "Rumah baru" },
     rating: 5,
     status: "confirmed",
   },

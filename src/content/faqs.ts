@@ -4,32 +4,32 @@ import type { Localized } from "@/i18n/locales";
 export const faqSection = {
   eyebrow: {
     en: "A few things to know",
-    ms: "Perkara yang perlu anda tahu",
+    ms: "Soalan yang selalu ditanya",
   },
   title: [
-    { en: "Good questions.", ms: "Soalan anda." },
-    { en: "Clear answers.", ms: "Jawapan kami." },
+    { en: "Good questions.", ms: "Ada soalan?" },
+    { en: "Clear answers.", ms: "Ini jawapannya." },
   ],
   intro: {
     en: "Tap a question and we’ll answer it here. Anything else, ask us directly on WhatsApp.",
-    ms: "Pilih satu soalan dan jawapannya akan dipaparkan di sini. Ada soalan lain? Hubungi kami terus melalui WhatsApp.",
+    ms: "Tekan pada soalan dan jawapannya keluar di sini. Ada soalan lain? Terus tanya kami di WhatsApp.",
   },
-  ask: { en: "Ask on WhatsApp", ms: "Tanya melalui WhatsApp" },
+  ask: { en: "Ask on WhatsApp", ms: "Tanya di WhatsApp" },
   askMessage: {
     en: "Hi Print Era! I have a question about wall printing.",
-    ms: "Hai Print Era! Saya ingin bertanya sedikit tentang cetakan dinding.",
+    ms: "Hai Print Era! Saya ada soalan tentang cetakan dinding.",
   },
   chatSubtitle: {
     en: "Answers to the questions we hear most",
-    ms: "Jawapan kepada soalan lazim",
+    ms: "Jawapan untuk soalan yang paling kerap kami terima",
   },
   notFound: {
     en: "Didn’t find your question?",
-    ms: "Tidak jumpa soalan anda?",
+    ms: "Tak jumpa soalan anda?",
   },
   message: {
     en: "Message us on WhatsApp",
-    ms: "Hubungi kami melalui WhatsApp",
+    ms: "WhatsApp kami",
   },
 } as const;
 
@@ -37,81 +37,81 @@ export const faqs: readonly { q: Localized; a: Localized }[] = [
   {
     q: {
       en: "Is this wallpaper or a sticker?",
-      ms: "Adakah ini kertas dinding atau pelekat?",
+      ms: "Ini wallpaper atau sticker ke?",
     },
     a: {
       en: "No. The artwork is printed directly onto the wall using a UV wall printer. There is no wallpaper sheet or sticker layer.",
-      ms: "Bukan. Karya seni dicetak terus pada dinding menggunakan mesin cetak dinding UV, tanpa sebarang kertas dinding atau pelekat.",
+      ms: "Bukan. Gambar dicetak terus pada dinding guna mesin cetak dinding UV. Tak ada wallpaper atau sticker langsung.",
     },
   },
   {
     q: {
       en: "Can I customise my own design?",
-      ms: "Bolehkah saya menggunakan rekaan sendiri?",
+      ms: "Boleh guna design sendiri?",
     },
     a: {
       en: "Yes. Share your idea, reference image or artwork with us. We customise the design for your wall and review a mockup with you before printing.",
-      ms: "Sudah tentu. Kongsikan idea, gambar rujukan atau karya seni anda kepada kami. Kami akan menyesuaikan rekaan mengikut dinding anda dan menyemak mockup bersama anda sebelum proses cetakan bermula.",
+      ms: "Boleh. Kongsikan idea, gambar rujukan atau artwork anda. Kami akan sesuaikan design dengan dinding anda dan tunjuk mockup dulu sebelum cetak.",
     },
   },
   {
     q: {
       en: "How do I get a price?",
-      ms: "Bagaimanakah cara untuk mendapatkan sebut harga?",
+      ms: "Macam mana nak dapatkan harga?",
     },
     a: {
       en: "Send your wall width and height, a photo of the wall, your location and your preferred design. We'll assess your requirements and provide a personalised quotation.",
-      ms: "Kongsikan ukuran lebar dan tinggi dinding, foto dinding, lokasi serta rekaan pilihan anda. Kami akan meneliti keperluan anda dan menyediakan sebut harga khusus untuk anda.",
+      ms: "Hantar ukuran lebar dan tinggi dinding, gambar dinding, lokasi dan design yang anda suka. Kami akan semak dan beri sebut harga untuk anda.",
     },
   },
   {
     q: {
       en: "Do you visit the site before quoting?",
-      ms: "Adakah pihak anda membuat lawatan tapak sebelum memberikan sebut harga?",
+      ms: "Perlu datang tengok tapak dulu ke sebelum beri harga?",
     },
     a: {
       en: "Our initial consultation and site assessment are done online using your wall photos and measurements. We will advise you on wall preparation and the space needed for our equipment.",
-      ms: "Rundingan awal dan tinjauan tapak dibuat secara dalam talian berdasarkan foto dan ukuran dinding anda. Kami juga akan memberikan panduan tentang penyediaan dinding dan ruang yang diperlukan untuk peralatan kami.",
+      ms: "Tak perlu. Konsultasi awal dan semakan tapak dibuat secara online, guna gambar dan ukuran dinding anda. Kami akan beritahu cara sediakan dinding dan ruang yang diperlukan untuk mesin kami.",
     },
   },
   {
     q: {
       en: "Is the 3D effect physically raised?",
-      ms: "Adakah kesan 3D itu benar-benar timbul?",
+      ms: "Kesan 3D tu betul-betul timbul ke?",
     },
     a: {
       en: "The depth is a visual effect in the printed artwork. Designs can look sculpted, embossed or dimensional while remaining a direct print on the surface.",
-      ms: "Tidak. Kesan dimensi itu ialah ilusi visual dalam karya seni yang dicetak. Rekaan boleh kelihatan seperti diukir, timbul atau berdimensi, namun sebenarnya dicetak terus dan rata pada permukaan.",
+      ms: "Tak. Kesan 3D tu ilusi dalam gambar yang dicetak. Design boleh nampak macam diukir, timbul atau berdimensi, tapi sebenarnya dicetak rata terus pada dinding.",
     },
   },
   {
     q: {
       en: "What should I prepare before printing?",
-      ms: "Apakah persediaan yang perlu dibuat sebelum cetakan?",
+      ms: "Apa yang perlu saya sediakan sebelum cetak?",
     },
     a: {
       en: "Share clear photos of the wall, the surrounding area and any obstacles. Tell us the wall size and ceiling height. We'll advise on surface preparation and equipment clearance before your booking.",
-      ms: "Kongsikan foto yang jelas bagi dinding, kawasan sekitarnya dan sebarang halangan, serta maklumkan ukuran dinding dan ketinggian siling. Kami akan memberikan panduan tentang penyediaan permukaan dan ruang untuk peralatan sebelum tempahan disahkan.",
+      ms: "Hantar gambar dinding yang jelas, kawasan sekeliling dan apa-apa halangan. Beritahu juga saiz dinding dan tinggi siling. Kami akan nasihatkan cara sediakan permukaan dan ruang untuk mesin sebelum tempahan.",
     },
   },
   {
     q: {
       en: "Can you use my own image or logo?",
-      ms: "Bolehkah saya menggunakan gambar atau logo sendiri?",
+      ms: "Boleh guna gambar atau logo saya sendiri?",
     },
     a: {
       en: "Yes. Send the highest-quality original file you have. We'll review its detail and proportions against your preferred print size, then advise on any design adjustments.",
-      ms: "Boleh. Hantarkan fail asal dengan kualiti tertinggi yang ada. Kami akan menyemak resolusi dan nisbahnya berdasarkan saiz cetakan yang dikehendaki, kemudian mencadangkan sebarang pelarasan rekaan jika perlu.",
+      ms: "Boleh. Hantar fail asal yang paling berkualiti yang anda ada. Kami akan semak detail dan saiznya ikut ukuran cetakan yang anda nak, dan beritahu kalau ada apa-apa yang perlu diubah.",
     },
   },
   {
     q: {
       en: "Where do you provide services?",
-      ms: "Di manakah kawasan perkhidmatan anda?",
+      ms: "Kawasan mana yang anda cover?",
     },
     a: {
       en: "We are based in Penang and provide services across Malaysia and Singapore. Share your location so we can advise on availability and arrangements.",
-      ms: "Kami berpangkalan di Pulau Pinang dan menawarkan perkhidmatan ke seluruh Malaysia dan Singapura. Maklumkan lokasi anda supaya kami dapat menyemak tarikh yang sesuai dan mengatur perjalanan.",
+      ms: "Kami di Pulau Pinang dan buat servis di seluruh Malaysia dan Singapura. Beritahu lokasi anda, nanti kami semak tarikh yang sesuai dan aturkan.",
     },
   },
 ];

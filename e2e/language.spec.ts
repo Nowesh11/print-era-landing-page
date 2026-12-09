@@ -12,7 +12,7 @@ test.describe("Bahasa Melayu", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Wajah Baharu untuk Dinding Anda",
+        name: "Cara Baru Menikmati Dinding Anda",
       }),
     ).toBeVisible();
   });

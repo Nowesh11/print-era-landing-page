@@ -11,27 +11,27 @@ export const hero = {
     ms: "Pakar cetakan dinding UV · Malaysia & Singapura",
   } satisfies Localized,
   headline: {
-    lead: { en: "A New Way to Experience", ms: "Wajah Baharu untuk" },
+    lead: { en: "A New Way to Experience", ms: "Cara Baru Menikmati" },
     emphasis: { en: "Your Walls", ms: "Dinding Anda" },
   },
   ctas: {
     primary: {
-      label: { en: "Create my wall", ms: "Reka dinding saya" },
+      label: { en: "Create my wall", ms: "Buat dinding saya" },
       href: "#contact",
     },
     secondary: {
-      label: { en: "Explore designs", ms: "Lihat koleksi rekaan" },
+      label: { en: "Explore designs", ms: "Lihat design" },
       href: "#projects",
     },
   },
   tagline: {
     lead: {
       en: "Goodbye Boring Walls,",
-      ms: "Selamat Tinggal Dinding Hambar,",
+      ms: "Selamat Tinggal Dinding Kosong,",
     },
     emphasis: [
-      { en: "Hello Bold", ms: "Selamat Datang" },
-      { en: "Designs", ms: "Rekaan Berani" },
+      { en: "Hello Bold", ms: "Hello Design" },
+      { en: "Designs", ms: "Yang Berani" },
     ],
   },
   video: {
@@ -53,22 +53,22 @@ export const intro = {
   title: {
     lead: {
       en: "Your Vision, Printed",
-      ms: "Impian Anda, Dicetak",
+      ms: "Idea Anda, Dicetak",
     },
     emphasis: {
       en: "Directly on Your Wall",
-      ms: "Terus pada Dinding",
+      ms: "Terus di Dinding Anda",
     },
   },
   body: {
     before: { en: "Print Era is ", ms: "Print Era ialah " },
     highlight: {
       en: "Malaysia’s trusted wall printing specialist",
-      ms: "pakar cetakan dinding pilihan ramai di Malaysia",
+      ms: "pakar cetakan dinding yang dipercayai di Malaysia",
     },
     after: {
       en: ", creating custom feature walls for homes and businesses across Malaysia and Singapore. We print artwork directly onto your walls and offer decorative panels that add texture and depth. Our interior design background guides every choice, from the scale of a mural to the way a panel catches the light.",
-      ms: " yang menghasilkan dinding tema mengikut citarasa untuk kediaman dan premis perniagaan di seluruh Malaysia dan Singapura. Karya seni dicetak terus pada dinding, manakala panel hiasan kami memberikan tekstur dan dimensi tambahan pada ruang. Berbekalkan pengalaman dalam reka bentuk dalaman, setiap keputusan kami teliti, daripada saiz mural hinggalah cara panel memantulkan cahaya.",
+      ms: ". Kami buat feature wall ikut citarasa untuk rumah dan perniagaan di seluruh Malaysia dan Singapura. Kami cetak artwork terus pada dinding anda, dan ada juga panel hiasan yang beri tekstur dan dimensi. Dengan pengalaman dalam rekaan dalaman, kami fikirkan setiap perkara, daripada saiz mural sampailah cara panel memantulkan cahaya.",
     },
   },
 } as const;

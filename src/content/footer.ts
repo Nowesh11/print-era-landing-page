@@ -11,33 +11,33 @@ export const footer = {
   quickMessage: {
     label: {
       en: "Tell us about your wall, we reply on WhatsApp",
-      ms: "Ceritakan tentang dinding anda, kami akan balas melalui WhatsApp",
+      ms: "Ceritakan tentang dinding anda, kami balas di WhatsApp",
     },
     placeholder: {
       en: "e.g. 3 m feature wall in Penang",
-      ms: "cth. dinding tema 3 m di Pulau Pinang",
+      ms: "cth. feature wall 3 m di Pulau Pinang",
     },
     greeting: { en: "Hi Print Era!", ms: "Hai Print Era!" },
-    question: { en: "I have a question.", ms: "Saya ingin bertanya." },
+    question: { en: "I have a question.", ms: "Saya ada soalan." },
   },
   /** Line under the box: facts from src/lib/site.ts. */
   statusLine: {
     en: "Based in Penang · Printing across Malaysia & Singapore",
-    ms: "Berpangkalan di Pulau Pinang · Perkhidmatan ke seluruh Malaysia & Singapura",
+    ms: "Di Pulau Pinang · Cetak di seluruh Malaysia & Singapura",
   },
   columns: [
     {
-      title: { en: "explore", ms: "jelajah" },
+      title: { en: "explore", ms: "terokai" },
       links: [
-        { label: { en: "About", ms: "Mengenai" }, href: "#about" },
+        { label: { en: "About", ms: "Tentang kami" }, href: "#about" },
         { label: { en: "Projects", ms: "Projek" }, href: "#projects" },
         {
-          label: { en: "How it works", ms: "Cara ia berfungsi" },
+          label: { en: "How it works", ms: "Cara kami bekerja" },
           href: "#how-it-works",
         },
       ],
       cta: {
-        label: { en: "our work.", ms: "karya kami." },
+        label: { en: "our work.", ms: "hasil kerja." },
         href: "#projects",
       },
     },
@@ -47,15 +47,15 @@ export const footer = {
         { label: { en: "Reviews", ms: "Ulasan" }, href: "#reviews" },
         { label: { en: "FAQs", ms: "Soalan lazim" }, href: "#faq" },
         {
-          label: { en: "Get a quote", ms: "Minta sebut harga" },
+          label: { en: "Get a quote", ms: "Dapatkan sebut harga" },
           href: "#contact",
         },
       ],
       /** href filled with the WhatsApp link in the footer component */
-      cta: { label: { en: "talk.", ms: "sembang." }, href: "" },
+      cta: { label: { en: "talk.", ms: "jom borak." }, href: "" },
     },
   ],
-  chat: { en: "chat with us", ms: "sembang dengan kami" },
+  chat: { en: "chat with us", ms: "chat dengan kami" },
   sideLinks: [
     { icon: "doc", label: { en: "faqs", ms: "soalan lazim" }, href: "#faq" },
     {
@@ -67,6 +67,6 @@ export const footer = {
   copyright: { en: "© 2026 Print Era", ms: "© 2026 Print Era" },
   credit: {
     en: "printed straight onto the wall",
-    ms: "dicetak terus pada dinding",
+    ms: "dicetak terus di dinding",
   },
 } as const satisfies { [k: string]: unknown; chat: Localized };

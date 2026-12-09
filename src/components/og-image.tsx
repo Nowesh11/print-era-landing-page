@@ -18,7 +18,7 @@ const copy: Record<Locale, { line: string; rating: string }> = {
   },
   ms: {
     line: "Pakar cetakan dinding UV · Pulau Pinang, Malaysia & Singapura",
-    rating: "Penilaian 5.0 di Google",
+    rating: "Rating 5.0 di Google",
   },
 };
 
