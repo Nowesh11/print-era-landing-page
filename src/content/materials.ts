@@ -21,16 +21,16 @@ export const materialsSection = {
     },
   },
   note: {
-    en: "Swatches are illustrations made from stock photos, showing artwork printed across each surface. Not sure about your wall? Send us a photo and we’ll advise.",
-    ms: "Contoh ini ialah ilustrasi daripada foto stok yang menunjukkan karya seni dicetak pada setiap permukaan. Tidak pasti tentang dinding anda? Hantarkan gambar dan kami akan memberi nasihat.",
+    en: "Swatches are illustrations showing artwork printed on each surface. Not sure about your wall? Send us a photo and we’ll advise.",
+    ms: "Contoh ini ialah ilustrasi yang menunjukkan karya seni dicetak pada setiap permukaan. Tidak pasti tentang dinding anda? Hantarkan gambar dan kami akan memberi nasihat.",
   },
   galleryLabel: { en: "Choose a surface", ms: "Pilih permukaan" },
 } as const;
 
 /**
- * Swatches for the Materials gallery: a stock surface photo with a stock
- * artwork blended onto part of it (public/images/surfaces/CREDITS.md).
- * The client asked for stock images here, not their project photos.
+ * Swatches for the Materials gallery (public/images/surfaces/CREDITS.md).
+ * Most are illustrations the client supplied in Dec 2026; tile and metal
+ * are still stock composites.
  */
 export const materialSwatches: readonly {
   name: Localized;
