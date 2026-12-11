@@ -30,8 +30,10 @@ test.describe("hero + nav", () => {
       name: "Walls we have printed",
     });
     await carousel.scrollIntoViewIfNeeded();
-    const pause = carousel.getByRole("button", { name: "Pause autoplay" });
-    await pause.click();
+    // Phones start paused; elsewhere pause it first.
+    const width = page.viewportSize()?.width ?? 0;
+    if (width >= 640)
+      await carousel.getByRole("button", { name: "Pause autoplay" }).click();
     await expect(
       carousel.getByRole("button", { name: "Play autoplay" }),
     ).toBeVisible();
@@ -53,6 +55,8 @@ test.describe("hero + nav", () => {
   });
 
   test("carousel autoplays to the next project", async ({ page }) => {
+    const width = page.viewportSize()?.width ?? 0;
+    test.skip(width < 640, "phones swipe instead of autoplay");
     await page.goto("/");
     const carousel = page.getByRole("region", {
       name: "Walls we have printed",
@@ -62,6 +66,49 @@ test.describe("hero + nav", () => {
     await expect(
       carousel.getByRole("button", { name: "Show Nanas Thai 3D Illusion" }),
     ).toHaveAttribute("aria-current", "true", { timeout: 15_000 });
+  });
+
+  test("phones: no autoplay, swipe button and swipe gesture move on", async ({
+    page,
+  }) => {
+    const width = page.viewportSize()?.width ?? 0;
+    test.skip(width >= 640, "swipe button is phone only");
+    await page.goto("/");
+    const carousel = page.getByRole("region", {
+      name: "Walls we have printed",
+    });
+    await carousel.scrollIntoViewIfNeeded();
+    await page.mouse.move(1, 1);
+    await expect(
+      carousel.getByRole("button", { name: "Play autoplay" }),
+    ).toBeVisible();
+    const first = carousel.getByRole("button", {
+      name: "Show The Arches of Madinah",
+    });
+    const second = carousel.getByRole("button", {
+      name: "Show Nanas Thai 3D Illusion",
+    });
+
+    // Stays put past the desktop autoplay interval.
+    await page.waitForTimeout(11_000);
+    await expect(first).toHaveAttribute("aria-current", "true");
+
+    const swipe = carousel.getByRole("button", {
+      name: "Swipe to the next wall",
+    });
+    await expect(swipe).toBeVisible();
+    await swipe.click();
+    await expect(second).toHaveAttribute("aria-current", "true");
+
+    // A right-to-left drag on the picture goes forward, left-to-right back.
+    const box = await carousel.locator(".touch-pan-y").boundingBox();
+    if (!box) throw new Error("no stage");
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * 0.5, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.85, y, { steps: 5 });
+    await page.mouse.up();
+    await expect(first).toHaveAttribute("aria-current", "true");
   });
 
   test("enquiry link goes to WhatsApp with the project name", async ({

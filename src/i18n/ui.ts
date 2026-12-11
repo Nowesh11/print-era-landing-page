@@ -36,6 +36,8 @@ const en = {
     showLess: "Show less",
     previous: "Previous project",
     next: "Next project",
+    swipe: "Swipe",
+    swipeLabel: "Swipe to the next wall",
     show: "Show",
     projectOf: (i: number, n: number) => `Project ${i} of ${n}`,
     enquiry: (name: string) =>
@@ -159,6 +161,8 @@ const ms: UiStrings = {
     showLess: "Ringkaskan",
     previous: "Projek sebelumnya",
     next: "Projek seterusnya",
+    swipe: "Leret",
+    swipeLabel: "Leret ke dinding seterusnya",
     show: "Papar",
     projectOf: (i: number, n: number) => `Projek ${i} daripada ${n}`,
     enquiry: (name: string) =>

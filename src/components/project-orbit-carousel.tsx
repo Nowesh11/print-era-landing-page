@@ -12,13 +12,15 @@
  * Changes from the original: brand tokens instead of raw colours, real
  * project data (no ratings/likes), autoplay with a visible pause button
  * (WCAG 2.2.2) instead of scroll pinning, and it pauses on hover, on focus,
- * off screen, in a hidden tab and under prefers-reduced-motion.
+ * off screen, in a hidden tab and under prefers-reduced-motion. On phones it
+ * starts paused with a "Swipe" button, so people move through it themselves.
  */
 
 import { gsap } from "gsap";
 import {
   ChevronLeft,
   ChevronRight,
+  Hand,
   MapPin,
   MessageCircle,
   Pause,
@@ -117,6 +119,10 @@ function subscribeMedia(query: string) {
 const subscribeReduced = subscribeMedia("(prefers-reduced-motion: reduce)");
 const getReduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Below the `sm` breakpoint.
+const PHONE = "(max-width: 639.98px)";
+const subscribePhone = subscribeMedia(PHONE);
+const getPhone = () => window.matchMedia(PHONE).matches;
 const subscribeVisibility = (cb: () => void) => {
   document.addEventListener("visibilitychange", cb);
   return () => document.removeEventListener("visibilitychange", cb);
@@ -174,13 +180,14 @@ export function ProjectOrbitCarousel({
   const [visible, setVisible] = useState(4);
 
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, no);
+  const phone = useSyncExternalStore(subscribePhone, getPhone, no);
   const pageVisible = useSyncExternalStore(
     subscribeVisibility,
     getPageVisible,
     yes,
   );
-  // Reduced motion starts paused; the button always overrides.
-  const playing = userPaused === null ? !reduced : !userPaused;
+  // Reduced motion and phones start paused; the button always overrides.
+  const playing = userPaused === null ? !reduced && !phone : !userPaused;
   // Reading the full write-up pauses autoplay.
   const running =
     playing && !hold && !expanded && inView && pageVisible && n > 1;
@@ -500,6 +507,25 @@ export function ProjectOrbitCarousel({
               </button>
             ))}
           </div>
+
+          {/* Phones: swipe instead of autoplay. Tapping also moves on. */}
+          {n > 1 && (
+            <button
+              type="button"
+              aria-label={ui.hero.swipeLabel}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => step(1)}
+              className="glass-pill absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 px-3.5 py-2 text-xs font-semibold sm:hidden"
+            >
+              <ChevronLeft className="size-3.5 opacity-70" aria-hidden="true" />
+              <Hand className="size-4 animate-swipe-nudge" aria-hidden="true" />
+              {ui.hero.swipe}
+              <ChevronRight
+                className="size-3.5 opacity-70"
+                aria-hidden="true"
+              />
+            </button>
+          )}
         </div>
 
         {/* Title + detail card */}

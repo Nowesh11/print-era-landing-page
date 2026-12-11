@@ -92,6 +92,7 @@
 
   --animate-ambient-drift: ambient-drift 24s var(--ease-glass) infinite
     alternate;
+  --animate-swipe-nudge: swipe-nudge 1.8s var(--ease-glass) infinite;
 
   @keyframes float {
     0%,
@@ -100,6 +101,20 @@
     }
     50% {
       transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  @keyframes swipe-nudge {
+    0%,
+    60%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    20% {
+      transform: translate3d(-4px, 0, 0) rotate(-8deg);
+    }
+    40% {
+      transform: translate3d(4px, 0, 0) rotate(8deg);
     }
   }
 

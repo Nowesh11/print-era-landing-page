@@ -12,8 +12,8 @@ Ten swatches were replaced in December 2026 with illustrations the client suppli
 | uneven | `plaster2.jpeg` (figure breaking out of a cracked wall) |
 | glass | `Real Underwater Vibes.jpeg` (sea turtles) |
 | leather | `random4.jpeg` (gold and silver tiger) |
-| concrete | `concrete.jpeg` (tiger and parrot under an arch) |
-| wallpaper | `random3.jpeg` (Radha Krishna with flowers) |
+| concrete | `concrete.jpeg` (tiger and parrot under an arch), laid onto a generated concrete texture so it reads as printed on the wall |
+| wallpaper | `random3.jpeg` (Radha Krishna on a swing), rotated upright: the client file was supplied on its side |
 
 Tile and metal still use stock photos from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash License): a stock surface photo with a stock artwork printed onto a panel of it.
 
