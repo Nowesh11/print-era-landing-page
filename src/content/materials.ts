@@ -29,8 +29,9 @@ export const materialsSection = {
 
 /**
  * Swatches for the Materials gallery (public/images/surfaces/CREDITS.md).
- * Most are illustrations the client supplied in Dec 2026; tile and metal
- * are still stock composites.
+ * All are the client's own edited illustrations (Dec 2026): the artwork on
+ * its wall in a room, with close-up callouts of the surface. Each is shown
+ * whole, never cropped.
  */
 export const materialSwatches: readonly {
   name: Localized;
@@ -86,14 +87,6 @@ export const materialSwatches: readonly {
     name: { en: "Canvas", ms: "Kanvas" },
     slug: "canvas",
     note: { en: "Stretched canvas pieces", ms: "Kanvas berbingkai" },
-  },
-  {
-    name: { en: "Uneven surfaces", ms: "Permukaan tidak rata" },
-    slug: "uneven",
-    note: {
-      en: "Rough stone and textured walls",
-      ms: "Batu kasar dan dinding bertekstur",
-    },
   },
   {
     name: { en: "Glass", ms: "Kaca" },

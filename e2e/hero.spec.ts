@@ -143,7 +143,9 @@ test.describe("hero + nav", () => {
       carousel.getByText("Serene Heights, Semenyih, Selangor").first(),
     ).toBeVisible();
     await expect(
-      page.getByText("UV wall printing specialist", { exact: false }).first(),
+      page
+        .getByText("large-scale UV wall printing provider", { exact: false })
+        .first(),
     ).toBeVisible();
   });
 });

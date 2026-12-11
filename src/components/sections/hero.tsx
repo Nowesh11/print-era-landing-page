@@ -73,14 +73,7 @@ export function Hero({ locale }: { locale: Locale }) {
             </Button>
           </div>
           <p className="mt-10 font-heading text-lg leading-snug font-medium text-white/85 sm:text-xl">
-            {t(hero.tagline.lead, locale)}
-            <br />
-            <span className="font-bold text-brand-green">
-              {t(hero.tagline.emphasis[0], locale)}
-            </span>{" "}
-            <span className="font-bold text-brand-sky">
-              {t(hero.tagline.emphasis[1], locale)}
-            </span>
+            {t(hero.tagline, locale)}
           </p>
         </div>
 

@@ -1,25 +1,21 @@
 # Surface swatch credits
 
-Ten swatches were replaced in December 2026 with illustrations the client supplied (the "last amendments" round). They are cropped to the square gallery frame and saved as WebP. No Print Era project photos are used here.
+All eleven swatches are illustrations the client supplied in December 2026 (`images_new/*_new.jpeg`): the artwork shown printed on its surface in a room, with close-up callouts of the texture. No stock photos and no Print Era project photos are used here.
 
-Where the client image had a plain background, the artwork is laid onto a generated texture of that surface (procedural, no stock photo) so every swatch reads as printed on its wall type: brick (running bond with recessed mortar), fabric (linen weave), glass (fluted glass with refraction and window sheen), leather (pebbled grain), wallpaper (non-woven paper with an embossed damask), canvas (plain weave) and concrete (cast concrete with air holes).
+Each image is shown whole in the gallery, never cropped. Two of the client files were not square, so they sit centred in a square frame whose bands are a blurred, darkened extension of the same picture: brick (1280 × 906) and canvas (1170 × 1280). The rest were supplied square. All are saved at 1254 × 1254 as WebP.
 
-| Swatch | Client image |
-| --- | --- |
-| wood | `wood.JPG.jpeg` (carved horse on wood) |
-| brick | `brick.jpeg` (woman with cheetah on a red wall), laid onto a generated brick wall |
-| fabric | `random1.jpeg` (profile with hummingbird), with a generated linen weave |
-| plaster | `plaster.jpeg` (white horse in relief plaster) |
-| canvas | `canvas.jpeg` (Thai dancer, textured canvas), with a light generated canvas weave |
-| uneven | `plaster2.jpeg` (figure breaking out of a cracked wall) |
-| glass | `Real Underwater Vibes.jpeg` (sea turtles), behind generated fluted glass |
-| leather | `random4.jpeg` (gold and silver tiger), with a generated pebbled leather grain |
-| concrete | `concrete.jpeg` (tiger and parrot under an arch), laid onto a generated concrete texture so it reads as printed on the wall |
-| wallpaper | `random3.jpeg` (Radha Krishna on a swing), rotated upright (the client file was supplied on its side), with a generated embossed damask wallpaper texture |
+| Swatch    | Client image          |
+| --------- | --------------------- |
+| wood      | `wood_new.jpeg`       |
+| brick     | `brick_new.jpeg`      |
+| tile      | `tile_new.jpeg`       |
+| fabric    | `fabric_new.jpeg`     |
+| plaster   | `plaster_new.jpeg`    |
+| metal     | `metal_new.jpeg`      |
+| canvas    | `canvas_new.jpeg`     |
+| glass     | `glass_new.jpeg`      |
+| leather   | `leather_new.jpeg`    |
+| concrete  | `concrete_new.jpeg`   |
+| wallpaper | `wallpaper_new.jpeg`  |
 
-Tile and metal still use stock photos from [Unsplash](https://unsplash.com/license) (free to use under the Unsplash License): a stock surface photo with a stock artwork printed onto a panel of it.
-
-| Swatch | Surface photo | Artwork |
-| --- | --- | --- |
-| tile | [Grant Ritchie](https://unsplash.com/photos/white-and-gray-ceramic-tiles-QvTJYfO93-c) | [Art Institute of Chicago](https://unsplash.com/photos/a-painting-of-a-large-wave-in-the-ocean-ygxDHwEn5X0) |
-| metal | [apryan widodo](https://unsplash.com/photos/brushed-metal-surface-with-light-reflection-tRrIXmtOmL4) | [Mark Attree](https://unsplash.com/photos/a-colorful-bird-sitting-on-top-of-a-tree-branch-GKE9j-LWbjI) |
+The "Uneven surfaces" swatch was removed at the client's request (December 2026).

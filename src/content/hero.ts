@@ -5,10 +5,10 @@ import type { ContentStatus } from "./types";
 /** Section 1: Home / hero. Copy from PDF page 1, amended Dec 2026 (website2.pdf). */
 export const hero = {
   status: "confirmed" satisfies ContentStatus,
-  /** "add uv wall printing specialist text anywhere" */
+  /** Client wording, Dec 2026: "Introducing Malaysia 1st Large-Scale UV Wall Printing provider" */
   badge: {
-    en: "UV wall printing specialist · Malaysia & Singapore",
-    ms: "Pakar cetakan dinding UV · Malaysia & Singapura",
+    en: "Introducing Malaysia’s 1st large-scale UV wall printing provider",
+    ms: "Memperkenalkan penyedia cetakan dinding UV berskala besar yang pertama di Malaysia",
   } satisfies Localized,
   headline: {
     lead: { en: "A New Way to Experience", ms: "Cara Baharu Menikmati" },
@@ -24,16 +24,11 @@ export const hero = {
       href: "#projects",
     },
   },
+  /** Plain line under the CTAs (replaced "Goodbye Boring Walls, Hello Bold Designs", Dec 2026). */
   tagline: {
-    lead: {
-      en: "Goodbye Boring Walls,",
-      ms: "Selamat Tinggal Dinding Kosong,",
-    },
-    emphasis: [
-      { en: "Hello Bold", ms: "Selamat Datang Rekaan" },
-      { en: "Designs", ms: "Yang Menyerlah" },
-    ],
-  },
+    en: "UV wall printing specialist · Malaysia & Singapore",
+    ms: "Pakar cetakan dinding UV · Malaysia & Singapura",
+  } satisfies Localized,
   video: {
     /** PLACEHOLDER: files not supplied yet. See public/videos/README.md. */
     status: "placeholder" satisfies ContentStatus,

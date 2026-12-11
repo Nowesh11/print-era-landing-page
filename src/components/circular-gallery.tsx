@@ -289,17 +289,19 @@ export function CircularGallery({
               />
             ))}
           </svg>
+          {/* One pill in the top-left corner: the client's images carry detail
+              callouts in the other corners, which must stay uncovered. */}
           {current && (
             <p
               aria-hidden="true"
               className="on-media glass-pill absolute top-4 left-4 z-[101] px-4 py-1.5 text-sm font-semibold"
             >
               {current.title}
+              <span className="ml-2 text-[11px] font-medium tracking-wide capitalize opacity-80">
+                {ui.materials.illustration}
+              </span>
             </p>
           )}
-          <p className="on-media glass-pill absolute top-4 right-4 z-[101] px-3 py-1 text-[11px] font-medium tracking-wide">
-            Illustration
-          </p>
         </div>
         <button
           type="button"
